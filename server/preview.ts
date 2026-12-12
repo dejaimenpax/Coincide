@@ -2,7 +2,7 @@ import { Router } from "express";
 import fs from "node:fs";
 import { normalize } from "../src/lib/match.ts";
 import type { Attendee, Category, Fact, Preview, PreviewKind } from "../src/lib/types.ts";
-import { matchFacts } from "../src/lib/match.ts";
+import { matchFacts, rankAttendees } from "../src/lib/match.ts";
 import { matchToRoom } from "./claude.ts";
 import { draftFromRegistration } from "./registration.ts";
 import type { PeopleDb } from "./people.ts";
@@ -31,7 +31,7 @@ function traits(a: Attendee) {
 }
 
 /** Antes de apuntarse (idea de la rama ernesto2604): qué tiene la sala en común contigo, sin nombres ni fotos. */
-export function previewRoutes(getDb: () => PeopleDb) {
+export function previewRoutes(getDb: () => PeopleDb, save: () => void) {
   const r = Router();
   const read = (code: string) => {
     const room = getDb().attendees.filter((a) => a.eventCode === code && !a.demoMe).map(traits);
@@ -54,20 +54,18 @@ export function previewRoutes(getDb: () => PeopleDb) {
     const hits = room.map((t) => keys.filter((k) => t.has(k)).length);
     res.json({ atLeast: atLeast(hits.filter((n) => n > 0).length), twice: atLeast(hits.filter((n) => n > 1).length) });
   });
-  // Página de Luma sin apuntarse (de la versión de Sergio): grupos de la sala y prueba con texto libre.
+  // Página de Luma sin apuntarse (de la versión de Sergio): prueba con texto libre.
   const listed = (code: string) => getDb().attendees.filter((a) => a.eventCode === code && !a.demoMe && a.facts.some((f) => f.visible));
   const visible = (a: Attendee) => ({ ...a, facts: a.facts.filter((f) => f.visible) });
   const groups = (code: string) => {
     const map = new Map<string, { category: Category; label: string; n: number }>();
     for (const a of listed(code))
-      for (const f of new Map(visible(a).facts.map((f) => [f.category + normalize(f.label), f])).values()) {
+      for (const f of new Map(visible(a).facts.filter((f) => f.category !== "busca" && f.category !== "ofrece").map((f) => [f.category + normalize(f.label), f])).values()) {
         const k = f.category + normalize(f.label);
         map.set(k, { category: f.category, label: map.get(k)?.label ?? f.label, n: (map.get(k)?.n ?? 0) + 1 });
       }
     return [...map.values()].filter((t) => t.n >= MIN).sort((a, b) => b.n - a.n);
   };
-
-  r.get("/:code/room", (req, res) => res.json({ count: listed(req.params.code).length, groups: groups(req.params.code).slice(0, 5) }));
 
   // shortcut: límite en memoria por IP para la llamada a Claude en un endpoint público; con varios servidores, uno compartido.
   const hits = new Map<string, number[]>();
@@ -89,20 +87,61 @@ export function previewRoutes(getDb: () => PeopleDb) {
     res.json({ atLeast: atLeast(listed(req.params.code).filter((a) => matchFacts(facts, visible(a)).length > 0).length) });
   });
 
-  // Antes de apuntarse: tus contactos que van y gente con la que has coincidido.
+  /** Perfil que sale de la inscripción: el borrador más empresas con años (LinkedIn) y lo que busca y ofrece (formulario). */
+  const profile = async (me: Attendee, code: string): Promise<Fact[]> => {
+    const reg = me.registration!;
+    const draft = await draftFromRegistration(reg, groups(code).map((t) => `${t.label} (${t.category})`));
+    const answer = (q: RegExp) => reg.answers.find((x) => q.test(x.q))?.a;
+    const extra = [
+      ...(reg.linkedin?.experience ?? []).map((e) => ({ category: "trabajo" as const, label: e.company, year: e.from, until: e.to })),
+      ...(["busca", "ofrece"] as const).map((category) => ({ category, label: answer(category === "busca" ? /te ayuden/i : /puedes ayudar/i) ?? "" })),
+    ].filter((f) => f.label).map((f, i) => ({ ...f, id: `luma-${i}` }));
+    return [...me.facts, ...draft, ...extra].map((f) => ({ ...f, visible: true }))
+      .filter((f, i, all) => all.findIndex((x) => x.category === f.category && normalize(x.label) === normalize(f.label)) === i);
+  };
+
+  // Inscribirse sin formulario. GET: lo que sabemos, sin guardar nada. POST: guarda lo que acepta compartir.
+  const registrant = (code: string, id: string) => getDb().attendees.find((x) => x.id === id && x.eventCode === code && x.registration);
+  r.get("/:code/demo/:id/join", async (req, res) => {
+    const me = registrant(req.params.code, req.params.id);
+    if (!me) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
+    try { res.json(await profile(me, req.params.code)); }
+    catch (e) { console.error(e); res.status(500).json({ error: "No he podido leer tu inscripción" }); }
+  });
+  r.post("/:code/demo/:id/join", async (req, res) => {
+    const me = registrant(req.params.code, req.params.id);
+    if (!me) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
+    const off: unknown[] = Array.isArray(req.body?.off) ? req.body.off : [];
+    try {
+      me.facts = (await profile(me, req.params.code)).map((f) => ({ ...f, visible: !off.includes(f.id) }));
+      me.shareLinkedin = req.body?.linkedin === true;
+      save();
+      const { registration: _r, work: _w, pin: _p, shareLinkedin: _s, ...pub } = me;
+      res.json({ ...pub, facts: pub.facts.filter((f) => f.visible) });
+    } catch (e) {
+      console.error(e);
+      res.status(500).json({ error: "No he podido leer tu inscripción" });
+    }
+  });
+
+  // Antes de apuntarse: las tres personas que más te convienen, con el porqué.
   // shortcut: sin auth y con nombres, vale para la demo; con datos reales exige sesión de Luma y permiso de cada persona.
   r.get("/:code/demo/:id/people", async (req, res) => {
     const me = getDb().attendees.find((x) => x.id === req.params.id && x.eventCode === req.params.code && x.registration);
     if (!me) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
     try {
-      const mine = await draftFromRegistration(me.registration!, groups(req.params.code).map((t) => `${t.label} (${t.category})`));
+      const mine = await profile(me, req.params.code);
       const contacts = new Set(KNOWN.filter((p) => p.includes(me.id)).map(([a, b]) => (a === me.id ? b : a)));
-      const found = listed(req.params.code).map((a) => ({ a, m: matchFacts(mine.map((f) => ({ ...f, visible: true })), visible(a)) }))
-        .filter(({ a, m }) => m.length || contacts.has(a.id))
-        .sort((x, y) => Number(contacts.has(y.a.id)) - Number(contacts.has(x.a.id)) || (y.m[0]?.score ?? 0) - (x.m[0]?.score ?? 0));
+      const ranked = rankAttendees(mine, listed(req.params.code).filter((a) => a.id !== me.id).map(visible)).filter((r) => r.matches.length);
+      // Una por cada tipo de motivo (te ayuda, le ayudas, pasado en común): tres iguales suenan a genérico.
+      const others = ranked.filter((r) => !contacts.has(r.attendee.id));
+      const kind = (r: (typeof others)[number]) => (["busca", "ofrece"].includes(r.matches[0].theirs.category) ? r.matches[0].theirs.category : "pasado");
+      const firsts = others.filter((r, i) => others.findIndex((x) => kind(x) === kind(r)) === i);
+      const picks = [...firsts, ...others.filter((r) => !firsts.includes(r))].slice(0, 3);
       res.json({
-        total: found.length,
-        people: found.slice(0, 4).map(({ a, m }) => ({ id: a.id, name: a.name, photo: a.photo, contact: contacts.has(a.id), text: m[0]?.text ?? "" })),
+        room: listed(req.params.code).filter((a) => a.id !== me.id).length,
+        known: listed(req.params.code).filter((a) => contacts.has(a.id)).map((a) => a.name),
+        people: picks.map(({ attendee: a, matches }) => ({ id: a.id, name: a.name, photo: a.photo, reasons: matches.slice(0, 2).map((m) => m.text) })),
       });
     } catch (e) {
       console.error(e);

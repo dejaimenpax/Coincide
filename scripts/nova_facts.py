@@ -93,13 +93,15 @@ DEMO_ME = {
         ("hobby", "Surf", None, None),
         ("vivido", "Barcelona", 2025, None),
         ("viaje", "Argentina", 2023, None),
-        ("trabajo", "Singularu", None, None),
+        ("trabajo", "Singularu", 2020, None),
+        ("busca", "Analítica de datos", None, None),
+        ("ofrece", "Marketing digital", None, None),
         ("estudios", "UPV", None, None),
         ("tema", "Marketing", None, None),
     ],
 }
 
-# Foto de randomuser.me elegida a mano para cada perfil (edad, nombre y origen creíbles).
+# Foto: retratos sintéticos de Nova (randomuser.me no respondía y dejaba la página cargando).
 PHOTOS = {
     "R004": "men/20", "R005": "women/79", "R019": "women/14", "R020": "men/33", "R021": "men/60",
     "R022": "men/35", "R023": "men/21", "R026": "women/29", "R027": "women/64", "R031": "men/29",
@@ -118,7 +120,7 @@ PHOTOS = {
 DEMO_REGISTRANT = {
     "id": "demo-pablo",
     "name": "Pablo Herrero",
-    "photo": "https://randomuser.me/api/portraits/men/52.jpg",
+    "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/78.jpg",
     "registration": {
         "submittedAt": "2026-11-20T19:42:00Z",
         # Respuestas al formulario de inscripción de Luma.
@@ -132,6 +134,8 @@ DEMO_REGISTRANT = {
             {"q": "¿Cuál es tu rol principal?", "a": "Desarrollo (backend)"},
             {"q": "Años de experiencia", "a": "8-10"},
             {"q": "¿Vienes con equipo?", "a": "No, busco equipo"},
+            {"q": "¿En qué quieres que te ayuden?", "a": "Diseño de producto"},
+            {"q": "¿En qué puedes ayudar?", "a": "Inteligencia artificial"},
             {"q": "¿Qué te gustaría construir en el hackathon?", "a": "Algo con agentes que ayude a organizar quedadas de deporte; llevo años montando salidas de trail con amigos por WhatsApp y es un caos."},
             {"q": "Cuéntanos algo de ti que no esté en tu LinkedIn", "a": "Soy de Gijón, he corrido la Transvulcania dos veces y los domingos hago paella para quien se apunte."},
             {"q": "¿Has participado antes en algún hackathon?", "a": "Sí, en HackUPC 2015 y en el de la Junction de Helsinki en 2018"},
@@ -151,7 +155,7 @@ DEMO_REGISTRANT = {
             ],
             "experience": [
                 {"title": "Backend engineer", "company": "Rutalia", "city": "Madrid", "from": 2020, "to": None},
-                {"title": "Software engineer", "company": "Pagora", "city": "Barcelona", "from": 2016, "to": 2020},
+                {"title": "Software engineer", "company": "DINS", "city": "Barcelona", "from": 2016, "to": 2020},
                 {"title": "Becario de desarrollo", "company": "Asturtec", "city": "Gijón", "from": 2014, "to": 2016},
             ],
             "volunteering": [
@@ -177,7 +181,7 @@ DEMO_REGISTRANT = {
 DEMO_REGISTRANT_2 = {
     "id": "demo-irene",
     "name": "Irene Valdés",
-    "photo": "https://randomuser.me/api/portraits/women/68.jpg",
+    "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/45.jpg",
     "registration": {
         "submittedAt": "2026-11-24T10:15:00Z",
         "answers": [

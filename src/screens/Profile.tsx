@@ -1,3 +1,4 @@
+import { Useful } from "../components/Contact";
 import { useCallback, useEffect, useState } from "react";
 import { api, local } from "../api";
 import { Completeness } from "../components/Completeness";
@@ -6,7 +7,7 @@ import { Points } from "../components/Points";
 import { Reminders, TalkNote } from "../components/Talked";
 import { Avatar, Chevron, Nav, Switch } from "../components/ui";
 import { dayName, dayOf, demoDay, setDemoDay } from "../lib/day";
-import { POINTS, type Attendee, type EventInfo, type PeopleResponse } from "../lib/types";
+import { POINTS, type Attendee, type EventInfo, type PeopleResponse, type Talked } from "../lib/types";
 import { FactsList } from "./EventScreen";
 import { Onboarding } from "./Onboarding";
 
@@ -23,6 +24,10 @@ export function Profile({ code, as }: { code: string; as?: string }) {
   const [error, setError] = useState("");
   const [day, setDay] = useState(demoDay);
   const meId = me?.id;
+  const [opened, setOpened] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [all, setAll] = useState(false);
+  const [allDue, setAllDue] = useState(false);
 
   const load = useCallback(() => {
     if (!meId) { if (as) return; location.hash = `/e/${code}`; return; }
@@ -58,6 +63,19 @@ export function Profile({ code, as }: { code: string; as?: string }) {
   const jump = (d: string | null) => { setDemoDay(d); setDay(demoDay()); };
   const mine = me.facts.filter((f) => f.visible);
 
+  // Con mucha gente: una línea por persona, primero quien te ha contestado o con quien tienes algo pendiente.
+  const pending = (p: Talked) => [...(p.note?.steps ?? []), ...p.received].filter((s) => !s.done && !s.dropped).length;
+  const rank = (p: Talked) => (p.messages.at(-1)?.mine === false ? 2 : pending(p) ? 1 : 0);
+  const status = (p: Talked) => {
+    const n = pending(p), last = p.messages.at(-1);
+    if (last && !last.mine) return "Te ha respondido";
+    if (last) return "Mensaje enviado";
+    if (n) return n === 1 ? "1 cosa pendiente" : `${n} cosas pendientes`;
+    return p.note ? p.common : "Cuéntame de qué hablasteis";
+  };
+  const found = [...data.people].sort((a, b) => rank(b) - rank(a)).filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const shown = all || query ? found : found.slice(0, 8);
+
   return (
     <>
       <Nav left={back} title={me.name} />
@@ -74,25 +92,38 @@ export function Profile({ code, as }: { code: string; as?: string }) {
       <p className="section-footer">Enséñale tu código a quien hable contigo: sumáis {POINTS.meet} puntos cada uno. Contarme de qué hablasteis suma {POINTS.note} más, y cumplir lo que quedasteis, otros {POINTS.step}.</p>
 
       <div style={{ height: 24 }} />
-      <Reminders code={code} meId={me.id} items={data.reminders} onChange={setData} />
+      <Reminders code={code} meId={me.id} items={allDue ? data.reminders : data.reminders.slice(0, 3)} onChange={setData} />
+      {!allDue && data.reminders.length > 3 && <button className="btn plain" onClick={() => setAllDue(true)}>Ver {data.reminders.length - 3} pendientes más</button>}
 
       <h2 className="me-h2">Tu gente</h2>
       {data.people.length === 0 && (
         <p className="subtitle">Cuando hables con alguien, abre su ficha y pulsa «Ya hemos hablado». Se quedará aquí para que no le pierdas la pista.</p>
       )}
+      {data.people.length > 5 && <div className="search"><input type="search" aria-label="Buscar entre tu gente" placeholder="Buscar por nombre" value={query} onChange={(e) => setQuery(e.target.value)} /></div>}
       <div className="people">
-        {data.people.map((p) => (
-          <article key={p.id} className="talked">
-            <a href={as ? undefined : `#/e/${code}/${p.id}`} aria-label={`Ver la ficha de ${p.name}`}><Avatar src={p.photo} name={p.name} size={56} /></a>
-            <div>
-              <h3><a href={as ? undefined : `#/e/${code}/${p.id}`}>{p.name}</a><small>{dayName(dayOf(p.at))}</small></h3>
-              {p.common && <p className="row-sub">{p.common}</p>}
-              <TalkNote code={code} meId={me.id} p={p} onChange={setData} preview={!!as} />
-              {!as && me.demoMe && p.note?.steps.some((s) => s.owner !== "me") && <a className="mock-link" href={`#/e/${code}/perfil/${p.id}`}>Maqueta: ver el perfil de {p.name.split(" ")[0]}</a>}
-            </div>
-          </article>
-        ))}
+        {shown.map((p) => {
+          const isOpen = data.people.length === 1 || opened === p.id;
+          return (
+            <article key={p.id} className="met">
+              <button className="met-row" aria-expanded={isOpen} onClick={() => setOpened(isOpen ? null : p.id)}>
+                <Avatar src={p.photo} name={p.name} size={44} />
+                <span><b>{p.name}</b><small className={rank(p) ? "hot" : ""}>{status(p)}</small></span>
+                <em>{dayName(dayOf(p.at))}</em>
+              </button>
+              {isOpen && <div className="met-body">
+                {p.common && <p className="row-sub">{p.common}</p>}
+                <TalkNote code={code} meId={me.id} p={p} onChange={setData} preview={!!as} />
+                {!as && <Useful code={code} meId={me.id} p={p} onChange={setData} />}
+                {!as && <a className="btn secondary" style={{ textDecoration: "none" }} href={`#/e/${code}/mensajes/${p.id}`}>Escribir a {p.name.split(" ")[0]}</a>}
+                {!as && <a className="mock-link" href={`#/e/${code}/${p.id}`}>Ver su ficha</a>}
+                {!as && me.demoMe && p.note?.steps.some((s) => s.owner !== "me") && <a className="mock-link" href={`#/e/${code}/perfil/${p.id}`}>Maqueta: ver el perfil de {p.name.split(" ")[0]}</a>}
+              </div>}
+            </article>
+          );
+        })}
       </div>
+      {shown.length < found.length && <button className="btn plain" onClick={() => setAll(true)}>Ver {found.length - shown.length} más</button>}
+      {query && !found.length && <p className="subtitle">Nadie con ese nombre.</p>}
       {error && <p className="ob-error" role="alert" style={{ margin: "12px 24px" }}>{error}</p>}
 
       {!as && <>

@@ -42,7 +42,7 @@ let db = load();
 const save = () => fs.writeFileSync(DB, JSON.stringify(db, null, 2));
 
 // Nunca enviamos facts ocultos a otros asistentes.
-const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
+const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, shareLinkedin: _s, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
 
 const seedMe = (code: string) => (JSON.parse(fs.readFileSync(SEED, "utf8")) as Db).attendees.find((a) => a.demoMe && a.eventCode === code);
 
@@ -52,7 +52,7 @@ app.use(express.json({ limit: "4mb" }));
 app.use("/api/events", peopleRoutes(() => db, save));
 app.use("/api/events", findRoutes(() => db, save));
 app.use("/api/events", insightRoutes(() => db));
-app.use("/api/events", previewRoutes(() => db));
+app.use("/api/events", previewRoutes(() => db, save));
 app.use("/api/events", scoutRoutes());
 app.use("/api/events", sceneRoutes(() => db, save, seedMe, publicView));
 
@@ -97,11 +97,11 @@ app.post("/api/events", (req, res) => {
 app.put("/api/events/:code/attendees{/:id}", (req, res) => {
   const ev = db.events[req.params.code];
   if (!ev) return res.status(404).json({ error: "Evento no encontrado" });
-  const { name, photo, facts, consent, noFind } = req.body as { name: string; photo: string; facts: Fact[]; noFind?: boolean; consent?: Attendee["consent"] };
+  const { name, photo, facts, consent, noFind, shareLinkedin } = req.body as { name: string; photo: string; facts: Fact[]; noFind?: boolean; shareLinkedin?: boolean; consent?: Attendee["consent"] };
   if (!name?.trim()) return res.status(400).json({ error: "Falta el nombre" });
   const id = req.params.id ?? randomUUID();
   const i = db.attendees.findIndex((a) => a.id === id && a.eventCode === ev.code);
-  const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }), ...(typeof noFind === "boolean" && { noFind }) };
+  const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }), ...(typeof noFind === "boolean" && { noFind }), ...(typeof shareLinkedin === "boolean" && { shareLinkedin }) };
   if (i >= 0) db.attendees[i] = me; else db.attendees.push(me);
   save();
   res.json(me);

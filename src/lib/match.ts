@@ -95,14 +95,21 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
     for (const b of other.facts) {
       if (!b.visible || used.has(b.id)) continue;
       if (normalize(b.label) !== ka) continue;
+      const goal = (a.category === "busca" && b.category === "ofrece") || (a.category === "ofrece" && b.category === "busca");
+      if (!goal && (a.category === "busca" || a.category === "ofrece")) continue; // buscar lo mismo no os ayuda
       const bothPlace = PLACE.includes(a.category) && PLACE.includes(b.category);
       const talk = (a.category === "tema" || b.category === "tema") && [a, b].every((f) => f.category === "tema" || f.category === "hobby");
-      if (!bothPlace && !talk && a.category !== b.category) continue;
+      if (!goal && !bothPlace && !talk && a.category !== b.category) continue;
 
       let score = 1;
       let text = "";
       let strong = false;
-      if (bothPlace) {
+      if (goal) {
+        const what = b.label.charAt(0).toLowerCase() + b.label.slice(1);
+        text = a.category === "busca" ? `${name} puede ayudarte con ${what}` : `Puedes ayudar a ${name} con ${what}`;
+        score = 6; // por encima de cualquier pasado común
+        strong = true;
+      } else if (bothPlace) {
         score = a.category === b.category ? 2 : 1.5;
         text = placeText(a, b, name);
         if (a.category === b.category && a.year && a.year === b.year && a.category !== "origen") {
@@ -137,8 +144,11 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
         score = a.year && a.year === b.year ? 3 : 2.5;
         strong = true;
       } else if (a.category === "trabajo") {
-        text = `Los dos habéis trabajado en ${b.label}`;
-        score = 2.5;
+        const now = new Date().getFullYear();
+        const from = Math.max(a.year ?? 0, b.year ?? 0), to = Math.min(a.until ?? now, b.until ?? now);
+        const together = !!a.year && !!b.year && from <= to;
+        text = together ? `Coincidisteis en ${b.label} (${from === to ? from : `${from}–${to}`})` : `Los dos habéis trabajado en ${b.label}`;
+        score = together ? 3.5 : 2.5;
         strong = true;
       } else {
         text = `Los dos: ${b.label}`;
@@ -151,11 +161,20 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
   return out.sort((x, y) => y.score - x.score);
 }
 
+/** Cuánta menos gente comparte algo, más dice de vosotros dos. */
+const rarity = (n: number) => (n <= 2 ? 1.5 : n <= 5 ? 1.2 : n <= 10 ? 1 : 0.4);
+const topic = (f: Fact) => `${f.category}/${normalize(f.label)}`;
+
 export function rankAttendees(myFacts: Fact[], others: Attendee[]) {
+  const count = new Map<string, number>();
+  for (const a of others)
+    for (const k of new Set(a.facts.filter((f) => f.visible).map(topic))) count.set(k, (count.get(k) ?? 0) + 1);
+  // Lo de "buscar y ayudar" es el motivo para hablar: no se descuenta aunque lo ofrezcan muchos.
+  const weight = (m: Match) => (m.theirs.category === "ofrece" || m.theirs.category === "busca" ? m.score : m.score * rarity(count.get(topic(m.theirs)) ?? 1));
   return others
     .map((a) => {
-      const matches = matchFacts(myFacts, a);
-      return { attendee: a, matches, score: matches.reduce((s, m) => s + m.score, 0) };
+      const matches = matchFacts(myFacts, a).sort((x, y) => weight(y) - weight(x));
+      return { attendee: a, matches, score: matches.reduce((s, m) => s + weight(m), 0) };
     })
     .sort((x, y) => y.score - x.score || x.attendee.name.localeCompare(y.attendee.name));
 }

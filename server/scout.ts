@@ -52,6 +52,7 @@ export function ruleEdit(message: string, c: Criteria, lists: { events: string[]
 // shortcut: sin login de organizador y enseña nombre y foto sin permiso de la persona; vale con datos inventados.
 // Con gente real hace falta consentimiento de cada perfil y cuenta de organizador.
 export function scoutRoutes() {
+  const TOP = 10; // los que el organizador puede invitar de un vistazo
   const r = Router();
   const first = new Map<string, { criteria: Criteria; via: string }>(); // no pagar a Claude cada vez que se abre la pestaña
 
@@ -75,11 +76,11 @@ export function scoutRoutes() {
     if (message) {
       const current = clean(req.body?.criteria);
       const before = rank(all, current);
-      const ai = await editSearch(message, current, lists, before.slice(0, 20)).catch((e) => { console.error(e); return null; });
-      criteria = ai ? clean(ai) : ruleEdit(message, current, lists, before.slice(0, 20));
+      const ai = await editSearch(message, current, lists, before.slice(0, TOP)).catch((e) => { console.error(e); return null; });
+      criteria = ai ? clean(ai) : ruleEdit(message, current, lists, before.slice(0, TOP));
       if (ai) via = "claude";
       const n = rank(all, criteria).length;
-      reply = ai?.reply || (JSON.stringify(criteria) === JSON.stringify(current) ? "No te he entendido. Prueba con «solo de Madrid», «quita Finanzas» o «añade HackUPC»." : `Hecho: ahora encajan ${n}.`);
+      reply = ai?.reply || (JSON.stringify(criteria) === JSON.stringify(current) ? "No te he entendido. Prueba con «solo de Madrid», «quita Finanzas» o «añade HackUPC»." : (n ? "Hecho." : "Con esos filtros no queda nadie."));
     } else {
       if (!description) return res.status(400).json({ error: "Falta la descripción del evento" });
       let start = first.get(description);
@@ -91,7 +92,7 @@ export function scoutRoutes() {
       ({ criteria, via } = start);
     }
     const found = rank(all, criteria);
-    res.json({ criteria, via, reply, pool: all.length, total: found.length, people: found.slice(0, 20) });
+    res.json({ criteria, via, reply, pool: all.length, total: found.length, people: found.slice(0, TOP) });
   });
   return r;
 }

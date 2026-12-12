@@ -1,3 +1,4 @@
+import { Useful } from "../components/Contact";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, local } from "../api";
 import { rankAttendees, type Match } from "../lib/match";
@@ -18,6 +19,8 @@ const embedded = window.parent !== window;
 const leave = () => { if (embedded) window.parent.postMessage(CLOSE_MSG, location.origin); else location.hash = "/"; };
 const chatOn = () => !embedded || getPlugin(new URLSearchParams(location.search).get("embed") ?? "").chat;
 
+const TOP = 5;
+
 export function EventScreen({ code, person }: { code: string; person?: string }) {
   const [event, setEvent] = useState<EventInfo | null>(null);
   const [attendees, setAttendees] = useState<Attendee[]>([]);
@@ -25,6 +28,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
   const [me, setMe] = useState<Attendee | null>(() => local.getMe(code));
   const [people, setPeople] = useState<PeopleResponse | null>(null);
   const [tab, setTab] = useState<"match" | "all">("match");
+  const [more, setMore] = useState(false);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<{ a: Attendee; matches: Match[] } | null>(null);
   const [askOpen, setAskOpen] = useState(false);
@@ -68,7 +72,9 @@ export function EventScreen({ code, person }: { code: string; person?: string })
   const others = useMemo(() => attendees.filter((a) => a.id !== me?.id), [attendees, me]);
   const ranked = useMemo(() => (me ? rankAttendees(me.facts, others) : []), [me, others]);
   const withMatch = ranked.filter((r) => r.matches.length > 0);
-  const list = (tab === "match" ? withMatch : ranked).filter((r) => r.attendee.name.toLowerCase().includes(q.toLowerCase()));
+  const found = (tab === "match" ? withMatch : ranked).filter((r) => r.attendee.name.toLowerCase().includes(q.toLowerCase()));
+  // Pocas y buenas: el resto, solo si lo pide o si busca por nombre.
+  const list = tab === "match" && !more && !q ? found.slice(0, TOP) : found;
 
   if (error) return <p className="subtitle center" style={{ marginTop: 80 }}>{error}. <a href="#/">Volver</a></p>;
   if (!event) return <div style={{ display: "grid", placeItems: "center", height: "60vh", color: "var(--label2)" }}><span className="spinner" /></div>;
@@ -84,14 +90,13 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       />
     );
 
-  const strongCount = withMatch.filter((r) => r.matches.some((m) => m.strong)).length;
-
+  const replies = people?.people.filter((x) => x.messages.at(-1)?.mine === false).length ?? 0;
   return (
     <>
       <Nav
         left={embedded ? null : <a className="brand" href="#/" style={{ textDecoration: "none", color: "inherit" }}><Logo size={30} /></a>}
         title={event.name}
-        right={<a className="me-link" href={`#/e/${code}/perfil`} aria-label="Tu perfil">{people && <span><Points id={`${code}/${me.id}`} value={people.points} hold={!!open} /> puntos</span>}<Avatar src={me.photo} name={me.name} size={34} /></a>}
+        right={<div className="head-links"><a className="inbox-link" href={`#/e/${code}/mensajes`} aria-label={replies ? `Mensajes, ${replies} sin contestar` : "Mensajes"}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden><path d="M4 5h16v11H9l-5 4z" /></svg>{replies > 0 && <i>{replies}</i>}</a><a className="me-link" href={`#/e/${code}/perfil`} aria-label="Tu perfil">{people && <span><Points id={`${code}/${me.id}`} value={people.points} hold={!!open} /> puntos</span>}<Avatar src={me.photo} name={me.name} size={34} /></a></div>}
       />
       <div className="eyebrow">{[event.date, event.venue].filter(Boolean).join(" · ")}</div>
       <div className="large-title">{event.name}</div>
@@ -102,10 +107,10 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       <div className="hero-card pop">
         <Venn />
         <div className="tag">Hola, {me.name.split(" ")[0]}</div>
-        <h2>{withMatch.length ? `${withMatch.length} personas coinciden contigo` : "Aún nadie coincide contigo"}</h2>
+        <h2>{!withMatch.length ? "Aún nadie coincide contigo" : withMatch.length === 1 ? "Tienes que conocer a 1 persona" : `Tus ${Math.min(TOP, withMatch.length)} para conocer hoy`}</h2>
         <p>
           {withMatch.length
-            ? strongCount ? `Con ${strongCount} coincidiste en el mismo sitio y el mismo año. Empieza por ahí.` : "Búscalas en la sala por su foto y salúdalas."
+            ? "Ordenadas por lo que podéis hacer el uno por el otro y por lo que poca gente más comparte."
             : "Añade más facts o vuelve en un rato: la sala se va llenando."}
         </p>
       </div>
@@ -140,6 +145,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
             </div>
           </button>
         ))}
+        {list.length < found.length && <button className="btn plain" onClick={() => setMore(true)}>Ver {found.length - list.length} más</button>}
         {list.length === 0 && <p className="subtitle center">Nadie por aquí todavía.</p>}
       </div>
 
@@ -182,6 +188,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
 }) {
   const [asking, setAsking] = useState(false);
   const [opener, setOpener] = useState<string | null>(null);
+  const [why, setWhy] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useToast();
   const first = a.name.split(" ")[0];
@@ -196,6 +203,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
     try {
       const r = await api.icebreaker(first, matches.map((m) => m.text));
       setOpener(r.opener);
+      setWhy(r.why);
     } catch (e) {
       setToast((e as Error).message);
     } finally {
@@ -216,7 +224,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
       </div>
 
       {talked ? (
-        <div className="sheet-note"><TalkNote code={code} meId={me.id} p={talked} onChange={onPeople} /></div>
+        <div className="sheet-note"><TalkNote code={code} meId={me.id} p={talked} onChange={onPeople} /><Useful code={code} meId={me.id} p={talked} onChange={onPeople} /><a className="btn" style={{ textDecoration: "none" }} href={`#/e/${code}/mensajes/${a.id}`}>Escribir a {first}</a></div>
       ) : (
         <div className="find-cta">
           {finding && finding.status !== "expired" ? <a className="btn" href={`#/e/${code}/buscar/${a.id}`}>{finding.status === "accepted" ? `Encontrar a ${first}` : finding.sent ? `Esperando a ${first}` : `${first} te está buscando`}</a>
@@ -239,7 +247,10 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
           </div>
           <div className="section-header">Para romper el hielo</div>
           {opener ? (
-            <div className="opener pop">“{opener}”</div>
+            <>
+              {why && <p className="subtitle center">{why}</p>}
+              <div className="opener pop">“{opener}”</div>
+            </>
           ) : (
             <div style={{ padding: "0 20px" }}>
               <button className="btn secondary" onClick={getOpener} disabled={loading}>

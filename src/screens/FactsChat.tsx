@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, local } from "../api";
 import { Completeness } from "../components/Completeness";
-import { FactRow, tag } from "../components/FactRow";
+import { FactTags, tag } from "../components/FactRow";
 import { TalkChat, type TalkMsg } from "../components/TalkChat";
 import { completeness } from "../lib/complete";
 import type { Fact } from "../lib/types";
@@ -67,11 +67,9 @@ export function FactsChat({ code, fill }: { code: string; fill?: boolean }) {
   return (
     <main className="ob ob-summary pop">
       <h1>Así quedan tus facts</h1>
-      <p>Los asistentes solo ven los que dejes encendidos.</p>
+      <p>Los asistentes solo ven los que dejes marcados.</p>
       <Completeness id={code} facts={s.facts} skipped={s.skipped} />
-      <div>{s.facts.map((f) => (
-        <FactRow key={f.id} f={f} onToggle={() => patch({ facts: s.facts.map((x) => (x.id === f.id ? { ...x, visible: !x.visible } : x)) })} onRemove={() => patch({ facts: s.facts.filter((x) => x.id !== f.id) })} />
-      ))}</div>
+      <FactTags facts={s.facts} onToggle={(id) => patch({ facts: s.facts.map((x) => (x.id === id ? { ...x, visible: !x.visible } : x)) })} onRemove={(id) => patch({ facts: s.facts.filter((x) => x.id !== id) })} />
       {!s.facts.length && <p>No queda ninguno. Cuéntame algo para poder encontrar coincidencias.</p>}
       {error && <div className="ob-error" role="alert">{error}</div>}
       <div className="ob-actions">

@@ -23,6 +23,14 @@ export const api = {
     fetch(`${people(code, meId)}/${otherId}`, send("POST", { pin, today: today() })).then((r) => j<PeopleResponse>(r)),
   debrief: (code: string, meId: string, otherId: string, body: { history: { role: "user" | "assistant"; content: string }[]; note: Note }) =>
     fetch(`${people(code, meId)}/${otherId}/debrief`, send("POST", { ...body, today: today() })).then((r) => j<{ reply: string; note: Note; done: boolean }>(r)),
+  followUp: (code: string, meId: string, otherId: string) =>
+    fetch(`${people(code, meId)}/${otherId}/message`, send("POST", {})).then((r) => j<{ text: string }>(r)),
+  sendChat: (code: string, meId: string, otherId: string, text: string) =>
+    fetch(`${people(code, meId)}/${otherId}/chat`, send("POST", { text, today: today() })).then((r) => j<PeopleResponse>(r)),
+  demoReply: (code: string, meId: string, otherId: string) =>
+    fetch(`${people(code, meId)}/${otherId}/demo-reply`, send("POST", { today: today() })).then((r) => j<PeopleResponse>(r)),
+  useful: (code: string, meId: string, otherId: string, yes: boolean) =>
+    fetch(`${people(code, meId)}/${otherId}/useful`, send("POST", { yes, today: today() })).then((r) => j<PeopleResponse>(r)),
   saveNote: (code: string, meId: string, otherId: string, note: Note) =>
     fetch(`${people(code, meId)}/${otherId}/note`, send("PUT", { note, today: today() })).then((r) => j<PeopleResponse>(r)),
   step: (code: string, meId: string, otherId: string, stepId: string, change: { done?: boolean; snooze?: boolean }) =>
@@ -44,12 +52,15 @@ export const api = {
   scene: (code: string) => fetch(`/api/events/${code}/scene`).then((r) => j<{ active: string | null }>(r)),
   enterScene: (code: string, id: string) => fetch(`/api/events/${code}/scene/${id}`, send("POST", { today: today() })).then((r) => j<{ me: Attendee; active: string | null }>(r)),
   matches: (code: string, id: string) => fetch(`/api/events/${code}/matches/${id}`).then((r) => j<MatchesResponse>(r)),
-  room: (code: string) => fetch(`/api/events/${code}/room`).then((r) => j<{ count: number; groups: { category: Category; label: string; n: number }[] }>(r)),
+
   trial: (code: string, facts: Fact[]) => fetch(`/api/events/${code}/trial`, send("POST", { facts })).then((r) => j<{ atLeast: number }>(r)),
   registration: (code: string, id: string) =>
     fetch(`/api/events/${code}/demo/${id}/registration`).then((r) => j<{ name: string; photo: string; registration: Registration }>(r)),
   draft: (code: string, id: string, trial: Fact[]) => fetch(`/api/events/${code}/demo/${id}/draft`, send("POST", { trial })).then((r) => j<Fact[]>(r)),
-  before: (code: string, id: string) => fetch(`/api/events/${code}/demo/${id}/people`).then((r) => j<{ total: number; people: { id: string; name: string; photo: string; contact: boolean; text: string }[] }>(r)),
+  proposal: (code: string, id: string) => fetch(`/api/events/${code}/demo/${id}/join`).then((r) => j<Fact[]>(r)),
+  join: (code: string, id: string, body: { off: string[]; linkedin: boolean }) =>
+    fetch(`/api/events/${code}/demo/${id}/join`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => j<Attendee>(r)),
+  before: (code: string, id: string) => fetch(`/api/events/${code}/demo/${id}/people`).then((r) => j<{ room: number; known: string[]; people: { id: string; name: string; photo: string; reasons: string[] }[] }>(r)),
   scout: (code: string, body: { description?: string; message?: string; criteria?: Record<string, string[]> }) => fetch(`/api/events/${code}/scout`, send("POST", body))
     .then((r) => j<{ criteria: Record<string, string[]>; via: string; reply: string; pool: number; total: number; people: { id: string; name: string; photo: string; area: string; city: string; hits: { label: string; year: number }[] }[] }>(r)),
   resetDemo: () => fetch("/api/reset-demo", { method: "POST" }).then((r) => j<{ ok: true }>(r)),
@@ -57,7 +68,7 @@ export const api = {
   event: (code: string) => fetch(`/api/events/${code}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
   createEvent: (body: Partial<EventInfo>) =>
     fetch("/api/events", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => j<EventInfo>(r)),
-  saveMe: (code: string, id: string | undefined, body: { name: string; photo: string; facts: Fact[]; noFind?: boolean; consent?: Attendee["consent"] }) =>
+  saveMe: (code: string, id: string | undefined, body: { name: string; photo: string; facts: Fact[]; noFind?: boolean; shareLinkedin?: boolean; consent?: Attendee["consent"] }) =>
     fetch(`/api/events/${code}/attendees${id ? "/" + id : ""}`, {
       method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
     }).then((r) => j<Attendee>(r)),
@@ -73,7 +84,7 @@ export const api = {
   restoreDemoMe: (code: string) => fetch(`/api/events/${code}/restore-demo-me`, { method: "POST" }).then((r) => j<Attendee>(r)),
   icebreaker: (otherName: string, shared: string[]) =>
     fetch("/api/icebreaker", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ otherName, shared }) })
-      .then((r) => j<{ opener: string; via: string }>(r)),
+      .then((r) => j<{ opener: string; why?: string; via: string }>(r)),
 };
 
 // Mi perfil por evento se recuerda en este dispositivo.

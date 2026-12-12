@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import "../luma.css";
 import { api, local } from "../api";
 import type { Registration } from "../lib/types";
@@ -7,10 +7,8 @@ import { Avatar } from "../components/ui";
 import { Frame } from "./shared";
 import { CODE, HOSTS } from "./hosts";
 
-type Persona = { id: string; name: string };
-
-// Maqueta: el formulario de inscripción al hackathon rellenándose paso a paso,
-// para enseñar qué datos tiene ya Luma (y su LinkedIn y GitHub) antes de abrir Coincide.
+// Maqueta: la inscripción ya enviada, para enseñar qué datos tiene Luma (y su LinkedIn y GitHub).
+// Se abre pulsando la foto de la cabecera.
 
 type Use = "si" | "parcial" | "no";
 interface Item { section: string; label: string; value: string; use: Use; note?: string }
@@ -53,116 +51,47 @@ function itemsOf(reg: Registration): Item[] {
 
 const TRIAL_Q: Partial<Record<string, string>> = { vivido: "Una ciudad donde has vivido", hobby: "Una afición", estudios: "Dónde estudiaste", evento: "Un evento al que fuiste" };
 
-const TAG: Record<Use, string> = { si: "Coincide lo usa", parcial: "Coincide usa una parte", no: "No se usa" };
-
 export function LumaSignup() {
-  const [list, setList] = useState<Persona[]>([]);
-  const [as, setAs] = useState("");
   const [reg, setReg] = useState<{ name: string; photo: string; registration: Registration } | null>(null);
-  const [step, setStep] = useState(0); // cuántos campos se ven
-  const [typed, setTyped] = useState(0); // letras escritas del último campo
+  const [error, setError] = useState(false);
+  useEffect(() => { api.registration(CODE, "demo-pablo").then(setReg).catch(() => setError(true)); }, []);
 
-  // Solo los perfiles de demo que tienen inscripción (Pablo, Irene).
-  useEffect(() => {
-    api.event(CODE).then((r) => {
-      const withReg = r.attendees.filter((a) => a.id === "demo-pablo" || a.id === "demo-irene");
-      setList(withReg);
-      setAs(withReg.find((p) => p.id === local.getAs())?.id ?? withReg[0]?.id ?? "");
-    }).catch(() => {});
-  }, []);
-  useEffect(() => {
-    if (!as) return;
-    setReg(null); setStep(0); setTyped(0);
-    api.registration(CODE, as).then(setReg).catch(() => setReg(null));
-  }, [as]);
-
-  // Lo que marcó en la prueba de la página del evento (sin apuntarse): va con la inscripción.
-  const items = useMemo(() => (reg ? [...itemsOf(reg.registration), ...local.trial().map((f): Item => ({
-    section: "Tu prueba en la página del evento", label: TRIAL_Q[f.category] ?? f.category, value: f.label, use: "si", note: "Solo en tu navegador hasta que aceptes",
-  }))] : []), [reg]);
-  const current = items[step - 1];
-  const done = step >= items.length && typed >= (current?.value.length ?? 0);
-
-  // Efecto de tecleo en el campo que se acaba de rellenar.
-  useEffect(() => {
-    if (!current || typed >= current.value.length) return;
-    const t = setTimeout(() => setTyped((n) => Math.min(current.value.length, n + 2)), 14);
-    return () => clearTimeout(t);
-  }, [current, typed]);
-
-  const advance = () => {
-    if (current && typed < current.value.length) return setTyped(current.value.length);
-    if (step < items.length) { setStep(step + 1); setTyped(0); }
-  };
-  const fillAll = () => { setStep(items.length); setTyped(Number.MAX_SAFE_INTEGER); };
-  const restart = () => { setStep(0); setTyped(0); };
-  const goToEvent = async () => {
-    const me = (await api.event(CODE)).attendees.find((x) => x.id === as);
-    if (!me) return;
-    local.setAs(as); local.setInside(as); local.setMe(CODE, me); location.hash = "/luma";
-  };
-
-  const shown = items.slice(0, step);
-  const sections = [...new Set(shown.map((i) => i.section))];
-  const used = items.filter((i) => i.use !== "no").length;
+  // Lo que marcó en la prueba de la página del evento (sin apuntarse) va con la inscripción.
+  const items = reg ? [...itemsOf(reg.registration), ...local.trial().map((f): Item => ({
+    section: "Tu prueba en la página del evento", label: TRIAL_Q[f.category] ?? f.category, value: f.label, use: "si",
+  }))] : [];
+  const sections = [...new Set(items.map((i) => i.section))];
 
   return (
     <Frame host={HOSTS.luma} view="signup">
-      <main className="lu-signup">
-        <div className="lu-label">Claude Community × Nova Hackathon</div>
-        <h1>Inscripción</h1>
-        <p className="lu-signup-sub">Así se apunta una persona al evento en Luma. Pulsa «Avanzar» para ver cada dato que rellena y si Coincide lo usa para su perfil. Los datos son inventados.</p>
-
-        <div className="lu-signup-who">
-          <label>Persona inscrita
-            <select className="lu-as" value={as} onChange={(e) => setAs(e.target.value)}>
-              {list.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-          </label>
-          {reg && <div className="lu-in"><Avatar src={reg.photo} name={reg.name} size={36} /><b>{reg.name}</b></div>}
-        </div>
-
-        {sections.map((sec) => (
-          <section key={sec} className="lu-card lu-signup-card">
-            <div className="lu-card-head">{sec}</div>
-            <div className="lu-card-body">
-              {shown.filter((i) => i.section === sec).map((i) => {
-                const isLast = i === current;
-                const value = isLast ? i.value.slice(0, typed) : i.value;
-                return (
-                  <div key={i.label + i.value} className={`lu-field ${isLast ? "now" : ""}`}>
-                    <div className="lu-field-q">{i.label}</div>
-                    <div className="lu-field-a">{value}{isLast && typed < i.value.length && <span className="lu-caret" />}</div>
-                    {(!isLast || typed >= i.value.length) && (
-                      <div className={`lu-use ${i.use}`}>{TAG[i.use]}{i.note ? ` · ${i.note}` : ""}</div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-
-        {!step && reg && <p className="lu-signup-sub">El formulario está vacío. Empieza con «Avanzar».</p>}
-
-        {done && items.length > 0 && (
-          <section className="lu-card lu-signup-card">
-            <div className="lu-card-body">
-              <h3 style={{ margin: 0 }}>Inscripción enviada</h3>
-              <p className="lu-signup-sub" style={{ margin: "6px 0 12px" }}>
-                {used} de {items.length} datos sirven para encontrarle gente. Coincide no los toca hasta que {reg?.name.split(" ")[0]} da permiso.
-              </p>
-              <button className="lu-btn" onClick={goToEvent}>Entrar como {reg?.name.split(" ")[0]} en el evento</button>
-            </div>
-          </section>
+      <main className="lu-reg">
+        <a className="lu-reg-back" href="#/luma">← Volver al evento</a>
+        {error && <p role="alert">No he podido leer la inscripción. Recarga la página.</p>}
+        {reg && (
+          <>
+            <header>
+              <Avatar src={reg.photo} name={reg.name} size={64} />
+              <div>
+                <h1>{reg.name}</h1>
+                <p>Inscripción enviada a Claude Community × Nova Hackathon</p>
+              </div>
+            </header>
+            <p>Coincide usa {items.filter((i) => i.use !== "no").length} de estos {items.length} datos, y solo si das permiso. Lo que no usa sale en gris. Los datos son inventados.</p>
+            {sections.map((sec) => (
+              <section key={sec} className="lu-card">
+                <div className="lu-card-head">{sec}</div>
+                <dl>
+                  {items.filter((i) => i.section === sec).map((i) => (
+                    <div key={i.label + i.value} className={i.use === "no" ? "no" : ""}>
+                      <dt>{i.label}</dt>
+                      <dd>{i.value}{i.use === "parcial" && <small>Coincide usa solo la ciudad y el año</small>}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </>
         )}
-
-        <div className="lu-signup-bar">
-          <span>{Math.min(step, items.length)} / {items.length}</span>
-          <button className="lu-btn ghost" onClick={restart} disabled={!step}>Empezar de nuevo</button>
-          <button className="lu-btn ghost" onClick={fillAll} disabled={done}>Rellenar todo</button>
-          <button className="lu-btn" onClick={advance} disabled={done || !items.length} autoFocus>Avanzar</button>
-        </div>
       </main>
     </Frame>
   );

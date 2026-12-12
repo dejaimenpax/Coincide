@@ -45,7 +45,21 @@ function ruleFree(reg: Registration): Draft[] {
  * Borrador a partir de lo que la persona ya dio al inscribirse (formulario, LinkedIn, GitHub).
  * Se hace al aceptar Coincide: antes no se procesa nada.
  */
+const cache = new Map<string, Promise<Fact[]>>(); // en memoria: se vacía al reiniciar
+
 export async function draftFromRegistration(reg: Registration, known: string[]): Promise<Fact[]> {
+  const key = JSON.stringify([reg, known]);
+  let hit = cache.get(key);
+  if (!hit) {
+    let failed = false;
+    hit = build(reg, known, () => { failed = true; }).then((facts) => { if (failed) cache.delete(key); return facts; });
+    cache.set(key, hit);
+    hit.catch(() => cache.delete(key));
+  }
+  return structuredClone(await hit); // quien lo recibe añade cosas
+}
+
+async function build(reg: Registration, known: string[], onError: () => void): Promise<Fact[]> {
   let free: Draft[] = [];
   if (claudeEnabled()) {
     // Una fuente tras otra: lo ya sacado se pasa como conocido para que no salga dos veces con otro nombre.
@@ -55,6 +69,7 @@ export async function draftFromRegistration(reg: Registration, known: string[]):
         free.push(...r.facts.map((f) => ({ ...f, from: src.from })));
       } catch (e) {
         console.error(e);
+        onError(); // no guardar un borrador a medias
       }
     }
   }

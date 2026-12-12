@@ -1,5 +1,5 @@
 {
-  "seedVersion": 10,
+  "seedVersion": 18,
   "events": {
     "nova-claude": {
       "code": "nova-claude",
@@ -15,18 +15,35 @@
       "id": "R183",
       "eventCode": "nova-claude",
       "name": "Laura O.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/3.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/36.jpg",
       "facts": [
         {
           "id": "R183-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R183-1",
+          "category": "ofrece",
+          "label": "Marca y contenido",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R183-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R183-3",
           "category": "trabajo",
           "label": "Transvia",
           "year": null,
@@ -34,7 +51,7 @@
           "source": "dataset"
         },
         {
-          "id": "R183-2",
+          "id": "R183-4",
           "category": "estudios",
           "label": "ESIC",
           "year": 2019,
@@ -42,7 +59,7 @@
           "source": "dataset"
         },
         {
-          "id": "R183-3",
+          "id": "R183-5",
           "category": "estudios",
           "label": "Istituto Marangoni",
           "year": 2024,
@@ -50,7 +67,7 @@
           "source": "dataset"
         },
         {
-          "id": "R183-4",
+          "id": "R183-6",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -61,7 +78,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "Social Media Manager & PR",
         "trayectoria": "Social Media Manager & PR en Singularu. Vive en Valencia. Antes en: Transvia. Estudios: ESIC, Istituto Marangoni.",
         "busca": "",
@@ -73,18 +90,35 @@
       "id": "R056",
       "eventCode": "nova-claude",
       "name": "Clara B.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/6.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/48.jpg",
       "facts": [
         {
           "id": "R056-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R056-1",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R056-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2017,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R056-3",
           "category": "trabajo",
           "label": "VK",
           "year": null,
@@ -92,15 +126,16 @@
           "source": "dataset"
         },
         {
-          "id": "R056-2",
+          "id": "R056-4",
           "category": "trabajo",
           "label": "Dell",
-          "year": null,
+          "year": 2016,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": 2017
         },
         {
-          "id": "R056-3",
+          "id": "R056-5",
           "category": "trabajo",
           "label": "Peter-Service",
           "year": null,
@@ -108,7 +143,7 @@
           "source": "dataset"
         },
         {
-          "id": "R056-4",
+          "id": "R056-6",
           "category": "estudios",
           "label": "ITMO University",
           "year": 2012,
@@ -116,7 +151,7 @@
           "source": "dataset"
         },
         {
-          "id": "R056-5",
+          "id": "R056-7",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -124,7 +159,7 @@
           "source": "dataset"
         },
         {
-          "id": "R056-6",
+          "id": "R056-8",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -135,7 +170,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Staff QA Engineer",
         "trayectoria": "Staff QA Engineer en RingCentral. Vive en Valencia. Antes en: VK, Dell, Peter-Service. Estudios: ITMO University.",
         "busca": "",
@@ -147,18 +182,35 @@
       "id": "R081",
       "eventCode": "nova-claude",
       "name": "Gerardo T.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/3.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/9.jpg",
       "facts": [
         {
           "id": "R081-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R081-1",
+          "category": "ofrece",
+          "label": "Marca y contenido",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R081-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R081-3",
           "category": "trabajo",
           "label": "Designerlife",
           "year": null,
@@ -166,7 +218,7 @@
           "source": "dataset"
         },
         {
-          "id": "R081-2",
+          "id": "R081-4",
           "category": "trabajo",
           "label": "WE ARE STRAP",
           "year": null,
@@ -174,7 +226,7 @@
           "source": "dataset"
         },
         {
-          "id": "R081-3",
+          "id": "R081-5",
           "category": "trabajo",
           "label": "Snipes",
           "year": null,
@@ -182,7 +234,7 @@
           "source": "dataset"
         },
         {
-          "id": "R081-4",
+          "id": "R081-6",
           "category": "estudios",
           "label": "EDEM",
           "year": 2024,
@@ -190,7 +242,7 @@
           "source": "dataset"
         },
         {
-          "id": "R081-5",
+          "id": "R081-7",
           "category": "estudios",
           "label": "UPV",
           "year": 2020,
@@ -198,7 +250,7 @@
           "source": "dataset"
         },
         {
-          "id": "R081-6",
+          "id": "R081-8",
           "category": "estudios",
           "label": "Universidad de Valencia",
           "year": 2014,
@@ -206,7 +258,7 @@
           "source": "dataset"
         },
         {
-          "id": "R081-7",
+          "id": "R081-9",
           "category": "estudios",
           "label": "Australian Pacific College",
           "year": 2020,
@@ -214,7 +266,7 @@
           "source": "dataset"
         },
         {
-          "id": "R081-8",
+          "id": "R081-10",
           "category": "vivido",
           "label": "Australia",
           "year": null,
@@ -222,7 +274,7 @@
           "source": "dataset"
         },
         {
-          "id": "R081-9",
+          "id": "R081-11",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -233,7 +285,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "Brand Manager",
         "trayectoria": "Brand Manager en Singularu. Vive en Valencia. Antes en: Designerlife, WE ARE STRAP, Snipes. Estudios: EDEM, UPV, Universidad de Valencia, Australian Pacific College.",
         "busca": "",
@@ -245,26 +297,44 @@
       "id": "R004",
       "eventCode": "nova-claude",
       "name": "Elena V.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/9.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/27.jpg",
       "facts": [
         {
           "id": "R004-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Liderar equipos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R004-1",
-          "category": "trabajo",
-          "label": "Yandex",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R004-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2019,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R004-3",
+          "category": "trabajo",
+          "label": "Yandex",
+          "year": 2019,
+          "visible": true,
+          "source": "dataset",
+          "until": 2019
+        },
+        {
+          "id": "R004-4",
           "category": "trabajo",
           "label": "Elisoft",
           "year": null,
@@ -272,7 +342,7 @@
           "source": "dataset"
         },
         {
-          "id": "R004-3",
+          "id": "R004-5",
           "category": "trabajo",
           "label": "TYDEX",
           "year": null,
@@ -280,7 +350,7 @@
           "source": "dataset"
         },
         {
-          "id": "R004-4",
+          "id": "R004-6",
           "category": "estudios",
           "label": "ITMO University",
           "year": 2007,
@@ -288,7 +358,7 @@
           "source": "dataset"
         },
         {
-          "id": "R004-5",
+          "id": "R004-7",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -296,7 +366,7 @@
           "source": "dataset"
         },
         {
-          "id": "R004-6",
+          "id": "R004-8",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -307,7 +377,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Senior QA Engineer",
         "trayectoria": "Senior QA Engineer en RingCentral. Vive en Valencia. Antes en: Yandex, Elisoft, TYDEX. Estudios: ITMO University.",
         "busca": "",
@@ -319,18 +389,35 @@
       "id": "R005",
       "eventCode": "nova-claude",
       "name": "Jimena S.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/12.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/54.jpg",
       "facts": [
         {
           "id": "R005-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Marketing digital",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R005-1",
+          "category": "ofrece",
+          "label": "Marca y contenido",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R005-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2024,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R005-3",
           "category": "trabajo",
           "label": "Canal 7 Televalencia",
           "year": null,
@@ -338,7 +425,7 @@
           "source": "dataset"
         },
         {
-          "id": "R005-2",
+          "id": "R005-4",
           "category": "trabajo",
           "label": "Clínicas Carla Barber",
           "year": null,
@@ -346,7 +433,7 @@
           "source": "dataset"
         },
         {
-          "id": "R005-3",
+          "id": "R005-5",
           "category": "trabajo",
           "label": "Le Petit Salon",
           "year": null,
@@ -354,7 +441,7 @@
           "source": "dataset"
         },
         {
-          "id": "R005-4",
+          "id": "R005-6",
           "category": "estudios",
           "label": "Capitol FP",
           "year": 2022,
@@ -362,7 +449,7 @@
           "source": "dataset"
         },
         {
-          "id": "R005-5",
+          "id": "R005-7",
           "category": "estudios",
           "label": "Tevian Escuela de Estética",
           "year": 2017,
@@ -370,7 +457,7 @@
           "source": "dataset"
         },
         {
-          "id": "R005-6",
+          "id": "R005-8",
           "category": "vivido",
           "label": "Madrid",
           "year": null,
@@ -378,7 +465,7 @@
           "source": "dataset"
         },
         {
-          "id": "R005-7",
+          "id": "R005-9",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -389,7 +476,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "CM & Content Creator",
         "trayectoria": "CM & Content Creator en Singularu. Vive en Valencia. Antes en: Canal 7 Televalencia, Clínicas Carla Barber, Le Petit Salon. Estudios: Capitol FP, Tevian Escuela de Estética.",
         "busca": "",
@@ -401,18 +488,35 @@
       "id": "R019",
       "eventCode": "nova-claude",
       "name": "Jaime I.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/6.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/42.jpg",
       "facts": [
         {
           "id": "R019-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R019-1",
+          "category": "ofrece",
+          "label": "Liderar equipos",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R019-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R019-3",
           "category": "trabajo",
           "label": "GE",
           "year": null,
@@ -420,7 +524,7 @@
           "source": "dataset"
         },
         {
-          "id": "R019-2",
+          "id": "R019-4",
           "category": "trabajo",
           "label": "Motorola Solutions",
           "year": null,
@@ -428,7 +532,7 @@
           "source": "dataset"
         },
         {
-          "id": "R019-3",
+          "id": "R019-5",
           "category": "estudios",
           "label": "VOENMEH",
           "year": 2004,
@@ -436,7 +540,7 @@
           "source": "dataset"
         },
         {
-          "id": "R019-4",
+          "id": "R019-6",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -444,7 +548,7 @@
           "source": "dataset"
         },
         {
-          "id": "R019-5",
+          "id": "R019-7",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -455,7 +559,7 @@
       "seed": true,
       "work": {
         "sector": "GE",
-        "area": "Testing",
+        "area": "GE",
         "rol": "Senior QA Engineer",
         "trayectoria": "Senior QA Engineer en GE. Vive en Valencia. Antes en: RingCentral, Motorola Solutions. Estudios: VOENMEH.",
         "busca": "",
@@ -467,18 +571,35 @@
       "id": "R020",
       "eventCode": "nova-claude",
       "name": "Tomás S.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/9.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/48.jpg",
       "facts": [
         {
           "id": "R020-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R020-1",
+          "category": "ofrece",
+          "label": "Diseño de producto",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R020-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2016,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R020-3",
           "category": "estudios",
           "label": "UPV",
           "year": 2013,
@@ -486,7 +607,7 @@
           "source": "dataset"
         },
         {
-          "id": "R020-2",
+          "id": "R020-4",
           "category": "estudios",
           "label": "UOC",
           "year": 2021,
@@ -494,7 +615,7 @@
           "source": "dataset"
         },
         {
-          "id": "R020-3",
+          "id": "R020-5",
           "category": "tema",
           "label": "Diseño",
           "year": null,
@@ -505,7 +626,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Diseño",
+        "area": "Singularu",
         "rol": "Head of UX",
         "trayectoria": "Head of UX en Singularu. Vive en Valencia. Antes en: sin datos. Estudios: UPV, UOC.",
         "busca": "",
@@ -517,34 +638,53 @@
       "id": "R021",
       "eventCode": "nova-claude",
       "name": "Rebeca U.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/15.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/1.jpg",
       "facts": [
         {
           "id": "R021-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R021-1",
-          "category": "trabajo",
-          "label": "Diseño Global Meridiano",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R021-2",
           "category": "trabajo",
-          "label": "AB Soft",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2023,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R021-3",
+          "category": "trabajo",
+          "label": "Diseño Global Meridiano",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R021-4",
+          "category": "trabajo",
+          "label": "AB Soft",
+          "year": 2018,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R021-5",
           "category": "estudios",
           "label": "Academia de Telecomunicaciones de Odesa",
           "year": 2014,
@@ -552,7 +692,7 @@
           "source": "dataset"
         },
         {
-          "id": "R021-4",
+          "id": "R021-6",
           "category": "vivido",
           "label": "Odesa",
           "year": null,
@@ -560,7 +700,7 @@
           "source": "dataset"
         },
         {
-          "id": "R021-5",
+          "id": "R021-7",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -571,7 +711,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Quality Assurance Engineer",
         "trayectoria": "Quality Assurance Engineer en RingCentral. Vive en Valencia. Antes en: Diseño Global Meridiano, AB Soft. Estudios: Academia de Telecomunicaciones de Odesa.",
         "busca": "",
@@ -583,34 +723,53 @@
       "id": "R022",
       "eventCode": "nova-claude",
       "name": "Olivia H.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/18.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/2.jpg",
       "facts": [
         {
           "id": "R022-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Liderar equipos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R022-1",
-          "category": "trabajo",
-          "label": "Diseño Global Meridiano",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R022-2",
           "category": "trabajo",
-          "label": "AB Soft",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2023,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R022-3",
+          "category": "trabajo",
+          "label": "Diseño Global Meridiano",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R022-4",
+          "category": "trabajo",
+          "label": "AB Soft",
+          "year": 2012,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R022-5",
           "category": "estudios",
           "label": "Academia de Telecomunicaciones de Odesa",
           "year": 2007,
@@ -618,7 +777,7 @@
           "source": "dataset"
         },
         {
-          "id": "R022-4",
+          "id": "R022-6",
           "category": "vivido",
           "label": "Odesa",
           "year": null,
@@ -626,7 +785,7 @@
           "source": "dataset"
         },
         {
-          "id": "R022-5",
+          "id": "R022-7",
           "category": "vivido",
           "label": "Torrent",
           "year": null,
@@ -634,7 +793,7 @@
           "source": "dataset"
         },
         {
-          "id": "R022-6",
+          "id": "R022-8",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -645,7 +804,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Senior SDET",
         "trayectoria": "Senior SDET en RingCentral. Vive en Torrent. Antes en: Diseño Global Meridiano, AB Soft. Estudios: Academia de Telecomunicaciones de Odesa.",
         "busca": "",
@@ -657,26 +816,44 @@
       "id": "R023",
       "eventCode": "nova-claude",
       "name": "Abril M.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/21.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/11.jpg",
       "facts": [
         {
           "id": "R023-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Liderar equipos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R023-1",
-          "category": "trabajo",
-          "label": "Decathlon",
+          "category": "ofrece",
+          "label": "Selección de personal",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R023-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2025,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R023-3",
+          "category": "trabajo",
+          "label": "Decathlon",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": 2025
+        },
+        {
+          "id": "R023-4",
           "category": "trabajo",
           "label": "NATUWA",
           "year": null,
@@ -684,7 +861,7 @@
           "source": "dataset"
         },
         {
-          "id": "R023-3",
+          "id": "R023-5",
           "category": "estudios",
           "label": "UPV",
           "year": 2014,
@@ -692,7 +869,7 @@
           "source": "dataset"
         },
         {
-          "id": "R023-4",
+          "id": "R023-6",
           "category": "vivido",
           "label": "Cantabria",
           "year": null,
@@ -700,17 +877,9 @@
           "source": "dataset"
         },
         {
-          "id": "R023-5",
+          "id": "R023-7",
           "category": "vivido",
           "label": "Costa Rica",
-          "year": null,
-          "visible": true,
-          "source": "dataset"
-        },
-        {
-          "id": "R023-6",
-          "category": "tema",
-          "label": "",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -719,7 +888,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "",
+        "area": "Singularu",
         "rol": "Talent Acquisition Specialist",
         "trayectoria": "Talent Acquisition Specialist en Singularu. Vive en Valencia. Antes en: Decathlon, NATUWA. Estudios: UPV.",
         "busca": "",
@@ -731,18 +900,35 @@
       "id": "R026",
       "eventCode": "nova-claude",
       "name": "Remedios B.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/24.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/29.jpg",
       "facts": [
         {
           "id": "R026-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Montar un proyecto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R026-1",
+          "category": "ofrece",
+          "label": "Analítica de datos",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R026-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2024,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R026-3",
           "category": "trabajo",
           "label": "Caixa Popular",
           "year": null,
@@ -750,7 +936,7 @@
           "source": "dataset"
         },
         {
-          "id": "R026-2",
+          "id": "R026-4",
           "category": "estudios",
           "label": "UPV",
           "year": 2017,
@@ -758,7 +944,7 @@
           "source": "dataset"
         },
         {
-          "id": "R026-3",
+          "id": "R026-5",
           "category": "tema",
           "label": "Datos",
           "year": null,
@@ -769,7 +955,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Datos",
+        "area": "Singularu",
         "rol": "Data Analyst",
         "trayectoria": "Data Analyst en Singularu. Vive en Valencia. Antes en: Caixa Popular. Estudios: UPV.",
         "busca": "",
@@ -781,18 +967,35 @@
       "id": "R027",
       "eventCode": "nova-claude",
       "name": "Julián N.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/12.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/54.jpg",
       "facts": [
         {
           "id": "R027-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R027-1",
+          "category": "ofrece",
+          "label": "Finanzas",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R027-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2023,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R027-3",
           "category": "trabajo",
           "label": "anartxy",
           "year": null,
@@ -800,7 +1003,7 @@
           "source": "dataset"
         },
         {
-          "id": "R027-2",
+          "id": "R027-4",
           "category": "trabajo",
           "label": "Mayland Research",
           "year": null,
@@ -808,7 +1011,7 @@
           "source": "dataset"
         },
         {
-          "id": "R027-3",
+          "id": "R027-5",
           "category": "trabajo",
           "label": "Infortisa",
           "year": null,
@@ -816,7 +1019,7 @@
           "source": "dataset"
         },
         {
-          "id": "R027-4",
+          "id": "R027-6",
           "category": "estudios",
           "label": "Universidad de Valencia",
           "year": 2016,
@@ -824,7 +1027,7 @@
           "source": "dataset"
         },
         {
-          "id": "R027-5",
+          "id": "R027-7",
           "category": "estudios",
           "label": "Beijing Technology and Business University",
           "year": 2006,
@@ -832,17 +1035,9 @@
           "source": "dataset"
         },
         {
-          "id": "R027-6",
+          "id": "R027-8",
           "category": "vivido",
           "label": "Pekín",
-          "year": null,
-          "visible": true,
-          "source": "dataset"
-        },
-        {
-          "id": "R027-7",
-          "category": "tema",
-          "label": "",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -851,7 +1046,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "",
+        "area": "Singularu",
         "rol": "VP of Procurement",
         "trayectoria": "VP of Procurement en Singularu. Vive en Valencia. Antes en: anartxy, Mayland Research, Infortisa. Estudios: Universidad de Valencia, Beijing Technology and Business University.",
         "busca": "",
@@ -863,18 +1058,35 @@
       "id": "R031",
       "eventCode": "nova-claude",
       "name": "Abril B.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/27.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/38.jpg",
       "facts": [
         {
           "id": "R031-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R031-1",
+          "category": "ofrece",
+          "label": "Marketing digital",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R031-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2023,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R031-3",
           "category": "trabajo",
           "label": "SKLUM",
           "year": null,
@@ -882,15 +1094,16 @@
           "source": "dataset"
         },
         {
-          "id": "R031-2",
+          "id": "R031-4",
           "category": "trabajo",
           "label": "Druni",
-          "year": null,
+          "year": 2021,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": 2022
         },
         {
-          "id": "R031-3",
+          "id": "R031-5",
           "category": "estudios",
           "label": "Universidad de Valencia",
           "year": 2019,
@@ -898,7 +1111,7 @@
           "source": "dataset"
         },
         {
-          "id": "R031-4",
+          "id": "R031-6",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -909,7 +1122,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "Ecommerce & Marketplace",
         "trayectoria": "Ecommerce & Marketplace en Singularu. Vive en Valencia. Antes en: SKLUM, Druni. Estudios: Universidad de Valencia.",
         "busca": "",
@@ -921,18 +1134,35 @@
       "id": "R036",
       "eventCode": "nova-claude",
       "name": "Carmen H.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/30.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/47.jpg",
       "facts": [
         {
           "id": "R036-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Marca y contenido",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R036-1",
+          "category": "ofrece",
+          "label": "Marketing digital",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R036-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2020,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R036-3",
           "category": "trabajo",
           "label": "THE-ARE",
           "year": null,
@@ -940,7 +1170,7 @@
           "source": "dataset"
         },
         {
-          "id": "R036-2",
+          "id": "R036-4",
           "category": "estudios",
           "label": "Universidad de Valencia",
           "year": 2011,
@@ -948,7 +1178,7 @@
           "source": "dataset"
         },
         {
-          "id": "R036-3",
+          "id": "R036-5",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -959,7 +1189,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "Outbound Manager",
         "trayectoria": "Outbound Manager en Singularu. Vive en Valencia. Antes en: THE-ARE. Estudios: Universidad de Valencia.",
         "busca": "",
@@ -971,26 +1201,44 @@
       "id": "R037",
       "eventCode": "nova-claude",
       "name": "Ángela D.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/33.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/49.jpg",
       "facts": [
         {
           "id": "R037-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R037-1",
-          "category": "trabajo",
-          "label": "Decathlon",
+          "category": "ofrece",
+          "label": "Marketing digital",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R037-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2024,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R037-3",
+          "category": "trabajo",
+          "label": "Decathlon",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R037-4",
           "category": "estudios",
           "label": "EDEM",
           "year": 2023,
@@ -998,7 +1246,7 @@
           "source": "dataset"
         },
         {
-          "id": "R037-3",
+          "id": "R037-5",
           "category": "estudios",
           "label": "Universidad de Alicante",
           "year": 2018,
@@ -1006,7 +1254,7 @@
           "source": "dataset"
         },
         {
-          "id": "R037-4",
+          "id": "R037-6",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -1017,7 +1265,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "CRM Manager",
         "trayectoria": "CRM Manager en Singularu. Vive en Valencia. Antes en: Decathlon. Estudios: EDEM, Universidad de Alicante.",
         "busca": "",
@@ -1029,18 +1277,35 @@
       "id": "R047",
       "eventCode": "nova-claude",
       "name": "Dolores G.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/36.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/56.jpg",
       "facts": [
         {
           "id": "R047-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R047-1",
+          "category": "ofrece",
+          "label": "Marketing digital",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R047-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2024,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R047-3",
           "category": "trabajo",
           "label": "Lecoc Arquitectura",
           "year": null,
@@ -1048,7 +1313,7 @@
           "source": "dataset"
         },
         {
-          "id": "R047-2",
+          "id": "R047-4",
           "category": "trabajo",
           "label": "Vicky Foods",
           "year": null,
@@ -1056,7 +1321,7 @@
           "source": "dataset"
         },
         {
-          "id": "R047-3",
+          "id": "R047-5",
           "category": "estudios",
           "label": "ESIC",
           "year": 2023,
@@ -1064,7 +1329,7 @@
           "source": "dataset"
         },
         {
-          "id": "R047-4",
+          "id": "R047-6",
           "category": "estudios",
           "label": "Universidad de Valencia",
           "year": 2019,
@@ -1072,7 +1337,7 @@
           "source": "dataset"
         },
         {
-          "id": "R047-5",
+          "id": "R047-7",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -1083,7 +1348,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "Marketplaces Trainee",
         "trayectoria": "Marketplaces Trainee en Singularu. Vive en Valencia. Antes en: Lecoc Arquitectura, Vicky Foods. Estudios: ESIC, Universidad de Valencia.",
         "busca": "",
@@ -1095,18 +1360,35 @@
       "id": "R051",
       "eventCode": "nova-claude",
       "name": "Mario C.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/15.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/90.jpg",
       "facts": [
         {
           "id": "R051-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R051-1",
+          "category": "ofrece",
+          "label": "Diseño de producto",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R051-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2024,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R051-3",
           "category": "trabajo",
           "label": "UPV",
           "year": null,
@@ -1114,7 +1396,7 @@
           "source": "dataset"
         },
         {
-          "id": "R051-2",
+          "id": "R051-4",
           "category": "estudios",
           "label": "UPV",
           "year": 2019,
@@ -1122,7 +1404,7 @@
           "source": "dataset"
         },
         {
-          "id": "R051-3",
+          "id": "R051-5",
           "category": "estudios",
           "label": "CEI",
           "year": 2024,
@@ -1130,7 +1412,7 @@
           "source": "dataset"
         },
         {
-          "id": "R051-4",
+          "id": "R051-6",
           "category": "estudios",
           "label": "Accademia di Belle Arti di Napoli",
           "year": 2021,
@@ -1138,7 +1420,7 @@
           "source": "dataset"
         },
         {
-          "id": "R051-5",
+          "id": "R051-7",
           "category": "vivido",
           "label": "Nápoles",
           "year": null,
@@ -1146,7 +1428,7 @@
           "source": "dataset"
         },
         {
-          "id": "R051-6",
+          "id": "R051-8",
           "category": "tema",
           "label": "Diseño",
           "year": null,
@@ -1157,7 +1439,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Diseño",
+        "area": "Singularu",
         "rol": "UX/UI Designer",
         "trayectoria": "UX/UI Designer en Singularu. Vive en Valencia. Antes en: UPV. Estudios: UPV, CEI, Accademia di Belle Arti di Napoli.",
         "busca": "",
@@ -1169,18 +1451,35 @@
       "id": "R077",
       "eventCode": "nova-claude",
       "name": "Francisco P.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/18.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/93.jpg",
       "facts": [
         {
           "id": "R077-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Marketing digital",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R077-1",
+          "category": "ofrece",
+          "label": "Diseño de producto",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R077-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2024,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R077-3",
           "category": "estudios",
           "label": "CEI",
           "year": 2023,
@@ -1188,7 +1487,7 @@
           "source": "dataset"
         },
         {
-          "id": "R077-2",
+          "id": "R077-4",
           "category": "estudios",
           "label": "EHU",
           "year": 2018,
@@ -1196,7 +1495,7 @@
           "source": "dataset"
         },
         {
-          "id": "R077-3",
+          "id": "R077-5",
           "category": "tema",
           "label": "Diseño",
           "year": null,
@@ -1207,7 +1506,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Diseño",
+        "area": "Singularu",
         "rol": "Graphic Design Specialist",
         "trayectoria": "Graphic Design Specialist en Singularu. Vive en Valencia. Antes en: sin datos. Estudios: CEI, EHU.",
         "busca": "",
@@ -1219,18 +1518,35 @@
       "id": "R083",
       "eventCode": "nova-claude",
       "name": "Jesús R.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/21.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/96.jpg",
       "facts": [
         {
           "id": "R083-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R083-1",
+          "category": "ofrece",
+          "label": "Marketing digital",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R083-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2020,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R083-3",
           "category": "trabajo",
           "label": "GLOWFILTER",
           "year": null,
@@ -1238,7 +1554,7 @@
           "source": "dataset"
         },
         {
-          "id": "R083-2",
+          "id": "R083-4",
           "category": "trabajo",
           "label": "ISTOBAL",
           "year": null,
@@ -1246,7 +1562,7 @@
           "source": "dataset"
         },
         {
-          "id": "R083-3",
+          "id": "R083-5",
           "category": "estudios",
           "label": "UPV",
           "year": 2015,
@@ -1254,7 +1570,7 @@
           "source": "dataset"
         },
         {
-          "id": "R083-4",
+          "id": "R083-6",
           "category": "estudios",
           "label": "KSchool",
           "year": 2023,
@@ -1262,7 +1578,7 @@
           "source": "dataset"
         },
         {
-          "id": "R083-5",
+          "id": "R083-7",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -1273,7 +1589,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "VP of Marketing",
         "trayectoria": "VP of Marketing en Singularu. Vive en Valencia. Antes en: GLOWFILTER, ISTOBAL. Estudios: UPV, KSchool.",
         "busca": "",
@@ -1285,18 +1601,35 @@
       "id": "R131",
       "eventCode": "nova-claude",
       "name": "Manuel J.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/24.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/39.jpg",
       "facts": [
         {
           "id": "R131-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Montar un proyecto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R131-1",
+          "category": "ofrece",
+          "label": "Marketing digital",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R131-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2018,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R131-3",
           "category": "trabajo",
           "label": "Forward Media",
           "year": null,
@@ -1304,7 +1637,7 @@
           "source": "dataset"
         },
         {
-          "id": "R131-2",
+          "id": "R131-4",
           "category": "trabajo",
           "label": "Arena Media",
           "year": null,
@@ -1312,7 +1645,7 @@
           "source": "dataset"
         },
         {
-          "id": "R131-3",
+          "id": "R131-5",
           "category": "estudios",
           "label": "EOI",
           "year": 2013,
@@ -1320,7 +1653,7 @@
           "source": "dataset"
         },
         {
-          "id": "R131-4",
+          "id": "R131-6",
           "category": "vivido",
           "label": "Madrid",
           "year": null,
@@ -1328,7 +1661,7 @@
           "source": "dataset"
         },
         {
-          "id": "R131-5",
+          "id": "R131-7",
           "category": "vivido",
           "label": "Santander",
           "year": null,
@@ -1336,7 +1669,7 @@
           "source": "dataset"
         },
         {
-          "id": "R131-6",
+          "id": "R131-8",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -1347,7 +1680,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Marketing",
+        "area": "Singularu",
         "rol": "Head of Marketing",
         "trayectoria": "Head of Marketing en Singularu. Vive en Valencia. Antes en: Forward Media, Arena Media. Estudios: EOI.",
         "busca": "",
@@ -1359,18 +1692,35 @@
       "id": "R132",
       "eventCode": "nova-claude",
       "name": "Julián B.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/27.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/24.jpg",
       "facts": [
         {
           "id": "R132-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Marketing digital",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R132-1",
+          "category": "ofrece",
+          "label": "Marca y contenido",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R132-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2025,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R132-3",
           "category": "trabajo",
           "label": "Grupo Idex",
           "year": null,
@@ -1378,7 +1728,7 @@
           "source": "dataset"
         },
         {
-          "id": "R132-2",
+          "id": "R132-4",
           "category": "trabajo",
           "label": "Imedes",
           "year": null,
@@ -1386,7 +1736,7 @@
           "source": "dataset"
         },
         {
-          "id": "R132-3",
+          "id": "R132-5",
           "category": "trabajo",
           "label": "KULTO",
           "year": null,
@@ -1394,7 +1744,7 @@
           "source": "dataset"
         },
         {
-          "id": "R132-4",
+          "id": "R132-6",
           "category": "trabajo",
           "label": "Marquistas",
           "year": null,
@@ -1402,7 +1752,7 @@
           "source": "dataset"
         },
         {
-          "id": "R132-5",
+          "id": "R132-7",
           "category": "estudios",
           "label": "thePower",
           "year": 2024,
@@ -1410,7 +1760,7 @@
           "source": "dataset"
         },
         {
-          "id": "R132-6",
+          "id": "R132-8",
           "category": "estudios",
           "label": "CEI",
           "year": 2022,
@@ -1418,7 +1768,7 @@
           "source": "dataset"
         },
         {
-          "id": "R132-7",
+          "id": "R132-9",
           "category": "estudios",
           "label": "CESINE",
           "year": 2018,
@@ -1426,7 +1776,7 @@
           "source": "dataset"
         },
         {
-          "id": "R132-8",
+          "id": "R132-10",
           "category": "estudios",
           "label": "Nottingham Trent University",
           "year": 2015,
@@ -1434,7 +1784,7 @@
           "source": "dataset"
         },
         {
-          "id": "R132-9",
+          "id": "R132-11",
           "category": "vivido",
           "label": "Santander",
           "year": null,
@@ -1442,17 +1792,9 @@
           "source": "dataset"
         },
         {
-          "id": "R132-10",
+          "id": "R132-12",
           "category": "vivido",
           "label": "Nottingham",
-          "year": null,
-          "visible": true,
-          "source": "dataset"
-        },
-        {
-          "id": "R132-11",
-          "category": "tema",
-          "label": "",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -1461,7 +1803,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "",
+        "area": "Singularu",
         "rol": "Producer, comunicación y eventos",
         "trayectoria": "Producer, comunicación y eventos en Singularu. Vive en Valencia. Antes en: Grupo Idex, Imedes, KULTO, Marquistas. Estudios: thePower, CEI, CESINE, Nottingham Trent University.",
         "busca": "",
@@ -1473,18 +1815,35 @@
       "id": "R133",
       "eventCode": "nova-claude",
       "name": "Alba E.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/39.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/59.jpg",
       "facts": [
         {
           "id": "R133-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Marketing digital",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R133-1",
+          "category": "ofrece",
+          "label": "Marca y contenido",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R133-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2026,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R133-3",
           "category": "trabajo",
           "label": "Tempe Inditex",
           "year": null,
@@ -1492,7 +1851,7 @@
           "source": "dataset"
         },
         {
-          "id": "R133-2",
+          "id": "R133-4",
           "category": "trabajo",
           "label": "ScrapWorld",
           "year": null,
@@ -1500,7 +1859,7 @@
           "source": "dataset"
         },
         {
-          "id": "R133-3",
+          "id": "R133-5",
           "category": "trabajo",
           "label": "La Tropa Produce",
           "year": null,
@@ -1508,7 +1867,7 @@
           "source": "dataset"
         },
         {
-          "id": "R133-4",
+          "id": "R133-6",
           "category": "estudios",
           "label": "UNIR",
           "year": 2023,
@@ -1516,7 +1875,7 @@
           "source": "dataset"
         },
         {
-          "id": "R133-5",
+          "id": "R133-7",
           "category": "estudios",
           "label": "Condé Nast College",
           "year": 2022,
@@ -1524,7 +1883,7 @@
           "source": "dataset"
         },
         {
-          "id": "R133-6",
+          "id": "R133-8",
           "category": "estudios",
           "label": "Northeastern State University",
           "year": 2021,
@@ -1532,7 +1891,7 @@
           "source": "dataset"
         },
         {
-          "id": "R133-7",
+          "id": "R133-9",
           "category": "vivido",
           "label": "Madrid",
           "year": null,
@@ -1540,17 +1899,9 @@
           "source": "dataset"
         },
         {
-          "id": "R133-8",
+          "id": "R133-10",
           "category": "vivido",
           "label": "Estados Unidos",
-          "year": null,
-          "visible": true,
-          "source": "dataset"
-        },
-        {
-          "id": "R133-9",
-          "category": "tema",
-          "label": "",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -1559,7 +1910,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "",
+        "area": "Singularu",
         "rol": "Producer",
         "trayectoria": "Producer en Singularu. Vive en Valencia. Antes en: Tempe Inditex, ScrapWorld, La Tropa Produce. Estudios: UNIR, Condé Nast College, Northeastern State University.",
         "busca": "",
@@ -1571,26 +1922,44 @@
       "id": "R151",
       "eventCode": "nova-claude",
       "name": "Zaida P.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/42.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/68.jpg",
       "facts": [
         {
           "id": "R151-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R151-1",
-          "category": "trabajo",
-          "label": "Druni",
+          "category": "ofrece",
+          "label": "Selección de personal",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R151-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2020,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R151-3",
+          "category": "trabajo",
+          "label": "Druni",
+          "year": 2019,
+          "visible": true,
+          "source": "dataset",
+          "until": 2020
+        },
+        {
+          "id": "R151-4",
           "category": "trabajo",
           "label": "Pret A Manger",
           "year": null,
@@ -1598,7 +1967,7 @@
           "source": "dataset"
         },
         {
-          "id": "R151-3",
+          "id": "R151-5",
           "category": "estudios",
           "label": "Universidad de Valencia",
           "year": 2012,
@@ -1606,7 +1975,7 @@
           "source": "dataset"
         },
         {
-          "id": "R151-4",
+          "id": "R151-6",
           "category": "estudios",
           "label": "CEF",
           "year": 2026,
@@ -1614,17 +1983,9 @@
           "source": "dataset"
         },
         {
-          "id": "R151-5",
+          "id": "R151-7",
           "category": "vivido",
           "label": "Londres",
-          "year": null,
-          "visible": true,
-          "source": "dataset"
-        },
-        {
-          "id": "R151-6",
-          "category": "tema",
-          "label": "",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -1633,7 +1994,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "",
+        "area": "Singularu",
         "rol": "HR Business Partner",
         "trayectoria": "HR Business Partner en Singularu. Vive en Valencia. Antes en: Druni, Pret A Manger. Estudios: Universidad de Valencia, CEF.",
         "busca": "",
@@ -1645,18 +2006,35 @@
       "id": "R152",
       "eventCode": "nova-claude",
       "name": "Tomás Z.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/30.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/60.jpg",
       "facts": [
         {
           "id": "R152-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Finanzas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R152-1",
+          "category": "ofrece",
+          "label": "Liderar equipos",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R152-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R152-3",
           "category": "trabajo",
           "label": "Adolfo Domínguez",
           "year": null,
@@ -1664,7 +2042,7 @@
           "source": "dataset"
         },
         {
-          "id": "R152-2",
+          "id": "R152-4",
           "category": "trabajo",
           "label": "Pull&Bear",
           "year": null,
@@ -1672,7 +2050,7 @@
           "source": "dataset"
         },
         {
-          "id": "R152-3",
+          "id": "R152-5",
           "category": "estudios",
           "label": "Universidad de Alicante",
           "year": 2007,
@@ -1680,18 +2058,10 @@
           "source": "dataset"
         },
         {
-          "id": "R152-4",
+          "id": "R152-6",
           "category": "estudios",
           "label": "EDEM",
           "year": 2025,
-          "visible": true,
-          "source": "dataset"
-        },
-        {
-          "id": "R152-5",
-          "category": "tema",
-          "label": "",
-          "year": null,
           "visible": true,
           "source": "dataset"
         }
@@ -1699,7 +2069,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "",
+        "area": "Singularu",
         "rol": "RSC Manager",
         "trayectoria": "RSC Manager en Singularu. Vive en Valencia. Antes en: Adolfo Domínguez, Pull&Bear. Estudios: Universidad de Alicante, EDEM.",
         "busca": "",
@@ -1711,18 +2081,35 @@
       "id": "R153",
       "eventCode": "nova-claude",
       "name": "Víctor J.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/33.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/75.jpg",
       "facts": [
         {
           "id": "R153-0",
-          "category": "trabajo",
-          "label": "Singularu",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R153-1",
+          "category": "ofrece",
+          "label": "Finanzas",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R153-2",
+          "category": "trabajo",
+          "label": "Singularu",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R153-3",
           "category": "trabajo",
           "label": "Luckia",
           "year": null,
@@ -1730,7 +2117,7 @@
           "source": "dataset"
         },
         {
-          "id": "R153-2",
+          "id": "R153-4",
           "category": "trabajo",
           "label": "Altair",
           "year": null,
@@ -1738,7 +2125,7 @@
           "source": "dataset"
         },
         {
-          "id": "R153-3",
+          "id": "R153-5",
           "category": "trabajo",
           "label": "HGBS",
           "year": null,
@@ -1746,7 +2133,7 @@
           "source": "dataset"
         },
         {
-          "id": "R153-4",
+          "id": "R153-6",
           "category": "estudios",
           "label": "UPV",
           "year": 2011,
@@ -1754,17 +2141,9 @@
           "source": "dataset"
         },
         {
-          "id": "R153-5",
+          "id": "R153-7",
           "category": "vivido",
           "label": "Barcelona",
-          "year": null,
-          "visible": true,
-          "source": "dataset"
-        },
-        {
-          "id": "R153-6",
-          "category": "tema",
-          "label": "",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -1773,7 +2152,7 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "",
+        "area": "Singularu",
         "rol": "VP of Finance",
         "trayectoria": "VP of Finance en Singularu. Vive en Valencia. Antes en: Luckia, Altair, HGBS. Estudios: UPV.",
         "busca": "",
@@ -1785,26 +2164,44 @@
       "id": "R171",
       "eventCode": "nova-claude",
       "name": "Irene D.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/45.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/70.jpg",
       "facts": [
         {
           "id": "R171-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Liderar equipos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R171-1",
-          "category": "trabajo",
-          "label": "DINS",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R171-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R171-3",
+          "category": "trabajo",
+          "label": "DINS",
+          "year": 2020,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R171-4",
           "category": "estudios",
           "label": "IU International",
           "year": 2024,
@@ -1812,7 +2209,7 @@
           "source": "dataset"
         },
         {
-          "id": "R171-3",
+          "id": "R171-5",
           "category": "estudios",
           "label": "Universidad LETI de San Petersburgo",
           "year": 2019,
@@ -1820,7 +2217,7 @@
           "source": "dataset"
         },
         {
-          "id": "R171-4",
+          "id": "R171-6",
           "category": "estudios",
           "label": "VOENMEH",
           "year": 2015,
@@ -1828,7 +2225,7 @@
           "source": "dataset"
         },
         {
-          "id": "R171-5",
+          "id": "R171-7",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -1836,7 +2233,7 @@
           "source": "dataset"
         },
         {
-          "id": "R171-6",
+          "id": "R171-8",
           "category": "vivido",
           "label": "Tel Aviv",
           "year": null,
@@ -1844,7 +2241,7 @@
           "source": "dataset"
         },
         {
-          "id": "R171-7",
+          "id": "R171-9",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -1855,7 +2252,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "QA Engineer",
         "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: DINS. Estudios: IU International, Universidad LETI de San Petersburgo, VOENMEH.",
         "busca": "",
@@ -1867,26 +2264,44 @@
       "id": "R172",
       "eventCode": "nova-claude",
       "name": "Óscar B.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/36.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/2.jpg",
       "facts": [
         {
           "id": "R172-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Diseño de producto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R172-1",
-          "category": "trabajo",
-          "label": "DINS",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R172-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2023,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R172-3",
+          "category": "trabajo",
+          "label": "DINS",
+          "year": 2019,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R172-4",
           "category": "trabajo",
           "label": "ARRIVAL",
           "year": null,
@@ -1894,7 +2309,7 @@
           "source": "dataset"
         },
         {
-          "id": "R172-3",
+          "id": "R172-5",
           "category": "estudios",
           "label": "Volga Region State University",
           "year": 2014,
@@ -1902,7 +2317,7 @@
           "source": "dataset"
         },
         {
-          "id": "R172-4",
+          "id": "R172-6",
           "category": "estudios",
           "label": "Volzhsky University",
           "year": 2006,
@@ -1910,7 +2325,7 @@
           "source": "dataset"
         },
         {
-          "id": "R172-5",
+          "id": "R172-7",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -1918,7 +2333,7 @@
           "source": "dataset"
         },
         {
-          "id": "R172-6",
+          "id": "R172-8",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -1929,7 +2344,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Staff QA Engineer",
         "trayectoria": "Staff QA Engineer en RingCentral. Vive en Valencia. Antes en: DINS, ARRIVAL. Estudios: Volga Region State University, Volzhsky University.",
         "busca": "",
@@ -1941,26 +2356,44 @@
       "id": "R179",
       "eventCode": "nova-claude",
       "name": "Daniela M.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/48.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/71.jpg",
       "facts": [
         {
           "id": "R179-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Montar un proyecto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R179-1",
-          "category": "trabajo",
-          "label": "Dell",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R179-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2015,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R179-3",
+          "category": "trabajo",
+          "label": "Dell",
+          "year": 2012,
+          "visible": true,
+          "source": "dataset",
+          "until": 2013
+        },
+        {
+          "id": "R179-4",
           "category": "trabajo",
           "label": "i-Free",
           "year": null,
@@ -1968,7 +2401,7 @@
           "source": "dataset"
         },
         {
-          "id": "R179-3",
+          "id": "R179-5",
           "category": "trabajo",
           "label": "OTR",
           "year": null,
@@ -1976,7 +2409,7 @@
           "source": "dataset"
         },
         {
-          "id": "R179-4",
+          "id": "R179-6",
           "category": "estudios",
           "label": "Russian State Economic University",
           "year": 2000,
@@ -1984,7 +2417,7 @@
           "source": "dataset"
         },
         {
-          "id": "R179-5",
+          "id": "R179-7",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -1992,7 +2425,7 @@
           "source": "dataset"
         },
         {
-          "id": "R179-6",
+          "id": "R179-8",
           "category": "vivido",
           "label": "Rostov del Don",
           "year": null,
@@ -2000,7 +2433,7 @@
           "source": "dataset"
         },
         {
-          "id": "R179-7",
+          "id": "R179-9",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2011,7 +2444,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Lead QA Engineer",
         "trayectoria": "Lead QA Engineer en RingCentral. Vive en Valencia. Antes en: Dell, i-Free, OTR. Estudios: Russian State Economic University.",
         "busca": "",
@@ -2023,42 +2456,62 @@
       "id": "R180",
       "eventCode": "nova-claude",
       "name": "Alberto O.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/39.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/4.jpg",
       "facts": [
         {
           "id": "R180-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R180-1",
-          "category": "trabajo",
-          "label": "JettyCloud",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R180-2",
           "category": "trabajo",
-          "label": "DINS",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2024,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R180-3",
           "category": "trabajo",
-          "label": "Yandex",
-          "year": null,
+          "label": "JettyCloud",
+          "year": 2022,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": 2024
         },
         {
           "id": "R180-4",
+          "category": "trabajo",
+          "label": "DINS",
+          "year": 2020,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R180-5",
+          "category": "trabajo",
+          "label": "Yandex",
+          "year": 2020,
+          "visible": true,
+          "source": "dataset",
+          "until": 2020
+        },
+        {
+          "id": "R180-6",
           "category": "trabajo",
           "label": "Testbirds",
           "year": null,
@@ -2066,7 +2519,7 @@
           "source": "dataset"
         },
         {
-          "id": "R180-5",
+          "id": "R180-7",
           "category": "estudios",
           "label": "Voronezh State University",
           "year": 2010,
@@ -2074,7 +2527,7 @@
           "source": "dataset"
         },
         {
-          "id": "R180-6",
+          "id": "R180-8",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -2082,7 +2535,7 @@
           "source": "dataset"
         },
         {
-          "id": "R180-7",
+          "id": "R180-9",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2093,7 +2546,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "QA Engineer",
         "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, Yandex, Testbirds. Estudios: Voronezh State University.",
         "busca": "",
@@ -2105,26 +2558,44 @@
       "id": "R185",
       "eventCode": "nova-claude",
       "name": "Salomé T.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/51.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/74.jpg",
       "facts": [
         {
           "id": "R185-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R185-1",
-          "category": "trabajo",
-          "label": "AB Soft",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R185-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2023,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R185-3",
+          "category": "trabajo",
+          "label": "AB Soft",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R185-4",
           "category": "vivido",
           "label": "Odesa",
           "year": null,
@@ -2132,7 +2603,7 @@
           "source": "dataset"
         },
         {
-          "id": "R185-3",
+          "id": "R185-5",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2143,7 +2614,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "QA Engineer",
         "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: AB Soft. Estudios: sin datos.",
         "busca": "",
@@ -2155,42 +2626,62 @@
       "id": "R115",
       "eventCode": "nova-claude",
       "name": "Ernesto T.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/42.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/13.jpg",
       "facts": [
         {
           "id": "R115-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Montar un proyecto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R115-1",
-          "category": "trabajo",
-          "label": "JettyCloud",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R115-2",
           "category": "trabajo",
-          "label": "DINS",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2024,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R115-3",
           "category": "trabajo",
-          "label": "Yandex",
-          "year": null,
+          "label": "JettyCloud",
+          "year": 2022,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": 2024
         },
         {
           "id": "R115-4",
+          "category": "trabajo",
+          "label": "DINS",
+          "year": 2020,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R115-5",
+          "category": "trabajo",
+          "label": "Yandex",
+          "year": 2019,
+          "visible": true,
+          "source": "dataset",
+          "until": 2020
+        },
+        {
+          "id": "R115-6",
           "category": "vivido",
           "label": "Tiflis",
           "year": null,
@@ -2198,7 +2689,7 @@
           "source": "dataset"
         },
         {
-          "id": "R115-5",
+          "id": "R115-7",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -2206,7 +2697,7 @@
           "source": "dataset"
         },
         {
-          "id": "R115-6",
+          "id": "R115-8",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2217,7 +2708,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "QA Engineer",
         "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, Yandex. Estudios: sin datos.",
         "busca": "",
@@ -2229,34 +2720,53 @@
       "id": "R008",
       "eventCode": "nova-claude",
       "name": "Elisa B.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/54.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/77.jpg",
       "facts": [
         {
           "id": "R008-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Liderar equipos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R008-1",
-          "category": "trabajo",
-          "label": "Diseño Global Meridiano",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R008-2",
           "category": "trabajo",
-          "label": "AB Soft",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2023,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R008-3",
+          "category": "trabajo",
+          "label": "Diseño Global Meridiano",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R008-4",
+          "category": "trabajo",
+          "label": "AB Soft",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R008-5",
           "category": "estudios",
           "label": "Odesa National Pedagogical University",
           "year": 2012,
@@ -2264,7 +2774,7 @@
           "source": "dataset"
         },
         {
-          "id": "R008-4",
+          "id": "R008-6",
           "category": "estudios",
           "label": "Kyiv National University of Culture and Art",
           "year": 2008,
@@ -2272,7 +2782,7 @@
           "source": "dataset"
         },
         {
-          "id": "R008-5",
+          "id": "R008-7",
           "category": "vivido",
           "label": "Odesa",
           "year": null,
@@ -2280,7 +2790,7 @@
           "source": "dataset"
         },
         {
-          "id": "R008-6",
+          "id": "R008-8",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2291,7 +2801,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "QA Engineer",
         "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: Diseño Global Meridiano, AB Soft. Estudios: Odesa National Pedagogical University, Kyiv National University of Culture and Art.",
         "busca": "",
@@ -2303,34 +2813,53 @@
       "id": "R014",
       "eventCode": "nova-claude",
       "name": "Roberto V.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/45.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/14.jpg",
       "facts": [
         {
           "id": "R014-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Diseño de producto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R014-1",
-          "category": "trabajo",
-          "label": "JettyCloud",
+          "category": "ofrece",
+          "label": "Inteligencia artificial",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R014-2",
           "category": "trabajo",
-          "label": "DINS",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2023,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R014-3",
+          "category": "trabajo",
+          "label": "JettyCloud",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R014-4",
+          "category": "trabajo",
+          "label": "DINS",
+          "year": 2020,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R014-5",
           "category": "trabajo",
           "label": "GS Labs",
           "year": null,
@@ -2338,7 +2867,7 @@
           "source": "dataset"
         },
         {
-          "id": "R014-4",
+          "id": "R014-6",
           "category": "estudios",
           "label": "Politécnica de San Petersburgo",
           "year": 2017,
@@ -2346,7 +2875,7 @@
           "source": "dataset"
         },
         {
-          "id": "R014-5",
+          "id": "R014-7",
           "category": "vivido",
           "label": "Tiflis",
           "year": null,
@@ -2354,17 +2883,9 @@
           "source": "dataset"
         },
         {
-          "id": "R014-6",
+          "id": "R014-8",
           "category": "vivido",
           "label": "San Petersburgo",
-          "year": null,
-          "visible": true,
-          "source": "dataset"
-        },
-        {
-          "id": "R014-7",
-          "category": "tema",
-          "label": "",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -2373,7 +2894,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "",
+        "area": "RingCentral",
         "rol": "DevOps Engineer",
         "trayectoria": "DevOps Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, GS Labs. Estudios: Politécnica de San Petersburgo.",
         "busca": "",
@@ -2385,42 +2906,62 @@
       "id": "R039",
       "eventCode": "nova-claude",
       "name": "Verónica B.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/57.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/78.jpg",
       "facts": [
         {
           "id": "R039-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Montar un proyecto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R039-1",
-          "category": "trabajo",
-          "label": "JettyCloud",
+          "category": "ofrece",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R039-2",
           "category": "trabajo",
-          "label": "DINS",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2023,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R039-3",
           "category": "trabajo",
-          "label": "Yandex",
-          "year": null,
+          "label": "JettyCloud",
+          "year": 2022,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": 2023
         },
         {
           "id": "R039-4",
+          "category": "trabajo",
+          "label": "DINS",
+          "year": 2018,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R039-5",
+          "category": "trabajo",
+          "label": "Yandex",
+          "year": 2017,
+          "visible": true,
+          "source": "dataset",
+          "until": 2018
+        },
+        {
+          "id": "R039-6",
           "category": "estudios",
           "label": "Saint Petersburg State University",
           "year": 2012,
@@ -2428,7 +2969,7 @@
           "source": "dataset"
         },
         {
-          "id": "R039-5",
+          "id": "R039-7",
           "category": "estudios",
           "label": "Vytautas Magnus University",
           "year": 2017,
@@ -2436,7 +2977,7 @@
           "source": "dataset"
         },
         {
-          "id": "R039-6",
+          "id": "R039-8",
           "category": "vivido",
           "label": "Tiflis",
           "year": null,
@@ -2444,7 +2985,7 @@
           "source": "dataset"
         },
         {
-          "id": "R039-7",
+          "id": "R039-9",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -2452,7 +2993,7 @@
           "source": "dataset"
         },
         {
-          "id": "R039-8",
+          "id": "R039-10",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2463,7 +3004,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Senior QA Engineer",
         "trayectoria": "Senior QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, Yandex. Estudios: Saint Petersburg State University, Vytautas Magnus University.",
         "busca": "",
@@ -2475,34 +3016,53 @@
       "id": "R106",
       "eventCode": "nova-claude",
       "name": "Lisandro V.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/48.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/16.jpg",
       "facts": [
         {
           "id": "R106-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Marca y contenido",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R106-1",
-          "category": "trabajo",
-          "label": "Diseño Global Meridiano",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R106-2",
           "category": "trabajo",
-          "label": "AB Soft",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2023,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R106-3",
+          "category": "trabajo",
+          "label": "Diseño Global Meridiano",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R106-4",
+          "category": "trabajo",
+          "label": "AB Soft",
+          "year": 2017,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R106-5",
           "category": "vivido",
           "label": "Odesa",
           "year": null,
@@ -2510,7 +3070,7 @@
           "source": "dataset"
         },
         {
-          "id": "R106-4",
+          "id": "R106-6",
           "category": "vivido",
           "label": "Campello",
           "year": null,
@@ -2518,7 +3078,7 @@
           "source": "dataset"
         },
         {
-          "id": "R106-5",
+          "id": "R106-7",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2529,7 +3089,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Senior QA Engineer",
         "trayectoria": "Senior QA Engineer en RingCentral. Vive en Campello. Antes en: Diseño Global Meridiano, AB Soft. Estudios: sin datos.",
         "busca": "",
@@ -2541,34 +3101,53 @@
       "id": "R143",
       "eventCode": "nova-claude",
       "name": "Juana Z.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/60.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/85.jpg",
       "facts": [
         {
           "id": "R143-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Marketing digital",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R143-1",
-          "category": "trabajo",
-          "label": "JettyCloud",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R143-2",
           "category": "trabajo",
-          "label": "Yandex",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2024,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R143-3",
+          "category": "trabajo",
+          "label": "JettyCloud",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R143-4",
+          "category": "trabajo",
+          "label": "Yandex",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R143-5",
           "category": "trabajo",
           "label": "Kontur",
           "year": null,
@@ -2576,7 +3155,7 @@
           "source": "dataset"
         },
         {
-          "id": "R143-4",
+          "id": "R143-6",
           "category": "estudios",
           "label": "Ural State Technical University",
           "year": 2008,
@@ -2584,7 +3163,7 @@
           "source": "dataset"
         },
         {
-          "id": "R143-5",
+          "id": "R143-7",
           "category": "vivido",
           "label": "Tiflis",
           "year": null,
@@ -2592,7 +3171,7 @@
           "source": "dataset"
         },
         {
-          "id": "R143-6",
+          "id": "R143-8",
           "category": "vivido",
           "label": "Ekaterimburgo",
           "year": null,
@@ -2600,7 +3179,7 @@
           "source": "dataset"
         },
         {
-          "id": "R143-7",
+          "id": "R143-9",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2611,7 +3190,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Senior QA Engineer",
         "trayectoria": "Senior QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, Yandex, Kontur. Estudios: Ural State Technical University.",
         "busca": "",
@@ -2623,26 +3202,44 @@
       "id": "R010",
       "eventCode": "nova-claude",
       "name": "Leire O.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/63.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/86.jpg",
       "facts": [
         {
           "id": "R010-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Montar un proyecto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R010-1",
-          "category": "trabajo",
-          "label": "AB Soft",
+          "category": "ofrece",
+          "label": "Liderar equipos",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R010-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2023,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R010-3",
+          "category": "trabajo",
+          "label": "AB Soft",
+          "year": 2015,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R010-4",
           "category": "trabajo",
           "label": "Lohika",
           "year": null,
@@ -2650,7 +3247,7 @@
           "source": "dataset"
         },
         {
-          "id": "R010-3",
+          "id": "R010-5",
           "category": "estudios",
           "label": "Academia de Telecomunicaciones de Odesa",
           "year": 2004,
@@ -2658,7 +3255,7 @@
           "source": "dataset"
         },
         {
-          "id": "R010-4",
+          "id": "R010-6",
           "category": "vivido",
           "label": "Odesa",
           "year": null,
@@ -2666,7 +3263,7 @@
           "source": "dataset"
         },
         {
-          "id": "R010-5",
+          "id": "R010-7",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2677,7 +3274,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "QA Lead",
         "trayectoria": "QA Lead en RingCentral. Vive en Valencia. Antes en: AB Soft, Lohika. Estudios: Academia de Telecomunicaciones de Odesa.",
         "busca": "",
@@ -2689,26 +3286,44 @@
       "id": "R057",
       "eventCode": "nova-claude",
       "name": "Antonia V.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/66.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/88.jpg",
       "facts": [
         {
           "id": "R057-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Diseño de producto",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R057-1",
-          "category": "trabajo",
-          "label": "JettyCloud",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R057-2",
+          "category": "trabajo",
+          "label": "RingCentral",
+          "year": 2023,
+          "visible": true,
+          "source": "dataset",
+          "until": null
+        },
+        {
+          "id": "R057-3",
+          "category": "trabajo",
+          "label": "JettyCloud",
+          "year": 2021,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R057-4",
           "category": "trabajo",
           "label": "GROTEM",
           "year": null,
@@ -2716,7 +3331,7 @@
           "source": "dataset"
         },
         {
-          "id": "R057-3",
+          "id": "R057-5",
           "category": "estudios",
           "label": "Saint Petersburg State University of Finance",
           "year": null,
@@ -2724,7 +3339,7 @@
           "source": "dataset"
         },
         {
-          "id": "R057-4",
+          "id": "R057-6",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -2732,7 +3347,7 @@
           "source": "dataset"
         },
         {
-          "id": "R057-5",
+          "id": "R057-7",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2743,7 +3358,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "QA Engineer",
         "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, GROTEM. Estudios: Saint Petersburg State University of Finance.",
         "busca": "",
@@ -2755,34 +3370,53 @@
       "id": "R074",
       "eventCode": "nova-claude",
       "name": "Amparo V.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/69.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/89.jpg",
       "facts": [
         {
           "id": "R074-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Marca y contenido",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R074-1",
-          "category": "trabajo",
-          "label": "Diseño Global Meridiano",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R074-2",
           "category": "trabajo",
-          "label": "AB Soft",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2023,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R074-3",
+          "category": "trabajo",
+          "label": "Diseño Global Meridiano",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": 2023
+        },
+        {
+          "id": "R074-4",
+          "category": "trabajo",
+          "label": "AB Soft",
+          "year": 2012,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R074-5",
           "category": "trabajo",
           "label": "Nova Odesa TV",
           "year": null,
@@ -2790,7 +3424,7 @@
           "source": "dataset"
         },
         {
-          "id": "R074-4",
+          "id": "R074-6",
           "category": "estudios",
           "label": "Odesa National Polytechnic University",
           "year": 2004,
@@ -2798,7 +3432,7 @@
           "source": "dataset"
         },
         {
-          "id": "R074-5",
+          "id": "R074-7",
           "category": "vivido",
           "label": "Odesa",
           "year": null,
@@ -2806,7 +3440,7 @@
           "source": "dataset"
         },
         {
-          "id": "R074-6",
+          "id": "R074-8",
           "category": "vivido",
           "label": "Alicante",
           "year": null,
@@ -2814,7 +3448,7 @@
           "source": "dataset"
         },
         {
-          "id": "R074-7",
+          "id": "R074-9",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2825,7 +3459,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "QA Engineer",
         "trayectoria": "QA Engineer en RingCentral. Vive en Alicante. Antes en: Diseño Global Meridiano, AB Soft, Nova Odesa TV. Estudios: Odesa National Polytechnic University.",
         "busca": "",
@@ -2837,34 +3471,53 @@
       "id": "R012",
       "eventCode": "nova-claude",
       "name": "Rebeca G.",
-      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/72.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/99.jpg",
       "facts": [
         {
           "id": "R012-0",
-          "category": "trabajo",
-          "label": "RingCentral",
+          "category": "busca",
+          "label": "Finanzas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R012-1",
-          "category": "trabajo",
-          "label": "JettyCloud",
+          "category": "ofrece",
+          "label": "Automatizar pruebas",
           "year": null,
           "visible": true,
-          "source": "dataset"
+          "source": "sintetico"
         },
         {
           "id": "R012-2",
           "category": "trabajo",
-          "label": "DINS",
-          "year": null,
+          "label": "RingCentral",
+          "year": 2024,
           "visible": true,
-          "source": "dataset"
+          "source": "dataset",
+          "until": null
         },
         {
           "id": "R012-3",
+          "category": "trabajo",
+          "label": "JettyCloud",
+          "year": 2022,
+          "visible": true,
+          "source": "dataset",
+          "until": 2024
+        },
+        {
+          "id": "R012-4",
+          "category": "trabajo",
+          "label": "DINS",
+          "year": 2019,
+          "visible": true,
+          "source": "dataset",
+          "until": 2022
+        },
+        {
+          "id": "R012-5",
           "category": "trabajo",
           "label": "Ecwid",
           "year": null,
@@ -2872,7 +3525,7 @@
           "source": "dataset"
         },
         {
-          "id": "R012-4",
+          "id": "R012-6",
           "category": "vivido",
           "label": "Tiflis",
           "year": null,
@@ -2880,7 +3533,7 @@
           "source": "dataset"
         },
         {
-          "id": "R012-5",
+          "id": "R012-7",
           "category": "vivido",
           "label": "San Petersburgo",
           "year": null,
@@ -2888,7 +3541,7 @@
           "source": "dataset"
         },
         {
-          "id": "R012-6",
+          "id": "R012-8",
           "category": "tema",
           "label": "Testing",
           "year": null,
@@ -2899,7 +3552,7 @@
       "seed": true,
       "work": {
         "sector": "RingCentral",
-        "area": "Testing",
+        "area": "RingCentral",
         "rol": "Senior Performance QA Engineer",
         "trayectoria": "Senior Performance QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, Ecwid. Estudios: sin datos.",
         "busca": "",
@@ -2973,12 +3626,29 @@
           "id": "me-7",
           "category": "trabajo",
           "label": "Singularu",
+          "year": 2020,
+          "visible": true,
+          "source": "usuario",
+          "until": 2022
+        },
+        {
+          "id": "me-8",
+          "category": "busca",
+          "label": "Analítica de datos",
           "year": null,
           "visible": true,
           "source": "usuario"
         },
         {
-          "id": "me-8",
+          "id": "me-9",
+          "category": "ofrece",
+          "label": "Marketing digital",
+          "year": null,
+          "visible": true,
+          "source": "usuario"
+        },
+        {
+          "id": "me-10",
           "category": "estudios",
           "label": "UPV",
           "year": null,
@@ -2986,7 +3656,7 @@
           "source": "usuario"
         },
         {
-          "id": "me-9",
+          "id": "me-11",
           "category": "tema",
           "label": "Marketing",
           "year": null,
@@ -3000,7 +3670,7 @@
       "id": "demo-pablo",
       "eventCode": "nova-claude",
       "name": "Pablo Herrero",
-      "photo": "https://randomuser.me/api/portraits/men/52.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/78.jpg",
       "facts": [],
       "registration": {
         "submittedAt": "2026-11-20T19:42:00Z",
@@ -3040,6 +3710,14 @@
           {
             "q": "¿Vienes con equipo?",
             "a": "No, busco equipo"
+          },
+          {
+            "q": "¿En qué quieres que te ayuden?",
+            "a": "Diseño de producto"
+          },
+          {
+            "q": "¿En qué puedes ayudar?",
+            "a": "Inteligencia artificial"
           },
           {
             "q": "¿Qué te gustaría construir en el hackathon?",
@@ -3103,7 +3781,7 @@
             },
             {
               "title": "Software engineer",
-              "company": "Pagora",
+              "company": "DINS",
               "city": "Barcelona",
               "from": 2016,
               "to": 2020
@@ -3153,7 +3831,7 @@
       "id": "demo-irene",
       "eventCode": "nova-claude",
       "name": "Irene Valdés",
-      "photo": "https://randomuser.me/api/portraits/women/68.jpg",
+      "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/45.jpg",
       "facts": [],
       "registration": {
         "submittedAt": "2026-11-24T10:15:00Z",

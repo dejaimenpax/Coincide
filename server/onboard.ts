@@ -3,7 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { normalize } from "../src/lib/match.ts";
 import { completeness, FACETS } from "../src/lib/complete.ts";
-import type { Fact } from "../src/lib/types.ts";
+import { GOALS, type Fact } from "../src/lib/types.ts";
 import { claudeEnabled, extractFacts } from "./claude.ts";
 
 const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
@@ -20,13 +20,13 @@ export interface OnboardResult { reply: string; facts: Fact[]; skipped: string[]
 const Schema = z.object({
   reply: z.string(), // primero: al final a veces llegaba vacía
   facts: z.array(z.object({
-    category: z.enum(["evento", "origen", "vivido", "viaje", "hobby", "estudios", "trabajo", "tema", "otro"]),
+    category: z.enum(["evento", "origen", "vivido", "viaje", "hobby", "estudios", "trabajo", "tema", "busca", "ofrece", "otro"]),
     label: z.string(),
     year: z.number().int().nullable(),
     detail: z.string(),
     fun: z.boolean(),
   })),
-  skipped: z.array(z.enum(["vivido", "evento", "viaje", "hobby", "origen", "estudios", "trabajo", "tema", "fun"])),
+  skipped: z.array(z.enum(["vivido", "evento", "viaje", "hobby", "origen", "estudios", "trabajo", "tema", "busca", "ofrece", "fun"])),
   closing: z.boolean(),
   done: z.boolean(),
 });
@@ -38,7 +38,7 @@ La conversación ("reply"):
 - Reacciona a algo concreto que haya dicho antes de preguntar. Tira del hilo cuando haya una anécdota.
 - La persona ve una barra de perfil completo que sube con lo que cuenta. Un perfil completo tiene: dónde ha estudiado, dónde trabaja y ha trabajado, fun facts (cuantos más, mejor), hobbies, temas que le interesan, dos eventos, dónde ha vivido, un viaje y de dónde es. El año de sitios, eventos y viajes también cuenta, porque une a quien estuvo a la vez.
 - Debajo tienes lo que falta, de más a menos importante. Descuenta lo que acaba de contar y lleva la charla hacia lo siguiente que falte. Enlázalo con lo que ha dicho, que no parezca un formulario: si vivió en Lisboa, pregunta a qué concierto fue allí.
-- Cuando encaje, una misma pregunta puede cubrir dos cosas que faltan ("¿dónde estudiaste y dónde trabajas ahora?"). Si falta un año, pídelo de paso.
+- Lo más importante: si el perfil aún no tiene "busca" ni "ofrece", en tu segunda respuesta pregunta en qué le gustaría que le ayudasen en este evento y en qué puede ayudar, aunque no esté en la lista de lo que falta. No es preguntar si busca empleo.\n- Cuando encaje, una misma pregunta puede cubrir dos cosas que faltan ("¿dónde estudiaste y dónde trabajas ahora?"). Si falta un año, pídelo de paso.
 - Si contesta en general ("me gusta la música"), pide lo concreto: qué concierto, qué grupo. Lo concreto es lo que da coincidencias.
 - No hables de porcentajes ni de rellenar la barra.
 - Puede no querer contestar a algo, y está bien. Dale la razón en pocas palabras, sin pedir motivos ni insistir, y pasa a otro tema. No vuelvas a ese tema en toda la charla, salvo que lo saque la persona. No todo el mundo ha vivido fuera, ha viajado o ha estudiado. No querer responder a una pregunta no es querer parar: sigue con otro tema más fácil.
@@ -46,7 +46,7 @@ La conversación ("reply"):
 
 El perfil ("facts"): devuelve siempre el perfil COMPLETO, con lo que ya había más lo nuevo y las correcciones.
 - Cada fact es un hecho concreto que la persona ha dicho de sí misma. No deduzcas ni inventes.
-- category: evento (torneo, festival, concierto, congreso), origen, vivido (donde vivió), viaje, hobby (lo que practica), estudios (universidad, colegio, carrera o programa; si dice el centro, usa el centro), trabajo (una empresa u organización donde trabaja o ha trabajado, un fact por cada una; si no da el nombre, el sector), tema (algo de lo que hablaría horas, como "Cine de terror" o "Historia de Roma"), otro (fun facts, uno por cada cosa: lo que sorprende a la gente cuando lo cuenta, como "Salió de extra en una serie"). Tira del hilo de los fun facts y pide otro cuando uno salga con gusto.
+- category: evento (torneo, festival, concierto, congreso), origen, vivido (donde vivió), viaje, hobby (lo que practica), estudios (universidad, colegio, carrera o programa; si dice el centro, usa el centro), trabajo (una empresa u organización donde trabaja o ha trabajado, un fact por cada una; si no da el nombre, el sector), busca (algo concreto en lo que quiere que le ayuden) y ofrece (algo concreto en lo que puede ayudar a otros): para estos dos usa, si encaja, una etiqueta exacta de: ${GOALS.join(", ")}; tema (algo de lo que hablaría horas, como "Cine de terror" o "Historia de Roma"), otro (fun facts, uno por cada cosa: lo que sorprende a la gente cuando lo cuenta, como "Salió de extra en una serie"). Tira del hilo de los fun facts y pide otro cuando uno salga con gusto.
 - label: corto, canónico, en español y sin año ("Primavera Sound", "Londres", "Pádel", "Erasmus en Bolonia"). Si equivale a una etiqueta de la lista de la sala, usa exactamente esa. No menciones nunca esa lista ni pongas sus eventos como ejemplo al preguntar.
 - year: solo si lo dice o se deduce sin duda; si no, null.
 - detail: el matiz que lo hace interesante, en tercera persona y en menos de 12 palabras ("Vio la final desde la última fila"). Si no hay, cadena vacía.
@@ -139,6 +139,7 @@ function keepIds(prev: Fact[], next: Draft[]): Fact[] {
     detail: f.detail || undefined,
     fun: f.fun || undefined,
     visible: f.visible ?? was?.visible ?? true,
+    until: was && key(was) === key(f) ? was.until : undefined,
     source: was && key(was) === key(f) ? was.source : "claude",
   }; });
 }

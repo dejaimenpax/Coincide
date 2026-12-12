@@ -14,7 +14,7 @@ function getClient() {
   return client;
 }
 
-const CATS = ["evento", "origen", "vivido", "viaje", "hobby", "estudios", "trabajo", "tema", "otro"] as const;
+const CATS = ["evento", "origen", "vivido", "viaje", "hobby", "estudios", "trabajo", "tema", "busca", "ofrece", "otro"] as const;
 
 const ExtractSchema = z.object({
   facts: z.array(
@@ -54,7 +54,7 @@ export async function extractFacts(text: string, known: string[]) {
   return { facts: res.parsed_output.facts.map(toFact("claude")), via: "claude" };
 }
 
-const IceSchema = z.object({ opener: z.string() });
+const IceSchema = z.object({ why: z.string(), opener: z.string() });
 
 export async function icebreaker(body: { myName?: string; otherName: string; shared: string[] }) {
   const { otherName, shared } = body;
@@ -65,10 +65,10 @@ export async function icebreaker(body: { myName?: string; otherName: string; sha
     max_tokens: 2000,
     output_config: { effort: "low", format: zodOutputFormat(IceSchema) },
     system:
-      "Escribe UNA frase en español de España, natural y cercana, para empezar una conversación en persona en un evento profesional, a partir de lo que dos personas tienen en común. Tutea. Máximo 25 palabras. Nada de puestos de trabajo ni frases de LinkedIn. Termina con una pregunta abierta.",
+      "En español de España. why: en una frase, por qué os interesa hablar; si uno puede ayudar al otro, empieza por eso. No inventes nada. opener: UNA frase, natural y cercana, para empezar una conversación en persona en un evento profesional, a partir de lo que dos personas tienen en común. Tutea. Máximo 25 palabras. Nada de puestos de trabajo ni frases de LinkedIn. Termina con una pregunta abierta.",
     messages: [{ role: "user", content: `Me acerco a ${otherName}. Lo que tenemos en común:\n- ${shared.join("\n- ")}` }],
   });
-  return { opener: res.parsed_output?.opener ?? ruleOpener(otherName, shared[0]), via: "claude" };
+  return { opener: res.parsed_output?.opener ?? ruleOpener(otherName, shared[0]), why: res.parsed_output?.why, via: "claude" };
 }
 
 function ruleOpener(name: string, shared: string) {

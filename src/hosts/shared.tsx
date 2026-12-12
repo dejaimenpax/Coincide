@@ -13,7 +13,7 @@ import { useMatches, type Matches } from "./useMatches";
 
 type View = "onboarding" | "guest" | "host" | "signup";
 const PATH: Record<View, string> = { onboarding: "/onboarding", guest: "", host: "/organizador", signup: "/inscripcion" };
-const VIEWS: [View, string][] = [["onboarding", "Onboarding"], ["guest", "Asistente"], ["host", "Organizador"]];
+const VIEWS: [View, string][] = [["guest", "Asistente"], ["host", "Organizador"]];
 
 /** Cabecera de la página: los logotipos cambian de plataforma y los enlaces, de vista. Toma los colores de cada web. */
 export function Frame({ host, view, children }: { host: Host; view: View; children: ReactNode }) {
@@ -26,7 +26,6 @@ export function Frame({ host, view, children }: { host: Host; view: View; childr
         </nav>
         <nav aria-label="Vista">
           {VIEWS.map(([v, label]) => <a key={v} href={`#/${host.id}${PATH[v]}`} className={v === view ? "on" : ""} aria-current={v === view || undefined}>{label}</a>)}
-          {host.id === "luma" && <a href="#/luma/inscripcion" className={view === "signup" ? "on" : ""}>Inscripción</a>}
           <a href="#/demo">Escenarios</a>
           {host.id === "luma" && <LumaUser />}
         </nav>
@@ -41,7 +40,9 @@ function LumaUser() {
   const [u, setU] = useState<{ name: string; photo: string } | null>(null);
   const id = local.inside() ?? local.getAs();
   useEffect(() => { api.event(CODE).then((r) => setU(r.attendees.find((a) => a.id === id) ?? null)).catch(() => {}); }, [id]);
-  return u && <span role="img" aria-label={`Sesión iniciada: ${u.name}`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}><Avatar src={u.photo} name={u.name} size={30} /></span>;
+  const photo = u && <Avatar src={u.photo} name={u.name} size={30} />;
+  if (u && id !== "demo-pablo") return <span role="img" aria-label={`Sesión iniciada: ${u.name}`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}>{photo}</span>;
+  return u && <a href="#/luma/inscripcion" aria-label={`Ver la inscripción de ${u.name}`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}>{photo}</a>;
 }
 
 /** Lo común a las tres páginas de evento: coincidencias, permisos del organizador y panel de Coincide. */
@@ -106,7 +107,7 @@ export const About = () => (
     <ul>
       <li><b>Viernes 11.</b> Puertas a las 18:00, presentación del reto y formación de equipos.</li>
       <li><b>Sábado 12.</b> Día de trabajo con mentores.</li>
-      <li><b>Domingo 13.</b> Demos a las 15:00 y cierre a las 17:00.</li>
+      <li><b>Domingo 13.</b> Demos a las 15:30 y cierre a las 17:00.</li>
     </ul>
   </section>
 );

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, local } from "../api";
 import { Avatar, CatIcon } from "../components/ui";
 import { TrialBlock } from "./Trial";
+import { Consent } from "./Consent";
 import { Before, useVisit } from "./Before";
 import { CODE, HOSTS, TITLE } from "./hosts";
 import { About, By, Cover, Frame, HostReminder, useEmbed } from "./shared";
@@ -16,7 +17,13 @@ export function LumaEvent() {
   const visitor = !v && !local.inside();
   const [persona, setPersona] = useState<{ name: string; photo: string } | null>(null);
   useEffect(() => { api.event(CODE).then((r) => setPersona(r.attendees.find((a) => a.id === local.getAs()) ?? null)).catch(() => {}); }, []);
-  const signUp = () => { location.hash = "/luma/inscripcion"; };
+  // Sin formulario: Luma ya tiene sus datos. Se recarga para que toda la página pase a "inscrito".
+  const signUp = async () => {
+    const id = local.getAs();
+    const a = (await api.event(CODE)).attendees.find((x) => x.id === id);
+    if (!a) return;
+    local.setInside(id); local.setMe(CODE, a); location.reload();
+  };
   const reset = async () => {
     if (!confirm("¿Reiniciar toda la demo? Se borran inscripciones, perfiles, chats y puntos.")) return;
     await api.resetDemo().catch(() => {});
@@ -70,6 +77,9 @@ export function LumaEvent() {
 function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
   if (m.status === "loading") return <section className="lu-card lu-skeleton" aria-busy="true" />;
   const data = m.status === "ready" ? m.data : null;
+  // Inscrito pero sin haber aceptado todavía.
+  const me = data?.attendee;
+  if (me && !data.total && (me.id === "demo-pablo" || me.id === "demo-irene")) return <Consent id={me.id} />;
   return (
     <section className="lu-card">
       <div className="lu-card-head lu-between"><span>Con quién coincides</span><By /></div>
@@ -88,6 +98,7 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
               ))}
             </div>
             <button className="lu-btn" onClick={() => open()}>Ver a todos</button>
+            <button className="lu-btn ghost" onClick={() => open("perfil")}>Mi Coincide: con quién he hablado</button>
           </>
         ) : (
           <>

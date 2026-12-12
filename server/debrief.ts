@@ -34,7 +34,8 @@ La nota: devuelve siempre la nota COMPLETA, con lo que ya había más lo nuevo y
 - topics: de 1 a 4 temas de una a tres palabras, con mayúscula inicial.
 - steps: cada cosa que alguien ha quedado en hacer. "text" en infinitivo, sin la fecha y en menos de 12 palabras, dirigido a quien te escribe: "Mandarle la lista de restaurantes" si lo hace él o ella, "Pasarte el contacto del club" si lo hace la otra persona, "Jugar al pádel" si es de los dos. "owner": me (quien te escribe), other (la otra persona), both (los dos). "due": fecha AAAA-MM-DD solo si la dice o se deduce ("el lunes"); si no, null. "id": el que ya tenía si es un paso existente; cadena vacía si es nuevo.
 - "theirs" en cada paso con owner other o both: el mismo paso en infinitivo, dirigido a la otra persona y nombrando a quien te escribe. Si Ana te escribe "Pasarte el contacto del club", es "Pasarle a Ana el contacto del club"; "Jugar al pádel" es "Jugar al pádel con Ana". Solo el plan, sin opiniones ni nada más de lo que te han contado. Si owner es me, cadena vacía.
-- Si no han quedado en nada, steps vacío. No lo fuerces.
+- Si quien te escribe dice que quiere volver a hablar con esa persona, aunque no hayan quedado, apunta un paso con owner me para escribirle y volver a hablar, y dile que desde su perfil puede escribirle.
+- Si no, y no han quedado en nada, steps vacío. No lo fuerces.
 - No guardes salud, religión, ideología, orientación sexual ni datos de contacto, aunque los cuente.
 
 Terminar ("done"): true en cuanto sepas de qué han hablado y si han quedado en algo, o si la persona quiere parar. Suele bastar con una o dos respuestas. Si es true, "reply" es un cierre de una frase, sin preguntas. Si hay pasos, di que se lo recordarás, y a la otra persona también si le toca alguno.`;
@@ -59,6 +60,22 @@ export async function debrief(meName: string, otherName: string, history: Onboar
   if (res.stop_reason === "refusal" || !res.parsed_output) throw new Error("Claude no ha devuelto una respuesta válida");
   const o = res.parsed_output;
   return { reply: o.reply.trim() || (turns >= MAX_TURNS ? "Listo. Revisa la nota antes de guardar." : "Apuntado. ¿Habéis quedado en algo más?"), note: cleanNote({ summary: o.summary, topics: o.topics, steps: o.steps.map((s) => ({ ...s, due: s.due ?? "", done: false })) }, current, today), done: (o.done && !!o.reply.trim()) || turns >= MAX_TURNS };
+}
+
+/** Mensaje corto para retomar la conversación. La persona lo revisa y lo envía ella. */
+export async function followUp(meName: string, otherName: string, note?: Note): Promise<string> {
+  const me = meName.split(" ")[0], other = otherName.split(" ")[0];
+  const plain = `Hola ${other}, soy ${me}. Coincidimos en el evento y me gustaría que volviéramos a hablar. ¿Te viene bien un café un día de estos?`;
+  if (!claudeEnabled()) return plain;
+  const res = await getClient().messages.create({
+    model: MODEL,
+    max_tokens: 2000,
+    output_config: { effort: "low" },
+    system: "Escribes el mensaje que una persona manda a otra con la que ha hablado en un evento. Español de España, tuteando, de 2 o 3 frases, natural, sin exclamaciones, emojis ni markdown. Di quién eres, recuerda algo de lo que hablasteis y propón volver a hablar. No inventes datos, temas, lugares ni fechas. Devuelve solo el mensaje.",
+    messages: [{ role: "user", content: `Soy ${me}, escribo a ${other}. Mi nota de la charla (JSON): ${JSON.stringify({ summary: note?.summary ?? "", topics: note?.topics ?? [], steps: note?.steps.map((s) => s.text) ?? [] })}` }],
+  });
+  const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("").trim();
+  return res.stop_reason === "refusal" || !text ? plain : text;
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

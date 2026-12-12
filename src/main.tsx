@@ -5,6 +5,7 @@ import { Landing } from "./screens/Landing";
 import { EventScreen } from "./screens/EventScreen";
 import { Profile } from "./screens/Profile";
 import { Debrief } from "./screens/Debrief";
+import { Inbox } from "./screens/Inbox";
 import { Find } from "./screens/Find";
 import { IncomingApp } from "./components/Incoming";
 import { Scenes } from "./screens/Scenes";
@@ -47,7 +48,7 @@ function App() {
   const [, code, sub, id] = m;
   return (
     <div className="app">
-      {sub === "facts" ? <FactsChat code={code} fill={id === "completar"} /> : sub === "perfil" ? <Profile key={id ?? "yo"} code={code} as={id} /> : sub === "buscar" && id ? <Find key={id} code={code} otherId={id} /> : sub === "hablado" && id ? <Debrief key={id} code={code} otherId={id} /> : <EventScreen key={sub} code={code} person={sub} />}
+      {sub === "facts" ? <FactsChat code={code} fill={id === "completar"} /> : sub === "perfil" ? <Profile key={id ?? "yo"} code={code} as={id} /> : sub === "buscar" && id ? <Find key={id} code={code} otherId={id} /> : sub === "mensajes" ? <Inbox key={id ?? "lista"} code={code} otherId={id} /> : sub === "hablado" && id ? <Debrief key={id} code={code} otherId={id} /> : <EventScreen key={sub} code={code} person={sub} />}
       {!isHost(embed) && <IncomingApp code={code} skip={sub === "buscar" ? id : undefined} />}
     </div>
   );

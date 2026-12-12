@@ -1,10 +1,12 @@
-export type Category = "evento" | "origen" | "vivido" | "viaje" | "hobby" | "estudios" | "trabajo" | "tema" | "otro";
+export type Category = "evento" | "origen" | "vivido" | "viaje" | "hobby" | "estudios" | "trabajo" | "tema" | "busca" | "ofrece" | "otro";
 
 export interface Fact {
   id: string;
   category: Category;
   label: string;
   year?: number | null;
+  /** Último año en una empresa; con year, sirve para saber si coincidisteis. null: sigue allí. */
+  until?: number | null;
   detail?: string;
   visible: boolean;
   /** Curiosidad que invita a acercarse; la elige Claude en el onboarding. */
@@ -30,6 +32,8 @@ export interface Attendee {
   pin?: string;
   /** No quiere que le busquen en la sala. */
   noFind?: boolean;
+  /** Deja ver su LinkedIn a quien haya confirmado que han hablado. */
+  shareLinkedin?: boolean;
   /** Permisos aceptados en el onboarding. Tampoco se envían a otros asistentes. */
   consent?: { coincide: true; host: string; keep: boolean; share?: Record<string, boolean>; at: string };
 }
@@ -45,10 +49,17 @@ export interface Step {
   theirDue?: string;
 }
 export interface Note { summary: string; topics: string[]; steps: Step[] }
-export interface Meeting { eventCode: string; ids: [string, string]; at: string; notes: Record<string, Note> }
+export interface Meeting { eventCode: string; ids: [string, string]; at: string; notes: Record<string, Note>; messages?: { from: string; day: string; text: string }[];
+  /** A cada uno, si le ha sido útil. Solo lo ve quien contesta. */
+  useful?: Record<string, boolean> }
 export interface Talked { id: string; name: string; photo: string; at: string; common: string; note: Note | null;
   /** Pasos que ha apuntado la otra persona y te tocan, ya escritos para ti. */
-  received: Step[] }
+  received: Step[];
+  /** Comparte su LinkedIn contigo. */
+  linkedin: boolean;
+  /** Mi respuesta a "¿te ha sido útil?"; sin contestar, no viene. */
+  useful?: boolean;
+  messages: { mine: boolean; day: string; text: string }[] }
 export interface Reminder extends Step { personId: string; name: string; photo: string; late: boolean; received: boolean }
 export interface PeopleResponse { pin: string; points: number; people: Talked[]; reminders: Reminder[] }
 
@@ -70,6 +81,9 @@ export interface EventInfo {
   city?: string;
 }
 
+/** Vocabulario de "busco" y "puedo ayudar", para que casen. */
+export const GOALS = ["Analítica de datos", "Marketing digital", "Diseño de producto", "Automatizar pruebas", "Liderar equipos", "Selección de personal", "Montar un proyecto", "Marca y contenido", "Finanzas", "Inteligencia artificial"];
+
 export const CATEGORIES: Record<Category, { emoji: string; title: string; verb: string }> = {
   evento: { emoji: "🎟️", title: "Eventos", verb: "Estuvo en" },
   origen: { emoji: "🏡", title: "Origen", verb: "Es de" },
@@ -77,6 +91,8 @@ export const CATEGORIES: Record<Category, { emoji: string; title: string; verb: 
   viaje: { emoji: "✈️", title: "Viajes", verb: "Viajó a" },
   hobby: { emoji: "🎯", title: "Aficiones", verb: "Le gusta" },
   estudios: { emoji: "🎓", title: "Estudios", verb: "" },
+  busca: { emoji: "🔎", title: "Busca ayuda con", verb: "Busca" },
+  ofrece: { emoji: "🤝", title: "Puede ayudar con", verb: "Ayuda con" },
   trabajo: { emoji: "🏢", title: "Ha trabajado en", verb: "Ha trabajado en" },
   tema: { emoji: "💬", title: "Hablaría horas de", verb: "Hablaría horas de" },
   otro: { emoji: "✨", title: "Curiosidades", verb: "" },
@@ -95,6 +111,8 @@ export interface Insights {
   /** Encuentros entre gente de grupos distintos del mapa. */
   crossed: number;
   noted: number; steps: number; done: number;
+  /** Encuentros en los que han contestado los dos, y en cuántos les ha servido a ambos. */
+  rated: number; useful: number;
   hours: { at: string; n: number }[];
   /** waiting: de esa gente, quién no ha hablado aún con nadie. */
   topics: { label: string; people: number; waiting: number }[];

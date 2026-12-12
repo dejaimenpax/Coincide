@@ -2,12 +2,15 @@ import { Router } from "express";
 import { randomInt } from "node:crypto";
 import { matchFacts } from "../src/lib/match.ts";
 import { POINTS, type Attendee, type Meeting, type Note, type PeopleResponse, type Search, type Step } from "../src/lib/types.ts";
-import { addDays, cleanNote, debrief, isDay } from "./debrief.ts";
+import { addDays, cleanNote, debrief, followUp, isDay } from "./debrief.ts";
 
 export interface PeopleDb { attendees: Attendee[]; meetings?: Meeting[]; searches?: Search[]; saved?: Record<string, { guest?: Attendee }> }
 
 /** Con dos móviles, un asistente de demo lo lleva una persona: ni contesta solo ni enseña su código a los demás. */
 export const isGuest = (db: PeopleDb, code: string, id: string) => db.saved?.[code]?.guest?.id === id;
+
+// shortcut: los asistentes de demo (seed) cuentan como que sí; con personas reales solo vale su permiso.
+const shares = (a: Attendee) => a.shareLinkedin ?? !!a.seed;
 
 const EMPTY: Note = { summary: "", topics: [], steps: [] };
 
@@ -42,7 +45,7 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
       const facts = other.facts.filter((f) => f.visible);
       const mine = m.notes[me.id];
       const note = mine ? { ...mine, steps: mine.steps.map(({ theirDue: _, ...s }) => s) } : null;
-      return [{ id: other.id, name: other.name, photo: other.photo, at: m.at, common: matchFacts(me.facts, { ...other, facts })[0]?.text ?? "", note, received: receivedFrom(m.notes[other.id]) }];
+      return [{ id: other.id, name: other.name, photo: other.photo, at: m.at, common: matchFacts(me.facts, { ...other, facts })[0]?.text ?? "", note, received: receivedFrom(m.notes[other.id]), linkedin: shares(other), useful: m.useful?.[me.id], messages: (m.messages ?? []).map((x) => ({ mine: x.from === me.id, day: x.day, text: x.text })) }];
     }).sort((a, b) => b.at.localeCompare(a.at));
     const reminders = people.flatMap((p) => [...(p.note?.steps ?? []).filter((s) => !s.dropped).map((s) => ({ ...s, received: false })), ...p.received.map((s) => ({ ...s, received: true }))]
       .filter((s) => !s.done && s.due <= today).map((s) => ({ ...s, personId: p.id, name: p.name, photo: p.photo, late: s.due < today })))
@@ -75,6 +78,50 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
       all().push({ eventCode: code, ids: [meId, otherId], at: new Date().toISOString(), notes: {} });
       save();
     }
+    res.json(view(code, me, day(req.body?.today)));
+  });
+
+  // Borrador del primer mensaje para retomar la charla.
+  r.post("/:code/people/:meId/:otherId/message", async (req, res) => {
+    const { code, meId, otherId } = req.params;
+    const me = find(code, meId), other = find(code, otherId), m = meeting(code, meId, otherId);
+    if (!me || !other || !m) return res.status(404).json({ error: "No puedes escribir a esa persona" });
+    try { res.json({ text: await followUp(me.name, other.name, m.notes[meId]) }); }
+    catch (e) { console.error(e); res.status(500).json({ error: "No he podido escribirlo" }); }
+  });
+
+  // Mensajes dentro de Coincide, solo entre personas que han confirmado que han hablado.
+  // shortcut: sin avisos ni bloqueo; con usuarios reales hacen falta las dos cosas.
+  r.post("/:code/people/:meId/:otherId/chat", (req, res) => {
+    const { code, meId, otherId } = req.params;
+    const me = find(code, meId), m = meeting(code, meId, otherId);
+    const text = String(req.body?.text ?? "").trim().slice(0, 1000);
+    if (!me || !m) return res.status(404).json({ error: "Primero confirma con su código que habéis hablado" });
+    if (!text) return res.status(400).json({ error: "El mensaje está vacío" });
+    (m.messages ??= []).push({ from: meId, day: day(req.body?.today), text });
+    // Lo que quedaste en escribirle ya está hecho.
+    for (const s of m.notes[meId]?.steps ?? []) if (s.owner === "me" && /escrib|mensaje|volver a hablar|contactar/i.test(s.text)) s.done = true;
+    save();
+    res.json(view(code, me, day(req.body?.today)));
+  });
+
+  // Solo para la maqueta: la persona de demo contesta.
+  r.post("/:code/people/:meId/:otherId/demo-reply", (req, res) => {
+    const { code, meId, otherId } = req.params;
+    const me = find(code, meId), other = find(code, otherId), m = meeting(code, meId, otherId);
+    if (!me || !other?.seed || !m || isGuest(getDb(), code, otherId)) return res.status(404).json({ error: "No es una persona de demo" });
+    (m.messages ??= []).push({ from: otherId, day: day(req.body?.today), text: "Me alegra que escribas. La semana que viene me viene bien, ¿te va un café?" });
+    save();
+    res.json(view(code, me, day(req.body?.today)));
+  });
+
+  r.post("/:code/people/:meId/:otherId/useful", (req, res) => {
+    const { code, meId, otherId } = req.params;
+    const me = find(code, meId), m = meeting(code, meId, otherId);
+    if (!me || !m) return res.status(404).json({ error: "Primero confirma con su código que habéis hablado" });
+    if (typeof req.body?.yes !== "boolean") return res.status(400).json({ error: "Falta tu respuesta" });
+    (m.useful ??= {})[meId] = req.body.yes;
+    save();
     res.json(view(code, me, day(req.body?.today)));
   });
 

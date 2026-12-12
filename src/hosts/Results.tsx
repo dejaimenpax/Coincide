@@ -42,6 +42,7 @@ function Headline({ d }: { d: Insights }) {
     `${d.met} de ${d.people} asistentes han conocido a alguien (${pct(d.met, d.people)} %).`,
     `${n(d.talks, "encuentro confirmado", "encuentros confirmados")} con código. ${d.fresh} son entre personas que no se conocían.`,
     `${d.crossed} unen a gente de grupos distintos.`,
+    `En ${d.useful} de los ${d.rated} encuentros valorados por los dos, a ambos les fue útil.`,
     `Han quedado en ${n(d.steps, "cosa", "cosas")} y ya han cumplido ${d.done}.`,
     `Lo que más une a la sala: ${d.topics.slice(0, 3).map((t) => t.label).join(", ")}.`,
     peak?.n ? `La mejor hora: ${dayOf(peak.at)} a las ${hourOf(peak.at)}:00.` : "",
@@ -51,11 +52,16 @@ function Headline({ d }: { d: Insights }) {
   return (
     <section className="or-head">
       <div>
-        <h2><b>{d.met}</b> de {d.people} asistentes ya han conocido a alguien</h2>
+        <div className="or-hero">
+          <strong>{pct(d.met, d.people)}<small>%</small></strong>
+          <h2>{d.met} de {d.people} asistentes ya han conocido a alguien</h2>
+          <i aria-hidden><u style={{ width: `${pct(d.met, d.people)}%` }} /></i>
+        </div>
         <button className="or-btn" onClick={copy}>{copied ? "Copiado" : "Copiar resumen para patrocinadores"}</button>
       </div>
       <dl>
         <div><dt>Encuentros confirmados</dt><dd>{d.talks}</dd></div>
+        <div><dt>Les han servido a los dos</dt><dd>{d.useful}<small> de {d.rated}</small></dd></div>
         <div><dt>Entre gente que no se conocía</dt><dd>{d.fresh}</dd></div>
         <div><dt>Cosas en las que han quedado</dt><dd>{d.steps}</dd></div>
       </dl>
