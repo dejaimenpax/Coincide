@@ -13,6 +13,7 @@ import { findRoutes } from "./find.ts";
 import { insightRoutes } from "./insights.ts";
 import { metIds, peopleRoutes } from "./people.ts";
 import { previewRoutes } from "./preview.ts";
+import { scoutRoutes } from "./scout.ts";
 import { sceneRoutes, type Saved } from "./scenes.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -41,7 +42,7 @@ let db = load();
 const save = () => fs.writeFileSync(DB, JSON.stringify(db, null, 2));
 
 // Nunca enviamos facts ocultos a otros asistentes.
-const publicView = ({ work: _w, consent: _c, pin: _p, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
+const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
 
 const seedMe = (code: string) => (JSON.parse(fs.readFileSync(SEED, "utf8")) as Db).attendees.find((a) => a.demoMe && a.eventCode === code);
 
@@ -52,6 +53,7 @@ app.use("/api/events", peopleRoutes(() => db, save));
 app.use("/api/events", findRoutes(() => db, save));
 app.use("/api/events", insightRoutes(() => db));
 app.use("/api/events", previewRoutes(() => db));
+app.use("/api/events", scoutRoutes());
 app.use("/api/events", sceneRoutes(() => db, save, seedMe, publicView));
 
 app.get("/api/health", (_req, res) => res.json({ ok: true, claude: claudeEnabled() }));

@@ -1,4 +1,4 @@
-import type { Attendee, Category, EventInfo, Fact, Finding, Insights, Note, PeopleResponse, Preview } from "./lib/types";
+import type { Attendee, Category, EventInfo, Fact, Finding, Insights, Note, PeopleResponse, Preview, Registration } from "./lib/types";
 import { today } from "./lib/day";
 
 async function j<T>(res: Response): Promise<T> {
@@ -44,6 +44,15 @@ export const api = {
   scene: (code: string) => fetch(`/api/events/${code}/scene`).then((r) => j<{ active: string | null }>(r)),
   enterScene: (code: string, id: string) => fetch(`/api/events/${code}/scene/${id}`, send("POST", { today: today() })).then((r) => j<{ me: Attendee; active: string | null }>(r)),
   matches: (code: string, id: string) => fetch(`/api/events/${code}/matches/${id}`).then((r) => j<MatchesResponse>(r)),
+  room: (code: string) => fetch(`/api/events/${code}/room`).then((r) => j<{ count: number; groups: { category: Category; label: string; n: number }[] }>(r)),
+  trial: (code: string, facts: Fact[]) => fetch(`/api/events/${code}/trial`, send("POST", { facts })).then((r) => j<{ atLeast: number }>(r)),
+  registration: (code: string, id: string) =>
+    fetch(`/api/events/${code}/demo/${id}/registration`).then((r) => j<{ name: string; photo: string; registration: Registration }>(r)),
+  draft: (code: string, id: string, trial: Fact[]) => fetch(`/api/events/${code}/demo/${id}/draft`, send("POST", { trial })).then((r) => j<Fact[]>(r)),
+  before: (code: string, id: string) => fetch(`/api/events/${code}/demo/${id}/people`).then((r) => j<{ total: number; people: { id: string; name: string; photo: string; contact: boolean; text: string }[] }>(r)),
+  scout: (code: string, body: { description?: string; message?: string; criteria?: Record<string, string[]> }) => fetch(`/api/events/${code}/scout`, send("POST", body))
+    .then((r) => j<{ criteria: Record<string, string[]>; via: string; reply: string; pool: number; total: number; people: { id: string; name: string; photo: string; area: string; city: string; hits: { label: string; year: number }[] }[] }>(r)),
+  resetDemo: () => fetch("/api/reset-demo", { method: "POST" }).then((r) => j<{ ok: true }>(r)),
   health: () => fetch("/api/health").then((r) => j<{ claude: boolean }>(r)),
   event: (code: string) => fetch(`/api/events/${code}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
   createEvent: (body: Partial<EventInfo>) =>
@@ -70,6 +79,16 @@ export const api = {
 // Mi perfil por evento se recuerda en este dispositivo.
 const KEY = (code: string) => `coincide:me:${code}`;
 export const local = {
+  /** Maqueta de Luma: quién está inscrito en este navegador (null: aún sin apuntar) y con qué perfil se mira. */
+  inside: () => localStorage.getItem("coincide:luma-inscrito"),
+  setInside: (id: string) => localStorage.setItem("coincide:luma-inscrito", id),
+  getAs: () => localStorage.getItem("coincide:as") ?? "demo-pablo",
+  setAs: (id: string) => localStorage.setItem("coincide:as", id),
+  /** Lo escrito en la prueba de Luma: solo en este navegador. */
+  trial: (): Fact[] => { try { return JSON.parse(localStorage.getItem("coincide:prueba") ?? "[]"); } catch { return []; } },
+  setTrial: (facts: Fact[]) => localStorage.setItem("coincide:prueba", JSON.stringify(facts)),
+  /** Reiniciar la demo en este navegador. */
+  wipe: () => [localStorage, sessionStorage].forEach((s) => Object.keys(s).filter((k) => k.startsWith("coincide:")).forEach((k) => s.removeItem(k))),
   /** Pone al día tu copia con lo que hay en el servidor. Los facts ocultos no viajan: se conservan los de aquí. */
   sync: (code: string, pub: Attendee): Attendee => {
     const ids = new Set(pub.facts.map((f) => f.id));

@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { claudeEnabled } from "./claude.ts";
 
 // Lo que contesta un asistente de demo cuando le buscas en la sala. Es una simulación y la pantalla lo dice.
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 let client: Anthropic | null = null;
 const getClient = () => (client ??= new Anthropic({ timeout: 12_000, maxRetries: 1 }));
 

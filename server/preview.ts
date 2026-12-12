@@ -1,10 +1,16 @@
 import { Router } from "express";
+import fs from "node:fs";
 import { normalize } from "../src/lib/match.ts";
-import type { Attendee, Preview, PreviewKind } from "../src/lib/types.ts";
+import type { Attendee, Category, Fact, Preview, PreviewKind } from "../src/lib/types.ts";
+import { matchFacts } from "../src/lib/match.ts";
+import { matchToRoom } from "./claude.ts";
+import { draftFromRegistration } from "./registration.ts";
 import type { PeopleDb } from "./people.ts";
 
 const MIN = 3; // un tema con menos gente señalaría a alguien
 const TOP = 5;
+const KNOWN = JSON.parse(fs.readFileSync(new URL("./data/known.json", import.meta.url), "utf8")) as [string, string][];
+const TRIAL: Category[] = ["vivido", "hobby", "estudios", "evento"];
 const STEPS = [3, 5, 8, 10, 15, 20, 25, 30, 40, 50, 75, 100];
 /** Cifra en tramos y hacia abajo: marcar y desmarcar cosas no sirve para señalar a nadie. */
 const atLeast = (n: number) => STEPS.filter((s) => s <= n).at(-1) ?? 0;
@@ -47,6 +53,87 @@ export function previewRoutes(getDb: () => PeopleDb) {
     const keys = [...new Set(Array.isArray(req.body?.keys) ? (req.body.keys as unknown[]) : [])].filter((k): k is string => typeof k === "string" && ok.has(k));
     const hits = room.map((t) => keys.filter((k) => t.has(k)).length);
     res.json({ atLeast: atLeast(hits.filter((n) => n > 0).length), twice: atLeast(hits.filter((n) => n > 1).length) });
+  });
+  // Página de Luma sin apuntarse (de la versión de Sergio): grupos de la sala y prueba con texto libre.
+  const listed = (code: string) => getDb().attendees.filter((a) => a.eventCode === code && !a.demoMe && a.facts.some((f) => f.visible));
+  const visible = (a: Attendee) => ({ ...a, facts: a.facts.filter((f) => f.visible) });
+  const groups = (code: string) => {
+    const map = new Map<string, { category: Category; label: string; n: number }>();
+    for (const a of listed(code))
+      for (const f of new Map(visible(a).facts.map((f) => [f.category + normalize(f.label), f])).values()) {
+        const k = f.category + normalize(f.label);
+        map.set(k, { category: f.category, label: map.get(k)?.label ?? f.label, n: (map.get(k)?.n ?? 0) + 1 });
+      }
+    return [...map.values()].filter((t) => t.n >= MIN).sort((a, b) => b.n - a.n);
+  };
+
+  r.get("/:code/room", (req, res) => res.json({ count: listed(req.params.code).length, groups: groups(req.params.code).slice(0, 5) }));
+
+  // shortcut: límite en memoria por IP para la llamada a Claude en un endpoint público; con varios servidores, uno compartido.
+  const hits = new Map<string, number[]>();
+  const aiAllowed = (ip: string) => {
+    const now = Date.now(), recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
+    hits.set(ip, [...recent, now]);
+    return recent.length < 20;
+  };
+  r.post("/:code/trial", async (req, res) => {
+    const raw: unknown = req.body?.facts;
+    if (!Array.isArray(raw) || raw.length > 4 || raw.some((f) => !TRIAL.includes(f?.category) || typeof f.label !== "string" || !f.label.trim()))
+      return res.status(400).json({ error: "Marca hasta 4 cosas" });
+    let facts: Fact[] = raw.map((f, i) => ({ id: `prueba-${i}`, category: f.category, label: f.label.trim().slice(0, 80), year: null, visible: true }));
+    if (aiAllowed(req.ip ?? "")) {
+      const labels = await matchToRoom(facts, groups(req.params.code));
+      facts = facts.map((f, i) => ({ ...f, label: labels[i] ?? f.label }));
+    }
+    // Solo vuelve la cifra, en tramos: nunca qué tema ha encajado.
+    res.json({ atLeast: atLeast(listed(req.params.code).filter((a) => matchFacts(facts, visible(a)).length > 0).length) });
+  });
+
+  // Antes de apuntarse: tus contactos que van y gente con la que has coincidido.
+  // shortcut: sin auth y con nombres, vale para la demo; con datos reales exige sesión de Luma y permiso de cada persona.
+  r.get("/:code/demo/:id/people", async (req, res) => {
+    const me = getDb().attendees.find((x) => x.id === req.params.id && x.eventCode === req.params.code && x.registration);
+    if (!me) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
+    try {
+      const mine = await draftFromRegistration(me.registration!, groups(req.params.code).map((t) => `${t.label} (${t.category})`));
+      const contacts = new Set(KNOWN.filter((p) => p.includes(me.id)).map(([a, b]) => (a === me.id ? b : a)));
+      const found = listed(req.params.code).map((a) => ({ a, m: matchFacts(mine.map((f) => ({ ...f, visible: true })), visible(a)) }))
+        .filter(({ a, m }) => m.length || contacts.has(a.id))
+        .sort((x, y) => Number(contacts.has(y.a.id)) - Number(contacts.has(x.a.id)) || (y.m[0]?.score ?? 0) - (x.m[0]?.score ?? 0));
+      res.json({
+        total: found.length,
+        people: found.slice(0, 4).map(({ a, m }) => ({ id: a.id, name: a.name, photo: a.photo, contact: contacts.has(a.id), text: m[0]?.text ?? "" })),
+      });
+    } catch (e) {
+      console.error(e);
+      res.status(500).json({ error: "No he podido leer tu inscripción" });
+    }
+  });
+
+  // shortcut: sin auth porque son datos inventados de demo; nunca exponer así inscripciones reales.
+  r.get("/:code/demo/:id/registration", (req, res) => {
+    const a = getDb().attendees.find((x) => x.id === req.params.id && x.eventCode === req.params.code && x.registration);
+    if (!a) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
+    res.json({ name: a.name, photo: a.photo, registration: a.registration });
+  });
+
+  // "Esto es lo que usaremos": lo que dio al inscribirse (y lo de la prueba) como borrador. No guarda nada.
+  r.post("/:code/demo/:id/draft", async (req, res) => {
+    const a = getDb().attendees.find((x) => x.id === req.params.id && x.eventCode === req.params.code && x.registration);
+    if (!a) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
+    try {
+      const draft = await draftFromRegistration(a.registration!, groups(req.params.code).map((t) => `${t.label} (${t.category})`));
+      const trial: unknown[] = Array.isArray(req.body?.trial) ? req.body.trial.slice(0, 4) : [];
+      for (const f of trial as Fact[]) {
+        if (!TRIAL.includes(f?.category) || typeof f.label !== "string" || !f.label.trim()) continue;
+        if (draft.some((x) => x.category === f.category && normalize(x.label) === normalize(f.label))) continue;
+        draft.push({ id: `prueba-${f.category}`, category: f.category, label: f.label.trim().slice(0, 80), year: null, visible: false, from: "prueba" });
+      }
+      res.json(draft);
+    } catch (e) {
+      console.error(e);
+      res.status(500).json({ error: "No he podido leer tu inscripción" });
+    }
   });
   return r;
 }

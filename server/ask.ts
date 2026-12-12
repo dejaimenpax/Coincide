@@ -5,7 +5,7 @@ import { matchFacts } from "../src/lib/match.ts";
 import type { Attendee } from "../src/lib/types.ts";
 import { claudeEnabled } from "./claude.ts";
 
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 let client: Anthropic | null = null;
 const getClient = () => (client ??= new Anthropic());
 

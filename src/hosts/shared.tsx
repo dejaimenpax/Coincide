@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import "../luma.css";
 import "./hosts.css";
+import { api, local } from "../api";
 import { CLOSE_MSG, getPlugin } from "../lib/plugin";
 import { reminderWhen, stepText } from "../components/Talked";
 import { findLine } from "../components/Find";
 import { Incoming } from "../components/Incoming";
 import { Avatar, Logo } from "../components/ui";
-import { CODE, COVER, HOSTS, HOST_IDS, type Host } from "./hosts";
+import { CODE, COVER, HOSTS, HOST_IDS, type Host, DESCRIPTION } from "./hosts";
 import { HostLogo } from "./HostLogo";
 import { useMatches, type Matches } from "./useMatches";
 
-type View = "onboarding" | "guest" | "host";
-const PATH: Record<View, string> = { onboarding: "/onboarding", guest: "", host: "/organizador" };
+type View = "onboarding" | "guest" | "host" | "signup";
+const PATH: Record<View, string> = { onboarding: "/onboarding", guest: "", host: "/organizador", signup: "/inscripcion" };
 const VIEWS: [View, string][] = [["onboarding", "Onboarding"], ["guest", "Asistente"], ["host", "Organizador"]];
 
 /** Cabecera de la página: los logotipos cambian de plataforma y los enlaces, de vista. Toma los colores de cada web. */
@@ -21,16 +22,26 @@ export function Frame({ host, view, children }: { host: Host; view: View; childr
     <div className={`lu lu-${view} h-${host.id}`} data-host={view === "onboarding" ? host.id : undefined}>
       <header className="top">
         <nav aria-label="Plataforma">
-          {HOST_IDS.map((id) => <a key={id} href={`#/${id}${before ? "/antes" : PATH[view]}`} aria-label={HOSTS[id].name} aria-current={id === host.id || undefined}><HostLogo id={id} on={id === host.id} /></a>)}
+          {HOST_IDS.map((id) => <a key={id} href={`#/${id}${before ? "/antes" : view === "signup" ? "" : PATH[view]}`} aria-label={HOSTS[id].name} aria-current={id === host.id || undefined}><HostLogo id={id} on={id === host.id} /></a>)}
         </nav>
         <nav aria-label="Vista">
           {VIEWS.map(([v, label]) => <a key={v} href={`#/${host.id}${PATH[v]}`} className={v === view ? "on" : ""} aria-current={v === view || undefined}>{label}</a>)}
+          {host.id === "luma" && <a href="#/luma/inscripcion" className={view === "signup" ? "on" : ""}>Inscripción</a>}
           <a href="#/demo">Escenarios</a>
+          {host.id === "luma" && <LumaUser />}
         </nav>
       </header>
       {children}
     </div>
   );
+}
+
+/** La sesión de Luma simulada: su foto en la cabecera. */
+function LumaUser() {
+  const [u, setU] = useState<{ name: string; photo: string } | null>(null);
+  const id = local.inside() ?? local.getAs();
+  useEffect(() => { api.event(CODE).then((r) => setU(r.attendees.find((a) => a.id === id) ?? null)).catch(() => {}); }, [id]);
+  return u && <span role="img" aria-label={`Sesión iniciada: ${u.name}`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}><Avatar src={u.photo} name={u.name} size={30} /></span>;
 }
 
 /** Lo común a las tres páginas de evento: coincidencias, permisos del organizador y panel de Coincide. */
@@ -90,7 +101,7 @@ export const About = () => (
   <section className="lu-about">
     <div className="lu-label">Acerca del evento</div>
     <h2>Un fin de semana para reinventar cómo nos conocemos</h2>
-    <p>Hackathon de Claude Code en la oficina de Nova en Madrid. Cada equipo elige su enfoque y enseña un prototipo el domingo.</p>
+    <p>{DESCRIPTION}</p>
     <h2>Agenda</h2>
     <ul>
       <li><b>Viernes 11.</b> Puertas a las 18:00, presentación del reto y formación de equipos.</li>

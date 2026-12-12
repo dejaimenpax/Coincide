@@ -10,6 +10,8 @@ export interface Fact {
   /** Curiosidad que invita a acercarse; la elige Claude en el onboarding. */
   fun?: boolean;
   source?: "usuario" | "claude" | "dataset" | "sintetico";
+  /** De dónde salió un dato del borrador: "Inscripción", "LinkedIn", "GitHub" o "prueba". */
+  from?: string;
 }
 
 export interface Attendee {
@@ -20,6 +22,8 @@ export interface Attendee {
   facts: Fact[];
   seed?: boolean;
   demoMe?: boolean;
+  /** Solo en el servidor: lo que rellenó al inscribirse en Luma (perfiles de demo, datos inventados). */
+  registration?: Registration;
   /** Solo en el servidor: datos profesionales para el buscador. Nunca se envían al cliente. */
   work?: Record<string, string>;
   /** Código de 4 cifras para confirmar que habéis hablado. Solo lo ve su dueño. */
@@ -95,4 +99,17 @@ export interface Insights {
   /** waiting: de esa gente, quién no ha hablado aún con nadie. */
   topics: { label: string; people: number; waiting: number }[];
   map: { groups: { label: string; n: number; met: number }[]; nodes: { g: number; met: boolean }[]; before: [number, number][]; possible: [number, number][]; now: [number, number][] };
+}
+
+export interface Registration {
+  submittedAt: string;
+  answers: { q: string; a: string }[];
+  linkedin?: {
+    url: string; headline: string; location: string;
+    education: { school: string; city: string; degree: string; from: number; to: number | null }[];
+    experience: { title: string; company: string; city: string; from: number; to: number | null }[];
+    volunteering: { role: string; org: string; year: number }[];
+    languages: string[];
+  };
+  github?: { url: string; location: string; repos: { name: string; description: string }[] };
 }

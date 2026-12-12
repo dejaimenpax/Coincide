@@ -3,7 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import type { Category, Fact } from "../src/lib/types.ts";
 
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 
 let client: Anthropic | null = null;
 export function claudeEnabled() {
@@ -85,9 +85,9 @@ const toFact = (source: Fact["source"]) => (f: { category: Category; label: stri
 });
 
 // Modo sin clave: patrones simples en español.
-function ruleExtract(text: string): Fact[] {
+export function ruleExtract(text: string): Fact[] {
   const out: { category: Category; label: string; year: number | null }[] = [];
-  const sentences = text.split(/[.\n;]+|(?:,|\s+y)\s+(?=(?:estuve|fui|viv[ií]|he vivido|soy|me gusta|me encanta|juego|hago|hice|he estado|nac[ií]|practico)\b)/i);
+  const sentences = text.split(/[.\n;]+|(?:,|\s+y)\s+(?=(?:estuve|fui|viv[ií]|he vivido|he corrido|los domingos|soy|me gusta|me encanta|juego|hago|hice|he estado|nac[ií]|practico)\b)/i);
   const cap = (s: string) => s.trim().replace(/^(el|la|los|las)\s+/i, "").replace(/^\w/, (c) => c.toUpperCase());
   const yearOf = (s: string) => {
     const m = s.match(/\b(19[5-9]\d|20[0-3]\d)\b/);
@@ -108,4 +108,75 @@ function ruleExtract(text: string): Fact[] {
       for (const h of m[1].split(/\s+y\s+|,/)) if (h.trim()) out.push({ category: "hobby", label: clean(h), year: null });
   }
   return out.filter((f) => f.label.length > 1).slice(0, 10).map(toFact("usuario"));
+}
+
+// Prueba sin apuntarse: tarea corta y de alto volumen, así que va con el modelo barato.
+const FAST_MODEL = process.env.CLAUDE_FAST_MODEL || "claude-haiku-5-5";
+const PLACE: Category[] = ["origen", "vivido", "viaje"];
+const MatchSchema = z.object({ matches: z.array(z.object({ i: z.number().int(), label: z.string().nullable() })) });
+const matchCache = new Map<string, (string | null)[]>();
+
+/**
+ * Empareja lo que escribe alguien ("MadCool", "corro") con un tema que ya existe en la sala ("Mad Cool", "Running").
+ * Solo puede devolver uno de los candidatos que se le dan (o null). Si falla, devuelve null y se usan las reglas.
+ */
+export async function matchToRoom(inputs: { category: Category; label: string }[], room: { category: Category; label: string }[]) {
+  const cands = inputs.map((f) => room.filter((t) => (PLACE.includes(f.category) ? PLACE.includes(t.category) : t.category === f.category)).map((t) => t.label));
+  const key = JSON.stringify([inputs, cands]);
+  if (matchCache.has(key)) return matchCache.get(key)!;
+  const none = inputs.map(() => null);
+  if (!claudeEnabled() || cands.every((c) => !c.length)) return none;
+  try {
+    const res = await getClient().messages.parse({
+      model: FAST_MODEL,
+      max_tokens: 1000,
+      thinking: { type: "disabled" },
+      output_config: { effort: "low", format: zodOutputFormat(MatchSchema) },
+      system: "Emparejas lo que escribe una persona con temas que ya existen en un evento. Para cada entrada, devuelve exactamente uno de sus candidatos si es lo mismo (erratas, sinónimos, otro idioma, con o sin artículo, nombre más corto o más largo del mismo sitio, evento o afición), o null si ninguno lo es. Una ciudad no es su país ni su región, y un evento no es otro parecido.",
+      messages: [{ role: "user", content: JSON.stringify(inputs.map((f, i) => ({ i, texto: f.label, candidatos: cands[i] }))) }],
+    }, { timeout: 8000, maxRetries: 1 });
+    const out = inputs.map((_, i) => {
+      const l = res.parsed_output?.matches.find((m) => m.i === i)?.label;
+      return l && cands[i].includes(l) ? l : null; // nunca algo que no esté en la lista
+    });
+    if (matchCache.size > 500) matchCache.clear();
+    matchCache.set(key, out);
+    return out;
+  } catch (e) {
+    console.error("matchToRoom", (e as Error).message);
+    return none;
+  }
+}
+
+const ScoutSchema = z.object({ events: z.array(z.string()), areas: z.array(z.string()) });
+
+/** Del texto del organizador, qué eventos anteriores y sectores de la lista encajan con su evento. Sin clave: null. */
+export async function pickForEvent(description: string, events: string[], areas: string[]) {
+  if (!claudeEnabled()) return null;
+  const res = await getClient().messages.parse({
+    model: MODEL,
+    max_tokens: 2000,
+    output_config: { effort: "low", format: zodOutputFormat(ScoutSchema) },
+    system: "Ayudas a quien organiza un evento a encontrar participantes. A partir de la descripción, elige de las listas los eventos anteriores del mismo estilo (su público encajaría) y los sectores profesionales afines. Usa solo nombres exactos de las listas.",
+    messages: [{ role: "user", content: `Eventos: ${events.join(" · ")}\nSectores: ${areas.join(" · ")}\n\nDescripción:\n"""${description}"""` }],
+  });
+  return res.parsed_output ?? null;
+}
+
+const EditSearchSchema = z.object({
+  reply: z.string(), events: z.array(z.string()), areas: z.array(z.string()), onlyAreas: z.array(z.string()), noAreas: z.array(z.string()),
+  onlyCities: z.array(z.string()), noCities: z.array(z.string()), removed: z.array(z.string()),
+});
+
+/** Lo que pide el organizador por chat, convertido en los nuevos filtros de la búsqueda. Sin clave: null. */
+export async function editSearch(message: string, current: object, lists: { events: string[]; areas: string[]; cities: string[] }, shown: { id: string; name: string; area: string; city: string }[]) {
+  if (!claudeEnabled()) return null;
+  const res = await getClient().messages.parse({
+    model: MODEL,
+    max_tokens: 4000,
+    output_config: { effort: "low", format: zodOutputFormat(EditSearchSchema) },
+    system: "Ayudas a quien organiza un evento a ajustar la lista de personas recomendadas. Devuelve todos los filtros tal y como deben quedar: parte de los actuales y cambia solo lo que pida. events: eventos anteriores que cuentan; areas: sectores a priorizar (si pide priorizar un sector, deja solo ese); onlyAreas y onlyCities: limitar a esos; noAreas y noCities: excluir; removed: id de personas quitadas. Usa solo valores exactos de las listas. En reply di en una frase corta, en español, qué has cambiado, o por qué no puedes: no se puede filtrar por nada que no esté en las listas, ni puedes enviar invitaciones.",
+    messages: [{ role: "user", content: `Eventos: ${lists.events.join(" · ")}\nSectores: ${lists.areas.join(" · ")}\nCiudades: ${lists.cities.join(" · ")}\n\nFiltros actuales: ${JSON.stringify(current)}\nPersonas que ve: ${shown.map((p) => `${p.id} ${p.name} (${p.area}, ${p.city})`).join(" · ")}\n\nPetición:\n"""${message}"""` }],
+  });
+  return res.parsed_output ?? null;
 }

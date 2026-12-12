@@ -11,6 +11,7 @@ import { Scenes } from "./screens/Scenes";
 import { FactsChat } from "./screens/FactsChat";
 import { HOSTS, isHost } from "./hosts/hosts";
 import { LumaEvent } from "./hosts/LumaEvent";
+import { LumaSignup } from "./hosts/LumaSignup";
 import { EventbriteEvent } from "./hosts/EventbriteEvent";
 import { MeetupEvent } from "./hosts/MeetupEvent";
 import { Organizer } from "./hosts/Organizer";
@@ -36,6 +37,7 @@ function App() {
     const host = HOSTS[hostId];
     if (view === "onboarding") return <Onboarding key={hostId} host={host} />;
     if (view === "organizador") return <Organizer key={hostId} host={host} />;
+    if (hostId === "luma" && view === "inscripcion") return <LumaSignup />;
     const Page = EVENT_PAGE[hostId];
     return <Page />;
   }

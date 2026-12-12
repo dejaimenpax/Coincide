@@ -9,7 +9,7 @@ export interface Saved { scene: string; me: Attendee; meetings: Meeting[]; searc
 export interface SceneDb extends PeopleDb { saved?: Record<string, Saved> }
 
 // Personas de la sala de demo que salen en los escenarios.
-const CAMILLE = "R183", JOAQUIN = "R081", CLARA = "R056";
+const LAURA = "R183", GERARDO = "R081", CLARA = "R056";
 
 /** Escenarios para enseñar la demo (idea de la rama de Jaime). Solo tocan al perfil de demo. */
 export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (code: string) => Attendee | undefined, pub: (a: Attendee) => Attendee) {
@@ -47,12 +47,12 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
     const today: string = isDay(req.body?.today) ? req.body.today : new Date().toISOString().slice(0, 10);
     const now = new Date().toISOString();
     const step = (s: Pick<Step, "text" | "owner" | "due" | "theirs">): Step => ({ id: randomUUID(), done: false, ...s });
-    const met = (at: string, note?: Note): Meeting => ({ eventCode: code, ids: [id, CAMILLE], at, notes: note ? { [id]: note } : {} });
+    const met = (at: string, note?: Note): Meeting => ({ eventCode: code, ids: [id, LAURA], at, notes: note ? { [id]: note } : {} });
     const yesterday = () => met(`${addDays(today, -1)}T12:00:00.000Z`, {
-      summary: "Hablasteis del Primavera Sound de 2024 y de los grupos que volveríais a ver.", topics: ["Primavera Sound", "Conciertos"],
+      summary: "Hablasteis de Singularu y de la campaña en redes que estáis preparando.", topics: ["Singularu", "Marketing"],
       steps: [
-        step({ text: "Mandarle tu lista de canciones", owner: "me", due: today }),
-        step({ text: "Pasarte sus fotos del concierto", owner: "other", due: today, theirs: "Pasarle a Sergio tus fotos del concierto" }),
+        step({ text: "Mandarle ideas para la campaña", owner: "me", due: today }),
+        step({ text: "Pasarte su calendario de contenidos", owner: "other", due: today, theirs: "Pasarle a Sergio tu calendario de contenidos" }),
       ],
     });
     const search = (from: string, to: string, status: Search["status"], messages: Search["messages"] = []): Search => ({ eventCode: code, from, to, at: now, status, messages });
@@ -63,7 +63,7 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
       sala: () => ({}),
       persona: () => ({}),
       "te-buscan": () => ({ searches: [search(CLARA, id, "pending")] }),
-      encontraros: () => ({ searches: [search(id, JOAQUIN, "accepted", [{ from: JOAQUIN, at: now, simulated: true, text: "Hola, Sergio. Estoy al lado de la entrada. ¿Dónde estás tú?" }])] }),
+      encontraros: () => ({ searches: [search(id, GERARDO, "accepted", [{ from: GERARDO, at: now, simulated: true, text: "Hola, Sergio. Estoy al lado de la entrada. ¿Dónde estás tú?" }])] }),
       dos: () => ({}),
       hablado: () => ({ meetings: [met(now)] }),
       recordatorio: () => ({ meetings: [yesterday()] }),

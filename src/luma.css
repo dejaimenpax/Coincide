@@ -109,3 +109,55 @@ main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line
 .ob-actions { display: grid; gap: 8px; margin-top: 30px; }
 @media (max-width: 760px) { .ob { padding-top: 12px; } .ob-chat { padding: 0; } }
 @media (prefers-reduced-motion: reduce) { .ob-rec i { animation: none; } }
+
+/* Selector de perfil de demo (simula la cuenta de Luma) y premio del sorteo */
+.lu-as { margin-left: 4px; border: 0; border-radius: 999px; padding: 7px 10px; background: #2c2c2c; color: #fff; font: inherit; font-size: 13px; max-width: 150px; }
+.lu-link input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 15px; color: var(--l-ink); }
+
+/* Inscripción de ejemplo */
+.lu-signup { max-width: 640px; margin: 0 auto; padding: 30px 16px 120px; }
+.lu-signup h1 { font-size: 34px; font-weight: 600; letter-spacing: -.5px; }
+.lu-signup-sub { color: var(--l-ink2); font-size: 15px; line-height: 1.5; margin-top: 8px !important; }
+.lu-signup-who { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.lu-signup-who label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--l-ink2); }
+.lu-signup-card .lu-card-body { display: grid; gap: 14px; }
+.lu-field { display: grid; gap: 3px; padding-left: 10px; border-left: 2px solid transparent; }
+.lu-field.now { border-left-color: var(--l-ink); }
+.lu-field-q { font-size: 13px; color: var(--l-ink2); }
+.lu-field-a { font-size: 15px; line-height: 1.45; min-height: 22px; }
+.lu-caret { display: inline-block; width: 2px; height: 1em; background: var(--l-ink); margin-left: 1px; vertical-align: -2px; animation: lu-blink 1s steps(1) infinite; }
+.lu-use { font-size: 12px; font-weight: 500; justify-self: start; padding: 2px 8px; border-radius: 999px; }
+.lu-use.si { background: #e3f3e6; color: #1d6b32; }
+.lu-use.parcial { background: #fdf0d6; color: #8a5a00; }
+.lu-use.no { background: var(--l-tint); color: var(--l-ink2); }
+.lu-signup-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; background: rgba(252,238,233,.94); border-top: 1px solid var(--l-line); backdrop-filter: blur(8px); }
+.lu-signup-bar > span { font-size: 14px; color: var(--l-ink2); min-width: 52px; }
+.lu-signup-bar .lu-btn { width: auto; }
+.lu-btn.ghost { background: transparent; color: var(--l-ink); border: 1px solid var(--l-line); }
+.lu-btn:disabled { opacity: .4; cursor: default; }
+@keyframes lu-blink { 50% { opacity: 0; } }
+@media (max-width: 520px) {
+  .lu-signup-bar { gap: 6px; padding: 10px 8px; }
+  .lu-signup-bar > span { min-width: 0; }
+  .lu-signup-bar .lu-btn { padding: 0 10px; font-size: 14px; }
+}
+
+/* Fases, prueba sin apuntarse e informe */
+.lu-phase { display: inline-flex; margin-top: 12px; padding: 3px; border-radius: 10px; background: var(--l-tint); }
+.lu-phase button { padding: 8px 18px; border-radius: 8px; font-size: 14px; color: var(--l-ink2); }
+.lu-phase button.on { background: #fff; color: var(--l-ink); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.lu-demo-tag { font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px dashed rgba(19,21,23,.25); color: var(--l-ink2); }
+.lu-trial { display: grid; gap: 10px; }
+.lu-trial h3 + p { margin-top: -4px; }
+.lu-groups { list-style: none; padding: 0; margin: 0 0 8px !important; display: grid; gap: 4px; font-size: 15px; color: var(--l-ink2); }
+.lu-groups b { color: var(--l-ink); font-variant-numeric: tabular-nums; }
+.lu-trial-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.lu-trial-fields label { display: grid; gap: 4px; font-size: 13px; color: var(--l-ink2); }
+.lu-trial-fields input { font: inherit; font-size: 15px; color: var(--l-ink); padding: 10px 12px; border-radius: 9px; border: 1px solid var(--l-line); background: #fff; min-width: 0; }
+.lu .lu-result { color: var(--l-ink); }
+.lu-row { display: flex; gap: 8px; flex-wrap: wrap; } .lu-row .lu-btn { width: auto; }
+
+/* Reinicio total de la demo, siempre a mano abajo a la izquierda */
+.lu-reset { position: fixed; left: 16px; bottom: 16px; z-index: 40; padding: 9px 14px; border-radius: 999px; background: #1c1c1c; color: #fff; font-size: 13px; font-weight: 500; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.lu-reset:hover { opacity: .88; }
+@media (max-width: 760px) { .lu-signup ~ .lu-reset { bottom: 80px; } }

@@ -12,17 +12,17 @@ const SCENES: { title: string; rows: { id: string; to: string; t: string; s: str
   ] },
   { title: "Antes de saludar", rows: [
     { id: "nuevo", to: "/onboarding", t: "Entrar por primera vez", s: "Permisos, charla con la IA y resumen. Sin nada contado todavía." },
-    { id: "sala", to: "", t: "Ver con quién coincides", s: "El perfil ya está hecho y la página del evento enseña a 25 personas." },
-    { id: "persona", to: "/ver/R183", t: "Abrir la ficha de Camille", s: "Lo que compartís, cómo saludarla y el botón para buscarla." },
+    { id: "sala", to: "", t: "Ver con quién coincides", s: "El perfil ya está hecho y la página del evento enseña con quién coincides." },
+    { id: "persona", to: "/ver/R183", t: "Abrir la ficha de Laura", s: "Lo que compartís, cómo saludarla y el botón para buscarla." },
   ] },
   { title: "En la sala", rows: [
     { id: "te-buscan", to: "", t: "Clara te está buscando", s: "El aviso ocupa toda la pantalla. Puedes aceptar o decir «Ahora no»." },
-    { id: "encontraros", to: "/ver/buscar/R081", t: "Encontrarte con Joaquín", s: "Ya ha aceptado. Os decís dónde estáis y, después de hablar, lo confirmáis con su código." },
+    { id: "encontraros", to: "/ver/buscar/R081", t: "Encontrarte con Gerardo", s: "Ya ha aceptado. Os decís dónde estáis y, después de hablar, lo confirmáis con su código." },
   ] },
   { title: "Después de hablar", rows: [
-    { id: "hablado", to: "/ver/hablado/R183", t: "Contar de qué hablasteis", s: "Acabas de hablar con Camille. La IA te pregunta y apunta los próximos pasos." },
+    { id: "hablado", to: "/ver/hablado/R183", t: "Contar de qué hablasteis", s: "Acabas de hablar con Laura. La IA te pregunta y apunta los próximos pasos." },
     { id: "recordatorio", to: "", t: "Recordar lo que quedasteis", s: "Hablasteis ayer y hoy toca mandarle algo. Lo ves en la página del evento." },
-    { id: "otra-persona", to: "/ver/perfil/R183", t: "Lo que le llega a Camille", s: "Su perfil, con lo que le toca a ella. Puede eliminarlo." },
+    { id: "otra-persona", to: "/ver/perfil/R183", t: "Lo que le llega a Laura", s: "Su perfil, con lo que le toca a ella. Puede eliminarlo." },
   ] },
 ];
 const TWO = "Encontraros con dos móviles", GUEST = "R056"; // Clara
@@ -47,6 +47,7 @@ export function Scenes() {
       Object.keys(sessionStorage).filter((k) => k.startsWith("coincide:")).forEach((k) => sessionStorage.removeItem(k));
       if (id === "mio") local.unstash(CODE, r.me);
       else { local.stash(CODE); local.setMe(CODE, r.me); }
+      if (to !== "/antes") local.setInside(r.me.id);
       setActive(r.active);
       if (id !== "mio") plug(true);
       if (to !== undefined) location.hash = `#/${host}${to}`;
@@ -61,7 +62,7 @@ export function Scenes() {
       if ((await api.scene(CODE)).active !== "dos") await api.enterScene(CODE, "dos");
       const clara = (await api.event(CODE)).attendees.find((a) => a.id === GUEST);
       if (!clara) throw new Error("No encuentro a Clara en este evento");
-      local.stash(CODE); local.setMe(CODE, clara);
+      local.stash(CODE); local.setMe(CODE, clara); local.setInside(clara.id);
       plug(true);
       location.hash = `#/${host}/ver/sala`;
     } catch (e) { setError((e as Error).message); }

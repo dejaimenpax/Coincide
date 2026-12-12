@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
+import { api, local } from "../api";
 import { Avatar, CatIcon } from "../components/ui";
+import { TrialBlock } from "./Trial";
 import { Before, useVisit } from "./Before";
-import { HOSTS, TITLE } from "./hosts";
+import { CODE, HOSTS, TITLE } from "./hosts";
 import { About, By, Cover, Frame, HostReminder, useEmbed } from "./shared";
 
 const host = HOSTS.luma;
@@ -9,6 +12,17 @@ export function LumaEvent() {
   const c = useEmbed(host);
   const v = useVisit();
   const me = c.m.status === "ready" ? c.m.data.attendee : null;
+  // Sin inscribir hasta que envía el formulario (o entra por el onboarding o un escenario).
+  const visitor = !v && !local.inside();
+  const [persona, setPersona] = useState<{ name: string; photo: string } | null>(null);
+  useEffect(() => { api.event(CODE).then((r) => setPersona(r.attendees.find((a) => a.id === local.getAs()) ?? null)).catch(() => {}); }, []);
+  const signUp = () => { location.hash = "/luma/inscripcion"; };
+  const reset = async () => {
+    if (!confirm("¿Reiniciar toda la demo? Se borran inscripciones, perfiles, chats y puntos.")) return;
+    await api.resetDemo().catch(() => {});
+    local.wipe();
+    location.reload();
+  };
   return (
     <Frame host={host} view="guest">
       <main className="lu-page">
@@ -26,13 +40,17 @@ export function LumaEvent() {
             <div><strong>C/ de Aranjuez, 2</strong><span>Madrid, Comunidad de Madrid</span></div>
           </div>
           <section className="lu-card">
-            <div className="lu-card-head">{v && !v.joined ? "Inscripción" : "Tu inscripción"}</div>
-            {v && !v.joined ? <div className="lu-card-body"><h3>¿Te vienes?</h3><p>Es gratis. El evento termina el 13 de diciembre a las 18:00.</p><button className="lu-btn" onClick={v.join}>Apuntarme</button></div> : <div className="lu-card-body">
+            <div className="lu-card-head">{visitor || (v && !v.joined) ? "Inscripción" : "Tu inscripción"}</div>
+            {visitor ? <div className="lu-card-body">
+              {persona && <div className="lu-in"><Avatar src={persona.photo} name={persona.name} size={36} /><span><b>{persona.name}</b></span></div>}
+              <p>¡Te damos la bienvenida! Para unirte al evento, inscríbete a continuación.</p>
+              <button className="lu-btn" onClick={signUp}>Inscribirme</button>
+            </div> : v && !v.joined ? <div className="lu-card-body"><h3>¿Te vienes?</h3><p>Es gratis. El evento termina el 13 de diciembre a las 18:00.</p><button className="lu-btn" onClick={v.join}>Apuntarme</button></div> : <div className="lu-card-body">
               <div className="lu-in">{me && <Avatar src={me.photo} name={me.name} size={36} />}<h3>Estás dentro</h3></div>
               <p>Tu plaza está confirmada. El evento termina el 13 de diciembre a las 18:00.</p>
             </div>}
           </section>
-          {c.show && (v ? <Before host={host} v={v} /> : <Block {...c} />)}
+          {c.show && (v ? <Before host={host} v={v} /> : visitor ? <TrialBlock error={false} onJoin={signUp} /> : <Block {...c} />)}
           <About />
         </div>
         <aside className="lu-side">
@@ -43,6 +61,7 @@ export function LumaEvent() {
           <div className="lu-person"><Avatar name="Eduardo García" size={24} />Eduardo García Garzón</div>
         </aside>
       </main>
+      <button className="lu-reset" onClick={reset}>Reiniciar demo</button>
       {c.panel}
     </Frame>
   );

@@ -93,6 +93,9 @@ DEMO_ME = {
         ("hobby", "Surf", None, None),
         ("vivido", "Barcelona", 2025, None),
         ("viaje", "Argentina", 2023, None),
+        ("trabajo", "Singularu", None, None),
+        ("estudios", "UPV", None, None),
+        ("tema", "Marketing", None, None),
     ],
 }
 
@@ -108,3 +111,118 @@ PHOTOS = {
     "R010": "men/1", "R012": "men/34",
     "R056": "women/23", "R057": "women/52", "R074": "women/86",
 }
+
+# Persona ficticia ya inscrita en el hackathon: lo que rellenó en el formulario de Luma
+# y lo que "sabríamos" de su LinkedIn y su GitHub (simulado: no se descarga nada).
+# Sirve para probar cuánto se puede rellenar sin preguntar. No es una persona real.
+DEMO_REGISTRANT = {
+    "id": "demo-pablo",
+    "name": "Pablo Herrero",
+    "photo": "https://randomuser.me/api/portraits/men/52.jpg",
+    "registration": {
+        "submittedAt": "2026-11-20T19:42:00Z",
+        # Respuestas al formulario de inscripción de Luma.
+        "answers": [
+            {"q": "Nombre completo", "a": "Pablo Herrero Fernández"},
+            {"q": "Email", "a": "pablo.herrero@example.com"},
+            {"q": "Perfil de LinkedIn (URL)", "a": "https://www.linkedin.com/in/pablo-herrero-demo"},
+            {"q": "GitHub (URL)", "a": "https://github.com/pherrero-demo"},
+            {"q": "Portfolio o web personal (opcional)", "a": ""},
+            {"q": "Ciudad donde vives", "a": "Madrid"},
+            {"q": "¿Cuál es tu rol principal?", "a": "Desarrollo (backend)"},
+            {"q": "Años de experiencia", "a": "8-10"},
+            {"q": "¿Vienes con equipo?", "a": "No, busco equipo"},
+            {"q": "¿Qué te gustaría construir en el hackathon?", "a": "Algo con agentes que ayude a organizar quedadas de deporte; llevo años montando salidas de trail con amigos por WhatsApp y es un caos."},
+            {"q": "Cuéntanos algo de ti que no esté en tu LinkedIn", "a": "Soy de Gijón, he corrido la Transvulcania dos veces y los domingos hago paella para quien se apunte."},
+            {"q": "¿Has participado antes en algún hackathon?", "a": "Sí, en HackUPC 2015 y en el de la Junction de Helsinki en 2018"},
+            {"q": "Talla de camiseta", "a": "L"},
+            {"q": "Alergias o restricciones alimentarias", "a": "Ninguna"},
+            {"q": "¿Cómo te enteraste del evento?", "a": "Por un amigo"},
+        ],
+        # Lo que devolvería LinkedIn para esa URL (simulado). Los cargos y empresas nunca se muestran.
+        "linkedin": {
+            "url": "https://www.linkedin.com/in/pablo-herrero-demo",
+            "headline": "Backend engineer",
+            "location": "Madrid, Comunidad de Madrid",
+            "education": [
+                {"school": "UPV", "city": "Valencia", "degree": "Grado en Ingeniería Informática", "from": 2010, "to": 2014},
+                {"school": "EDEM", "city": "Valencia", "degree": "Máster", "from": 2015, "to": 2016},
+                {"school": "Aalto University", "city": "Helsinki", "degree": "Erasmus", "from": 2013, "to": 2014},
+            ],
+            "experience": [
+                {"title": "Backend engineer", "company": "Rutalia", "city": "Madrid", "from": 2020, "to": None},
+                {"title": "Software engineer", "company": "Pagora", "city": "Barcelona", "from": 2016, "to": 2020},
+                {"title": "Becario de desarrollo", "company": "Asturtec", "city": "Gijón", "from": 2014, "to": 2016},
+            ],
+            "volunteering": [
+                {"role": "Voluntario", "org": "Maratón de Valencia", "year": 2022},
+            ],
+            "languages": ["Español", "Inglés", "Finés (básico)"],
+        },
+        # Lo que se ve en su GitHub (simulado).
+        "github": {
+            "url": "https://github.com/pherrero-demo",
+            "location": "Madrid",
+            "repos": [
+                {"name": "trail-routes", "description": "Rutas de trail por los Picos de Europa en GPX, con desnivel y fuentes de agua"},
+                {"name": "paella-calc", "description": "Calculadora de raciones de paella según comensales"},
+                {"name": "quedadas-bot", "description": "Bot de Telegram para organizar salidas a correr"},
+            ],
+        },
+    },
+}
+
+# Segunda persona inscrita (ficticia), afín a Pablo, para probar el flujo real en dos dispositivos:
+# mismo Erasmus en Helsinki el mismo curso, la Transvulcania, HackUPC 2015 y el trail.
+DEMO_REGISTRANT_2 = {
+    "id": "demo-irene",
+    "name": "Irene Valdés",
+    "photo": "https://randomuser.me/api/portraits/women/68.jpg",
+    "registration": {
+        "submittedAt": "2026-11-24T10:15:00Z",
+        "answers": [
+            {"q": "Nombre completo", "a": "Irene Valdés Prieto"},
+            {"q": "Email", "a": "irene.valdes@example.com"},
+            {"q": "Perfil de LinkedIn (URL)", "a": "https://www.linkedin.com/in/irene-valdes-demo"},
+            {"q": "GitHub (URL)", "a": "https://github.com/ivaldes-demo"},
+            {"q": "Portfolio o web personal (opcional)", "a": "https://irenevaldes.example.com"},
+            {"q": "Ciudad donde vives", "a": "Madrid"},
+            {"q": "¿Cuál es tu rol principal?", "a": "Diseño de producto"},
+            {"q": "Años de experiencia", "a": "5-7"},
+            {"q": "¿Vienes con equipo?", "a": "No, busco equipo"},
+            {"q": "¿Qué te gustaría construir en el hackathon?", "a": "Una app que te diga con quién compartir coche para ir a carreras de montaña."},
+            {"q": "Cuéntanos algo de ti que no esté en tu LinkedIn", "a": "Soy de Oviedo y en 2019 corrí la Transvulcania; llegué destrozada pero volvería mañana."},
+            {"q": "¿Has participado antes en algún hackathon?", "a": "Sí, en HackUPC 2015, mi primer hackathon"},
+            {"q": "Talla de camiseta", "a": "S"},
+            {"q": "Alergias o restricciones alimentarias", "a": "Vegetariana"},
+            {"q": "¿Cómo te enteraste del evento?", "a": "Por LinkedIn"},
+        ],
+        "linkedin": {
+            "url": "https://www.linkedin.com/in/irene-valdes-demo",
+            "headline": "Product designer",
+            "location": "Madrid, Comunidad de Madrid",
+            "education": [
+                {"school": "UPV", "city": "Valencia", "degree": "Grado en Diseño Industrial", "from": 2009, "to": 2014},
+                {"school": "Aalto University", "city": "Helsinki", "degree": "Erasmus", "from": 2013, "to": 2014},
+            ],
+            "experience": [
+                {"title": "Product designer", "company": "Montaña Labs", "city": "Madrid", "from": 2021, "to": None},
+                {"title": "Diseñadora UX", "company": "Ondaria", "city": "Valencia", "from": 2015, "to": 2021},
+            ],
+            "volunteering": [],
+            "languages": ["Español", "Inglés"],
+        },
+        "github": {
+            "url": "https://github.com/ivaldes-demo",
+            "location": "Madrid",
+            "repos": [
+                {"name": "carpool-montana", "description": "Prototipo para compartir coche a carreras de trail"},
+                {"name": "sketches-picos", "description": "Dibujos y mapas de rutas por los Picos de Europa"},
+            ],
+        },
+    },
+}
+
+# Demo: para que Pablo tenga gente con la que coincidió (inventado, como el resto de eventos).
+CURATED.setdefault("R183", []).append(("evento", "Maratón de Valencia", 2022, None))
+CURATED.setdefault("R056", []).append(("origen", "Gijón", None, None))

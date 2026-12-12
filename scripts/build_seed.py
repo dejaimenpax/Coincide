@@ -1,10 +1,5 @@
-"""Genera server/data/seed.json con los asistentes de la demo.
-
-- Personas: 36 perfiles reales (anonimizados) del kit de Nova, ver scripts/nova_facts.py.
-- Facts "dataset": sacados de su trayectoria, cambios recientes, respuestas e historial.
-- Facts "sintetico": el kit no trae eventos ni aficiones concretas, así que añadimos
-  1-2 eventos (con año) y a veces una afición, de forma determinista por id.
-- Incluye el perfil del presentador (DEMO_ME), con el que la demo entra directamente.
+"""Genera server/data/seed.json con los asistentes de la demo: 40 perfiles de scripts/nova_mcp.json
+y las personas de demo de scripts/nova_facts.py.
 
 Uso: python3 scripts/build_seed.py ../kit_hackathon_networking
 """
@@ -14,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nova_facts import CURATED, DEMO_ME, NOVA_FACTS, PHOTOS  # noqa: E402
+from nova_facts import DEMO_ME, DEMO_REGISTRANT, DEMO_REGISTRANT_2, NOVA_FACTS  # noqa: E402
 
 KIT = Path(sys.argv[1] if len(sys.argv) > 1 else "../kit_hackathon_networking")
 OUT = Path(__file__).resolve().parent.parent / "server" / "data" / "seed.json"
@@ -30,59 +25,26 @@ EVENTOS = [  # (label, años, peso) · sin Mutua Madrid Open ni Mad Cool: esos v
     ("Final de la Champions en Madrid", [2019], 2),
     ("Sanfermines", [2022, 2023, 2024], 2),
 ]
-AFICIONES = [("Running", 4), ("Escalada", 3), ("Surf", 2), ("Yoga", 3),
-             ("Montañismo", 3), ("Ajedrez", 2), ("Fotografía analógica", 2), ("Cerámica", 1)]
 
-
-def weighted(rng, items, k):
-    pool, out = list(items), []
-    for _ in range(min(k, len(pool))):
-        x, acc = rng.uniform(0, sum(w for _, w in pool)), 0
-        for i, (it, w) in enumerate(pool):
-            acc += w
-            if x <= acc:
-                out.append(it)
-                pool.pop(i)
-                break
-    return out
-
-
-def photo_for(p, i):
-    return f"https://randomuser.me/api/portraits/{PHOTOS[p['id']]}.jpg"
-
+# 40 perfiles traídos del MCP de Nova (ya anonimizados allí): trayectoria real, sin eventos ni aficiones inventadas.
+# Ocupan los ids del kit para no romper contactos ni escenarios. Los tres primeros son los de los escenarios.
+NOVA = json.loads((Path(__file__).resolve().parent / "nova_mcp.json").read_text())
+FIRST = ["R183", "R056", "R081"]
+IDS = FIRST + [i for i in NOVA_FACTS if i not in FIRST]
 
 attendees = []
-for i, (pid, facts_in) in enumerate(NOVA_FACTS.items()):
-    p = resp[pid]
-    rng = random.Random(pid)
-    facts = []
-
-    def add(cat, label, year, source, detail=None):
-        if any(f["label"] == label and f["category"] == cat for f in facts):
-            return
-        f = {"id": f"{pid}-{len(facts)}", "category": cat, "label": label,
-             "year": year, "visible": True, "source": source}
-        if detail:
-            f["detail"] = detail
-        facts.append(f)
-
-    for cat, label, year, detail in CURATED.get(pid, []):
-        add(cat, label, year, "sintetico", detail)
-    for cat, label, year in facts_in:
-        if cat == "vivido" and label == "Reino Unido" and any(f["label"] == "Londres" for f in facts):
-            continue
-        add(cat, label, year, "dataset")
-    for label, years in weighted(rng, [((e[0], e[1]), e[2]) for e in EVENTOS], rng.choice([1, 1, 2])):
-        add("evento", label, rng.choice(years), "sintetico")
-    if not any(f["category"] == "hobby" for f in facts) and rng.random() < 0.7:
-        add("hobby", weighted(rng, AFICIONES, 1)[0], None, "sintetico")
-
-    # Datos profesionales: solo los usa el buscador por chat, nunca se envían a la app.
-    work = {"sector": p["sector"], "area": p["area"], "rol": p["rol_actual"],
-            "trayectoria": p["trayectoria"], "busca": p["p11_conexiones_que_buscas"],
-            "contratando": p["p23_contratando"], "puede_ayudar": p["p22_tema_mentoria"]}
-    attendees.append({"id": pid, "eventCode": "nova-claude", "name": p["nombre_ficticio"],
-                      "photo": photo_for(p, i), "facts": facts, "seed": True, "work": work})
+for pid, p in zip(IDS, NOVA):
+    # Valencia no va en "vivido" a propósito: la tienen casi todos y taparía las coincidencias que dicen algo.
+    facts = ([("trabajo", c, None) for c in p["trabajos"]] + [("estudios", s, y) for s, y in p["estudios"]]
+             + [("vivido", c, None) for c in p["vividos"]] + [("tema", p["tema"], None)])
+    facts = [{"id": f"{pid}-{k}", "category": c, "label": l, "year": y, "visible": True, "source": "dataset"}
+             for k, (c, l, y) in enumerate(facts)]
+    # Solo para el buscador por chat: nunca se envía a la app.
+    work = {"sector": p["company"], "area": p["tema"], "rol": p["role"],
+            "trayectoria": f"{p['role']} en {p['company']}. Vive en {p['city']}. Antes en: {', '.join(c for c in p['trabajos'] if c != p['company']) or 'sin datos'}. Estudios: {', '.join(s for s, _ in p['estudios']) or 'sin datos'}.",
+            "busca": "", "contratando": "No", "puede_ayudar": ""}
+    attendees.append({"id": pid, "eventCode": "nova-claude", "name": p["name"], "photo": p["photo"],
+                      "facts": facts, "seed": True, "work": work})
 
 attendees.append({
     "id": DEMO_ME["id"], "eventCode": "nova-claude", "name": DEMO_ME["name"], "photo": DEMO_ME["photo"],
@@ -92,10 +54,30 @@ attendees.append({
     "demoMe": True,
 })
 
+# Inscritos en Luma que aún no han entrado en Coincide. Sin demoMe: el presentador sigue siendo DEMO_ME.
+for reg in (DEMO_REGISTRANT, DEMO_REGISTRANT_2):
+    attendees.append({"id": reg["id"], "eventCode": "nova-claude", "name": reg["name"], "photo": reg["photo"],
+                      "facts": [], "registration": reg["registration"]})
+
 OUT.write_text(json.dumps({
-    "seedVersion": 5,
+    "seedVersion": 10,
     "events": {"nova-claude": {"code": "nova-claude", "name": "Claude x Nova Hackathon", "organizer": "Nova Talent",
                                "date": "11–13 dic 2026", "venue": "Oficina de Nova · Madrid", "city": "Madrid"}},
     "attendees": attendees,
 }, ensure_ascii=False, indent=2))
 print(f"OK {len(attendees)} asistentes -> {OUT}")
+
+# Base de Coincide: gente del kit que NO está en este evento, con los eventos a los que fue (sintéticos).
+# La usa el organizador para encontrar participantes.
+POOL_EVENTS = [e[0] for e in EVENTOS] + ["HackUPC", "JOTB Málaga", "Codemotion Madrid", "Product Fest", "4YFN", "Maratón de Valencia"]
+pool = []
+for pid, p in resp.items():
+    if pid in NOVA_FACTS:
+        continue
+    rng = random.Random(f"pool-{pid}")
+    sex = "women" if p["genero"].lower().startswith("muj") else "men"
+    pool.append({"id": pid, "name": p["nombre_ficticio"], "photo": f"https://randomuser.me/api/portraits/{sex}/{rng.randrange(100)}.jpg",
+                 "area": p["area"], "city": p["ciudad"],
+                 "events": [{"label": e, "year": rng.choice([2023, 2024, 2025])} for e in rng.sample(POOL_EVENTS, rng.choice([1, 2, 2, 3]))]})
+(OUT.parent / "pool.json").write_text(json.dumps(pool, ensure_ascii=False, indent=2))
+print(f"OK {len(pool)} perfiles -> pool.json")

@@ -7,11 +7,11 @@ import { FactRow, tag } from "../components/FactRow";
 import { CatIcon, Logo, Switch } from "../components/ui";
 import { ALL, hello, offFacets, SHARE, type Share } from "../lib/share";
 import { joinList, saveVisit, visitFacts } from "../lib/visit";
-import type { Attendee, Fact } from "../lib/types";
+import { CATEGORIES, type Attendee, type Category, type Fact } from "../lib/types";
 import { CODE, type Host } from "./hosts";
 import { Frame } from "./shared";
 
-interface State { step: "permiso" | "chat" | "resumen"; keep: boolean; find: boolean; share: Share; msgs: TalkMsg[]; facts: Fact[]; skipped: string[] }
+interface State { step: "permiso" | "borrador" | "chat" | "resumen"; keep: boolean; find: boolean; share: Share; msgs: TalkMsg[]; facts: Fact[]; skipped: string[] }
 
 // Se conserva al cambiar de vista en la maqueta, hasta guardar o empezar de nuevo.
 const KEY = "coincide:onboarding";
@@ -32,16 +32,26 @@ export function Onboarding({ host }: { host: Host }) {
   useEffect(() => { sessionStorage.setItem(KEY, JSON.stringify(s)); }, [s]);
   // La persona ya está inscrita en la plataforma: de ahí sale su nombre.
   useEffect(() => {
-    api.event(CODE).then(({ attendees }) => setMe(attendees.find((a) => a.demoMe) ?? null)).catch(() => setLoadError(true));
+    api.event(CODE).then(({ attendees }) => setMe(attendees.find((a) => a.id === local.inside()) ?? attendees.find((a) => a.demoMe) ?? null)).catch(() => setLoadError(true));
   }, []);
 
   if (loadError) return <Frame host={host} view="onboarding"><main className="ob"><p>No se ha podido cargar tu inscripción. Recarga la página.</p></main></Frame>;
   if (!me) return <Frame host={host} view="onboarding"><main className="ob" aria-busy="true" /></Frame>;
   const first = me.name.split(" ")[0];
 
-  const start = () => {
+  // Inscrito en Luma: antes de charlar, se le enseña lo que ya se sabe (de la versión de Sergio).
+  const start = async () => {
+    if (me.id !== "demo-sergio") {
+      const off = offFacets(s.share);
+      const draft = (await api.draft(CODE, me.id, local.trial()).catch(() => [])).filter((f) => !off.includes(f.category));
+      if (draft.length) return patch({ step: "borrador", facts: draft.map((f) => ({ ...f, visible: true })), skipped: off });
+    }
+    chat();
+  };
+
+  const chat = () => {
     // Lo que marcó antes de apuntarse entra ya en el perfil, si lo permite.
-    const off = offFacets(s.share), facts = visitFacts().filter((f) => !off.includes(f.category));
+    const off = offFacets(s.share), facts = s.step === "borrador" ? s.facts : visitFacts().filter((f) => !off.includes(f.category));
     saveVisit({ joined: true, picks: [] });
     const hi = hello(first, s.share);
     patch({
@@ -54,6 +64,7 @@ export function Onboarding({ host }: { host: Host }) {
   return (
     <Frame host={host} view="onboarding">
       {s.step === "permiso" && <Consent host={host} me={me} s={s} patch={patch} onAccept={start} />}
+      {s.step === "borrador" && <Draft host={host} me={me} s={s} patch={patch} onMore={chat} />}
       {s.step === "chat" && (
         <TalkChat msgs={s.msgs} setMsgs={(f) => setS((x) => ({ ...x, msgs: f(x.msgs) }))} canFinish={s.facts.length > 0} endLabel="Ver mi perfil"
           ask={(history) => api.onboard(CODE, { name: me.name, history, facts: s.facts, skipped: s.skipped, off: offFacets(s.share) })} canSkip
@@ -74,8 +85,9 @@ export function Onboarding({ host }: { host: Host }) {
 
 /* ---------- 1. Permiso ---------- */
 
-function Consent({ host, me, s, patch, onAccept }: { host: Host; me: Attendee; s: State; patch: (p: Partial<State>) => void; onAccept: () => void }) {
+function Consent({ host, me, s, patch, onAccept }: { host: Host; me: Attendee; s: State; patch: (p: Partial<State>) => void; onAccept: () => Promise<void> }) {
   const [restored, setRestored] = useState(false);
+  const [busy, setBusy] = useState(false);
   const any = SHARE.some((g) => s.share[g.k]);
   return (
     <main className="ob ob-consent pop">
@@ -109,12 +121,59 @@ function Consent({ host, me, s, patch, onAccept }: { host: Host; me: Attendee; s
       </div>
       <p className="ob-small">{any ? "Al final revisas cada cosa antes de que la vea nadie, y después puedes ocultarla desde tu perfil." : "Enciende al menos una cosa para que podamos buscar coincidencias."}</p>
 
-      <button className="btn" disabled={!any} onClick={onAccept}>Permitir y empezar</button>
+      <button className="btn" disabled={!any || busy} onClick={() => { setBusy(true); onAccept().finally(() => setBusy(false)); }}>{busy ? <><span className="spinner" /> Leyendo tu inscripción…</> : "Permitir y empezar"}</button>
       <a className="btn plain" href={`#/${host.id}`}>Ahora no</a>
       <p className="ob-small">Vas a hablar con una IA: Claude, de Anthropic, lee tus respuestas para crear el perfil. Si hablas por el micrófono, tu navegador convierte el audio en texto y Coincide no guarda la grabación. Nadie de la sala ve nada hasta que tú lo apruebes al final.</p>
       <button className="ob-restore" disabled={restored} onClick={() => api.restoreDemoMe(CODE).then((a) => { local.setMe(CODE, a); setRestored(true); }).catch(() => {})}>
         {restored ? "Perfil de demo restaurado" : "Maqueta: restaurar el perfil de demo"}
       </button>
+    </main>
+  );
+}
+
+async function saveProfile(host: Host, me: Attendee, s: State) {
+  const facts = s.facts.map(({ from: _, ...f }) => f); // de dónde salió cada dato no se enseña a nadie
+  const mine = await api.saveMe(CODE, me.id, { name: me.name, photo: me.photo, facts, noFind: !s.find, consent: { coincide: true, host: host.id, keep: s.keep, share: s.share, at: new Date().toISOString() } });
+  local.setMe(CODE, mine); local.setInside(mine.id); local.setSkipped(CODE, s.skipped);
+  sessionStorage.removeItem(KEY); // se sale de la pantalla: la próxima vez empieza de cero
+  location.hash = `#/${host.id}`;
+}
+
+/* ---------- 2. Borrador ---------- */
+
+/** "Esto es lo que usaremos": todo viene activado; lo que se quita con la X se borra. */
+function Draft({ host, me, s, patch, onMore }: { host: Host; me: Attendee; s: State; patch: (p: Partial<State>) => void; onMore: () => void }) {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const cats = (Object.keys(CATEGORIES) as Category[]).filter((c) => s.facts.some((f) => f.category === c));
+  const save = () => {
+    setSaving(true); setError("");
+    saveProfile(host, me, s).catch((e) => { setError(e.message); setSaving(false); });
+  };
+  return (
+    <main className="ob ob-summary pop">
+      <h1>Esto es lo que usaremos</h1>
+      <p>Lo sacamos de lo que diste al inscribirte en el evento. Quita lo que no quieras: se borra.</p>
+      {cats.map((c) => (
+        <div key={c}>
+          <h2>{CATEGORIES[c].title}</h2>
+          {s.facts.filter((f) => f.category === c).map((f) => (
+            <div className="ob-fact" key={f.id}>
+              <CatIcon cat={f.category} size={20} />
+              <div><b>{tag(f)}</b><span>{[f.detail, f.from === "prueba" ? "De tu prueba" : f.from && `De tu ${f.from === "Inscripción" ? "inscripción" : f.from}`].filter(Boolean).join(" · ")}</span></div>
+              <button className="del" aria-label={`Quitar ${f.label}`} onClick={() => patch({ facts: s.facts.filter((x) => x.id !== f.id) })}>
+                <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg>
+              </button>
+            </div>
+          ))}
+        </div>
+      ))}
+      {!s.facts.length && <p>Has quitado todo. Cuéntanos algo en el chat.</p>}
+      {error && <div className="ob-error" role="alert">{error}</div>}
+      <div className="ob-actions">
+        {s.facts.length > 0 && <button className="btn" disabled={saving} onClick={save}>{saving ? <span className="spinner" /> : "Vale"}</button>}
+        <button className="btn secondary" disabled={saving} onClick={onMore}>Contar algo más</button>
+      </div>
     </main>
   );
 }
@@ -131,12 +190,7 @@ function Summary({ host, me, s, patch, onReset }: { host: Host; me: Attendee; s:
 
   async function save() {
     setSaving(true); setError("");
-    try {
-      const mine = await api.saveMe(CODE, me.id, { name: me.name, photo: me.photo, facts: s.facts, noFind: !s.find, consent: { coincide: true, host: host.id, keep: s.keep, share: s.share, at: new Date().toISOString() } });
-      local.setMe(CODE, mine); local.setSkipped(CODE, s.skipped);
-      sessionStorage.removeItem(KEY); // se sale de la pantalla: la próxima vez empieza de cero
-      location.hash = `#/${host.id}`;
-    } catch (e) { setError((e as Error).message); setSaving(false); }
+    try { await saveProfile(host, me, s); } catch (e) { setError((e as Error).message); setSaving(false); }
   }
 
   const row = (f: Fact) => <FactRow key={f.id} f={f} onToggle={() => toggle(f.id)} onRemove={() => remove(f.id)} />;

@@ -3,12 +3,13 @@ import { Logo, Switch } from "../components/ui";
 import { getPlugin, setPlugin, type PluginState } from "../lib/plugin";
 import { CODE, TITLE, type Host } from "./hosts";
 import { Results } from "./Results";
+import { Scout } from "./Scout";
 import { Frame } from "./shared";
 
 const SYNC = ["Leyendo la lista de invitados", "Escuchando nuevas inscripciones", "Publicando el bloque en tu evento"];
 
 export function Organizer({ host }: { host: Host }) {
-  const [tab, setTab] = useState<"results" | "settings">("results");
+  const [tab, setTab] = useState<"results" | "scout" | "settings">("results");
   const [plugin, set] = useState<PluginState>(() => getPlugin(host.id));
   const [step, setStep] = useState(-1);
   const [copied, setCopied] = useState(false);
@@ -50,11 +51,12 @@ export function Organizer({ host }: { host: Host }) {
             <div className="lu-between or-top">
               <div className="or-seg" role="group" aria-label="Sección">
                 <button aria-pressed={tab === "results"} className={tab === "results" ? "on" : ""} onClick={() => setTab("results")}>Resultados</button>
+                <button aria-pressed={tab === "scout"} className={tab === "scout" ? "on" : ""} onClick={() => setTab("scout")}>Participantes</button>
                 <button aria-pressed={tab === "settings"} className={tab === "settings" ? "on" : ""} onClick={() => setTab("settings")}>Ajustes</button>
               </div>
               <a href={`#/${host.id}`}>Ver en la página del evento</a>
             </div>
-            {tab === "results" ? <Results /> : <>
+            {tab === "results" ? <Results /> : tab === "scout" ? <Scout /> : <>
             <section className="lu-section">
               <h2>Dónde aparece</h2>
               <div className="lu-card lu-settings">

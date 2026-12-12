@@ -6,7 +6,7 @@ import { claudeEnabled } from "./claude.ts";
 import type { OnboardTurn } from "./onboard.ts";
 
 // Charla con la IA después de hablar con alguien: de qué habéis hablado y en qué habéis quedado.
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 let client: Anthropic | null = null;
 const getClient = () => (client ??= new Anthropic());
 const MAX_TURNS = 5;
