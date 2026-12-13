@@ -1,118 +1,125 @@
 # Coincide
 
-**La gente va a eventos a conocer a alguien y se vuelve a casa sin haber hablado con casi nadie. Coincide le dice a cada asistente con quién tiene algo en común, le ayuda a encontrarlo en la sala y hace que lo que acuerden no se quede en nada.**
+**People go to events to meet someone and go home having talked to almost nobody. Coincide tells each attendee who they have something in common with, helps them find that person in the room, and makes sure what they agree on doesn't fade away.**
 
-> «Hablas un rato con alguien y luego se pierde.»
-> Una de las 200 respuestas de la encuesta de networking de Nova
+> "You talk to someone for a while and then it gets lost."
+> An example of what people told the Nova networking survey
 
-## El problema
+Prototype built at the **Claude Community × Nova Hackathon — Reinventing Networking in the AI Era** (Madrid, December 11–13, 2026).
 
-El networking falla en tres momentos, y los datos de Nova lo enseñan:
+## Team: AGI by Sunday
 
-- **Antes:** no sabes quién va ni si encajas. Una persona pide «que hubiera otra persona nueva como yo para no ir sola».
-- **Durante:** cuesta acercarse. 63 de 200 se sienten incómodas haciendo networking, y otra lo resume como «un desfile de tarjetas».
-- **Después:** el contacto se enfría. De 121 relaciones que empezaron en un evento o una comunidad del sector, 85 llevan más de seis meses sin hablar.
+- Jaime González Casero (team lead)
+- Sergio González
+- Ernesto Contreras Alarcón
+- Enrique
 
-<sub>Fuente: kit de datos de Nova para el hackathon. Son respuestas simuladas a partir de trayectorias reales, así que orientan, pero no demuestran.</sub>
+## The problem
 
-## Qué hace Coincide
+Networking fails at three moments, and Nova's data shows it:
 
-**Antes del evento**, al inscribirte, hablas un par de minutos con Claude: dónde has vivido, qué te gusta, en qué buscas ayuda y en qué puedes ayudar. Revisas lo que ha entendido, quitas lo que quieras y ves con quién coincides y por qué: «Coincidisteis en Singularu», «Puede ayudarte con analítica de datos».
+- **Before:** you don't know who's going or whether you'll fit in. One person asks for "another newcomer like me, so I don't have to go alone".
+- **During:** it's hard to walk up to someone. 63 of 200 feel uncomfortable networking, and another sums it up as "a parade of business cards".
+- **After:** the contact goes cold. Of 121 relationships that started at an event or an industry community, 85 haven't spoken in more than six months.
 
-**Durante**, avisas a quien quieras conocer. Si acepta, os decís dónde estáis y os encontráis. Si no le apetece, no te enteras. Al terminar, confirmáis que habéis hablado con un código de cuatro cifras. Lo que cuenta es la conversación, no el match.
+<sub>Source: Nova's data kit for the hackathon. The answers are simulated from real career paths, so they point in a direction but don't prove anything.</sub>
 
-**Después**, le cuentas a Claude de qué hablasteis. Apunta en qué habéis quedado, quién lo hace y para cuándo, y os lo recuerda a los dos.
+## What Coincide does
 
-Nunca enseñamos el cargo de nadie. Queremos que la conversación empiece por lo que tenéis en común, no por quién es más importante.
+**Before the event**, when you register, you chat with Claude for a couple of minutes: where you've lived, what you like, what you want help with and what you can help others with. You review what it understood, remove whatever you want, and see who you have in common with and why: "You overlapped at Singularu", "Can help you with data analytics".
 
-| Con quién coincides | Alguien te busca | En qué quedasteis |
+**During**, you ping whoever you want to meet. If they accept, you tell each other where you are and meet up. If they'd rather not, you never find out. When you're done, you both confirm you've talked with a four-digit code. What counts is the conversation, not the match.
+
+**After**, you tell Claude what you talked about. It notes what you agreed on, who does it and by when, and reminds you both.
+
+We never show anyone's job title. We want the conversation to start with what you have in common, not with who's more important.
+
+| Who you have in common with | Someone is looking for you | What you agreed on |
 |---|---|---|
-| ![Lista de asistentes ordenada por lo que tienes en común con cada uno](docs/sala.jpg) | ![Aviso a pantalla completa: Clara te está buscando](docs/te-buscan.jpg) | ![Perfil con puntos, código y recordatorios](docs/perfil.jpg) |
+| ![List of attendees sorted by what you have in common with each one](docs/sala.jpg) | ![Full-screen ping: Clara is looking for you](docs/te-buscan.jpg) | ![Profile with points, code and reminders](docs/perfil.jpg) |
 
-## Por qué ahora, con IA
+## Why now, with AI
 
-La IA está llenando los buzones de mensajes: en la encuesta, 91 de 200 ya reciben a menudo mensajes que parecen escritos por una máquina. Coincide la usa para lo contrario, para que dos personas hablen cara a cara.
+AI is flooding inboxes: in the survey, 91 of 200 often receive messages that look written by a machine. Coincide uses it for the opposite, so that two people talk face to face.
 
-Un formulario no saca que hiciste un Erasmus en Bolonia o que escalas los domingos. Una charla sí. Claude escucha, pregunta lo que falta y convierte lo que cuentas en motivos para saludar a alguien. También te propone cómo empezar y, al acabar, ordena lo que habéis acordado.
+A form won't find out that you did an Erasmus in Bologna or that you go climbing on Sundays. A chat will. Claude listens, asks about what's missing and turns what you share into reasons to say hello to someone. It also suggests how to start and, afterwards, organizes what you agreed on.
 
-## Quién paga
+## Who pays
 
-**Quien organiza el evento.** Para los asistentes es gratis: la mitad de los encuestados (100 de 200) no pagaría por una herramienta así. Quien organiza se lleva:
+**The event organizer.** It's free for attendees: half of the respondents (100 of 200) wouldn't pay for a tool like this. The organizer gets:
 
-- **Pruebas de que su evento funciona:** cuánta gente ha conocido a alguien, en cuántos encuentros les sirvió a los dos y un resumen listo para patrocinadores.
-- **Una sala que se mueve sola:** el mapa de grupos y cuánta gente falta por hablar con alguien.
-- **Posibles asistentes para invitar:** perfiles que encajan con su evento, elegidos por su sector y los eventos a los que han ido.
+- **Proof that their event works:** how many people met someone, in how many meetings it was useful to both, and a summary ready for sponsors.
+- **A room that moves on its own:** the map of groups and how many people still haven't talked to anyone.
+- **Potential attendees to invite:** profiles that fit their event, picked by sector and by the events they've been to.
 
-Funciona dentro de la página del evento, así que nadie tiene que descargar otra app.
+It runs inside the event page, so nobody has to download another app.
 
-![Panel de quien organiza, con los resultados y el mapa de la sala](docs/organizador.jpg)
+![Organizer dashboard, with results and the room map](docs/organizador.jpg)
 
-> **In English:** people go to events to meet someone and leave having talked to almost nobody. Coincide shows each attendee who they have something in common with and why, helps them find each other in the room, and reminds both what they agreed on. Claude turns a short chat into reasons to say hi, and into next steps afterwards. Organizers pay; attendees don't. The app runs in English by default.
+The app runs in English by default and can be switched to Spanish.
 
-Prototipo del hackathon Claude Community × Nova, *Reinventing Networking in the AI Era* (Madrid, 11-13 de diciembre de 2026).
+## Getting started
 
-## Arrancar
-
-Hace falta Node 20.19 o 22.12 en adelante.
+You need Node 20.19 or 22.12 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre http://localhost:5173. Los datos de demo ya vienen cargados y no hace falta ninguna clave.
+Open http://localhost:5173. The demo data is already loaded and no key is needed.
 
-Para que las charlas las lleve Claude, copia `.env.example` a `.env` y pon tu `ANTHROPIC_API_KEY`. Sin clave, la app usa reglas simples.
+For Claude to run the chats, copy `.env.example` to `.env` and add your `ANTHROPIC_API_KEY`. Without a key, the app uses simple rules.
 
-## Verlo en tres minutos
+## See it in three minutes
 
-1. **[Luma](http://localhost:5173/#/luma)**, como Pablo. Inscríbete, revisa lo que Coincide sabe de ti y mira con quién coincides.
-2. **[Escenarios](http://localhost:5173/#/demo)**. Cada uno deja la demo preparada en un momento del evento: antes de apuntarse, en la sala o al día siguiente. «Encontraros con dos móviles» usa dos navegadores: uno es Sergio y el otro, Clara.
-3. **[Panel de quien organiza](http://localhost:5173/#/luma/organizador)**. El mapa de la sala, quién falta por conocer a alguien y qué queda después.
+1. **[Luma](http://localhost:5173/#/luma)**, as Pablo. Register, review what Coincide knows about you and see who you have in common with.
+2. **[Scenarios](http://localhost:5173/#/demo)**. Each one sets the demo up at a moment of the event: before registering, in the room or the day after. "Meet up with two phones" uses two browsers: one is Sergio and the other, Clara.
+3. **[Organizer dashboard](http://localhost:5173/#/luma/organizador)**. The room map, who still hasn't met anyone and what comes after.
 
-Para empezar de cero, pulsa «Reiniciar demo» en la página de Luma.
+To start from scratch, press "Reset demo" on the Luma page.
 
-## Dónde está Claude en el código
+## Where Claude is in the code
 
-| Momento | Qué hace | Código |
+| Moment | What it does | Code |
 |---|---|---|
-| Crear y editar el perfil | Lleva la charla y la convierte en datos | `server/onboard.ts` |
-| Inscripción | Saca datos del formulario y de LinkedIn y GitHub (simulados) | `server/registration.ts` |
-| «¿A quién quiero conocer?» | Busca en la sala y explica cada propuesta | `server/ask.ts` |
-| Antes de saludar | Propone una frase para romper el hielo | `server/claude.ts` |
-| Después de hablar | Escribe la nota, los próximos pasos y el primer mensaje | `server/debrief.ts` |
-| Quien organiza | Elige candidatos según la descripción del evento y los ajusta por chat | `server/scout.ts` |
+| Creating and editing the profile | Runs the chat and turns it into data | `server/onboard.ts` |
+| Registration | Extracts data from the form and from LinkedIn and GitHub (simulated) | `server/registration.ts` |
+| "Who do I want to meet?" | Searches the room and explains each suggestion | `server/ask.ts` |
+| Before saying hello | Suggests an icebreaker | `server/claude.ts` |
+| After talking | Writes the note, the next steps and the first message | `server/debrief.ts` |
+| Organizer | Picks candidates from the event description and adjusts them by chat | `server/scout.ts` |
 
-Las respuestas llegan con un esquema fijo (salidas estructuradas con Zod). Las coincidencias no las decide Claude: salen de reglas en `src/lib/match.ts`, así que siempre se puede explicar el porqué.
+Answers come back with a fixed schema (structured outputs with Zod). Claude doesn't decide the matches: they come from rules in `src/lib/match.ts`, so the reason can always be explained.
 
-## Privacidad
+## Privacy
 
-- El cargo no se enseña nunca, ni en pantalla ni en la API.
-- Nadie ve nada de ti hasta que lo revisas y lo aceptas. Cada dato se puede ocultar o borrar.
-- Antes de apuntarse solo hay recuentos, y ningún tema con menos de tres personas.
-- Quien organiza no ve quién ha hablado con quién, ni las notas.
-- Los perfiles recomendados para invitar son inventados. Con gente real, solo saldría quien haya aceptado recibir invitaciones; ese permiso aún no está hecho.
+- Job titles are never shown, neither on screen nor in the API.
+- Nobody sees anything about you until you review and accept it. Every item can be hidden or deleted.
+- Before registering there are only counts, and no topic with fewer than three people.
+- The organizer doesn't see who talked to whom, or the notes.
+- The recommended profiles to invite are made up. With real people, only those who agreed to receive invitations would appear; that permission isn't built yet.
 
-## Qué es real y qué es de demo
+## What's real and what's demo
 
-- **Real:** el cálculo de coincidencias, las charlas con Claude, las búsquedas, los códigos, los mensajes y los recordatorios.
-- **De demo:** las páginas de Luma, Eventbrite y Meetup son maquetas sin conexión con ellas. Los asistentes salen del kit de datos de Nova, con algunos datos inventados. Los de demo contestan solos, y unos 30 encuentros del panel son simulados. Las dos cosas se avisan en pantalla.
-- **Falta para usarlo con gente real:** inicio de sesión, porque la API aún no comprueba quién pregunta; una base de datos en lugar de un archivo JSON; y avisos al móvil.
+- **Real:** the match calculation, the chats with Claude, the searches, the codes, the messages and the reminders.
+- **Demo:** the Luma, Eventbrite and Meetup pages are mockups with no connection to those platforms. The attendees come from Nova's data kit, with some made-up data. Demo attendees reply on their own, and about 30 meetings in the dashboard are simulated. Both are flagged on screen.
+- **Missing for real-world use:** sign-in, because the API doesn't check who's asking yet; a database instead of a JSON file; and phone notifications.
 
-## Por dentro
+## Under the hood
 
-React 19 y Vite, Express 5, TypeScript estricto, Zod y el SDK de Anthropic.
+React 19 and Vite, Express 5, strict TypeScript, Zod and the Anthropic SDK.
 
 ```
-src/hosts/        Páginas de Luma, Eventbrite y Meetup, alta por chat y panel de quien organiza
-src/screens/      Coincide por dentro: sala, perfil, búsqueda, notas y mensajes
-src/components/   Piezas compartidas
-src/lib/          Coincidencias, tipos e idiomas
-server/           API, llamadas a Claude y datos de demo
-brand/            Marca y logos
+src/hosts/        Luma, Eventbrite and Meetup pages, chat sign-up and organizer dashboard
+src/screens/      Coincide itself: room, profile, search, notes and messages
+src/components/   Shared pieces
+src/lib/          Matching, types and languages
+server/           API, Claude calls and demo data
+brand/            Brand and logos
 ```
 
-Cada plataforma pinta a su manera la misma respuesta, `GET /api/events/:code/matches/:id`. Para añadir otra basta con una entrada en `src/hosts/hosts.ts`, su página y su ruta.
+Each platform renders the same response its own way, `GET /api/events/:code/matches/:id`. To add another, all you need is an entry in `src/hosts/hosts.ts`, its page and its route.
 
 ```bash
 npm run typecheck
@@ -120,4 +127,4 @@ npm test
 npm run build
 ```
 
-Si vas a tocar el código, empieza por [AGENTS.md](AGENTS.md).
+If you're going to touch the code, start with [AGENTS.md](AGENTS.md).
