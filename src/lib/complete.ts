@@ -1,3 +1,4 @@
+import { tl } from "./labels.ts";
 import { t } from "./i18n.ts";
 import { normalize } from "./match.ts";
 import type { Category, Fact } from "./types";
@@ -29,7 +30,7 @@ export function completeness(facts: Fact[], skipped: string[] = []) {
     const worth = mine.map((f) => (facet.year && !f.year && !home.has(normalize(f.label)) ? 2 / 3 : 1)).sort((a, b) => b - a).slice(0, facet.want);
     const ratio = worth.reduce((a, b) => a + b, 0) / facet.want;
     const noYear = facet.year && mine.length >= facet.want ? mine.find((f) => !f.year && !home.has(normalize(f.label))) : undefined;
-    return { ...facet, ratio, missing: ratio >= 1 ? "" : noYear ? t(`en qué año fue lo de ${noYear.label}`, `what year ${noYear.label} was`) : mine.length && facet.more ? facet.more : facet.label };
+    return { ...facet, ratio, missing: ratio >= 1 ? "" : noYear ? t(`en qué año fue lo de ${noYear.label}`, `what year ${tl(noYear.label)} was`) : mine.length && facet.more ? facet.more : facet.label };
   });
   return {
     percent: Math.round(parts.reduce((n, p) => n + p.points * p.ratio, 0)),

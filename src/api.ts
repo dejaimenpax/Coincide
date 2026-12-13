@@ -58,7 +58,7 @@ export const api = {
     fetch(`/api/events/${code}/demo/${id}/registration`).then((r) => j<{ name: string; photo: string; registration: Registration }>(r)),
   draft: (code: string, id: string, trial: Fact[]) => fetch(`/api/events/${code}/demo/${id}/draft`, send("POST", { trial })).then((r) => j<Fact[]>(r)),
   proposal: (code: string, id: string) => fetch(`/api/events/${code}/demo/${id}/join`).then((r) => j<Fact[]>(r)),
-  join: (code: string, id: string, body: { off: string[]; linkedin: boolean }) =>
+  join: (code: string, id: string, body: { off: string[]; linkedin: boolean; facts?: Fact[] }) =>
     fetch(`/api/events/${code}/demo/${id}/join`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => j<Attendee>(r)),
   before: (code: string, id: string) => fetch(`/api/events/${code}/demo/${id}/people`).then((r) => j<{ room: number; known: string[]; people: { id: string; name: string; photo: string; reasons: string[] }[] }>(r)),
   scout: (code: string, body: { description?: string; message?: string; criteria?: Record<string, string[]> }) => fetch(`/api/events/${code}/scout`, send("POST", body))

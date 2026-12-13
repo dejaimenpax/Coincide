@@ -1,3 +1,4 @@
+import { tl } from "../lib/labels";
 import { Useful } from "../components/Contact";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, local } from "../api";
@@ -140,7 +141,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
                 </div>
               ))}
               {matches.length === 0 && (
-                <div className="muted-facts">{a.facts.slice(0, 3).map((f) => f.label).join(" · ")}</div>
+                <div className="muted-facts">{a.facts.slice(0, 3).map((f) => tl(f.label)).join(" · ")}</div>
               )}
               {matches.length > 3 && <div className="muted-facts">{t(`y ${matches.length - 3} más`, `and ${matches.length - 3} more`)}</div>}
             </div>
@@ -175,7 +176,7 @@ export function FactsList({ facts, exclude }: { facts: Attendee["facts"]; exclud
           <div className="section-header"><CatIcon cat={c} size={14} /> {CATEGORIES[c].title}</div>
           <div className="group">
             {rest.filter((f) => f.category === c).map((f) => (
-              <div className="row" key={f.id}><div className="row-main"><div className="row-title">{f.label}{f.year ? <span className="muted"> · {f.year}</span> : null}{f.fun && <span className="fun-tag">Fun fact</span>}</div>{f.detail && <div className="row-sub">{f.detail}</div>}</div></div>
+              <div className="row" key={f.id}><div className="row-main"><div className="row-title">{tl(f.label)}{f.year ? <span className="muted"> · {f.year}</span> : null}{f.fun && <span className="fun-tag">Fun fact</span>}</div>{f.detail && <div className="row-sub">{f.detail}</div>}</div></div>
             ))}
           </div>
         </div>

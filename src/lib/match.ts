@@ -1,4 +1,5 @@
 import { t } from "./i18n.ts";
+import { tl } from "./labels.ts";
 import type { Attendee, Category, Fact } from "./types";
 
 // Alias para que "Madrid Open" y "Mutua Madrid Open" cuenten como lo mismo.
@@ -69,7 +70,7 @@ export interface Match {
 }
 
 function placeText(a: Fact, b: Fact, name: string): string {
-  const x = b.label;
+  const x = tl(b.label);
   const k = `${a.category}/${b.category}`;
   switch (k) {
     case "origen/origen": return t(`Los dos sois de ${x}`, `You're both from ${x}`);
@@ -106,7 +107,7 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
       let text = "";
       let strong = false;
       if (goal) {
-        const what = b.label.charAt(0).toLowerCase() + b.label.slice(1);
+        const what = tl(b.label).charAt(0).toLowerCase() + tl(b.label).slice(1);
         text = a.category === "busca" ? t(`${name} puede ayudarte con ${what}`, `${name} can help you with ${what}`) : t(`Puedes ayudar a ${name} con ${what}`, `You can help ${name} with ${what}`);
         score = 6; // por encima de cualquier pasado común
         strong = true;
@@ -115,44 +116,44 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
         text = placeText(a, b, name);
         if (a.category === b.category && a.year && a.year === b.year && a.category !== "origen") {
           text = a.category === "vivido"
-            ? t(`Los dos vivisteis en ${b.label} en ${b.year}`, `You both lived in ${b.label} in ${b.year}`)
+            ? t(`Los dos vivisteis en ${tl(b.label)} en ${b.year}`, `You both lived in ${tl(b.label)} in ${b.year}`)
             : /^camino/i.test(b.label)
-              ? t(`Los dos hicisteis el ${b.label} en ${b.year}`, `You both did the ${b.label} in ${b.year}`)
-              : t(`Los dos estuvisteis en ${b.label} en ${b.year}`, `You were both in ${b.label} in ${b.year}`);
+              ? t(`Los dos hicisteis el ${tl(b.label)} en ${b.year}`, `You both did the ${tl(b.label)} in ${b.year}`)
+              : t(`Los dos estuvisteis en ${tl(b.label)} en ${b.year}`, `You were both in ${tl(b.label)} in ${b.year}`);
           score = 3;
           strong = true;
         }
       } else if (talk) {
-        text = a.category === b.category ? t(`Los dos hablaríais horas de ${b.label.toLowerCase()}`, `You could both talk for hours about ${b.label.toLowerCase()}`) : t(`Podéis hablar de ${b.label.toLowerCase()}`, `You can talk about ${b.label.toLowerCase()}`);
+        text = a.category === b.category ? t(`Los dos hablaríais horas de ${tl(b.label).toLowerCase()}`, `You could both talk for hours about ${tl(b.label).toLowerCase()}`) : t(`Podéis hablar de ${tl(b.label).toLowerCase()}`, `You can talk about ${tl(b.label).toLowerCase()}`);
         score = 2;
       } else if (a.category === "evento") {
         if (a.year && b.year && a.year === b.year) {
-          text = t(`Los dos estuvisteis ${art(b.label, "en")} ${b.year}`, `You were both at ${b.label} in ${b.year}`);
+          text = t(`Los dos estuvisteis ${art(b.label, "en")} ${b.year}`, `You were both at ${tl(b.label)} in ${b.year}`);
           score = 3;
           strong = true;
         } else if (a.year && b.year) {
-          text = t(`Los dos habéis ido ${art(b.label, "a")} (tú en ${a.year}, ${name} en ${b.year})`, `You've both been to ${b.label} (you in ${a.year}, ${name} in ${b.year})`);
+          text = t(`Los dos habéis ido ${art(b.label, "a")} (tú en ${a.year}, ${name} en ${b.year})`, `You've both been to ${tl(b.label)} (you in ${a.year}, ${name} in ${b.year})`);
           score = 2;
         } else {
-          text = t(`Los dos habéis ido ${art(b.label, "a")}`, `You've both been to ${b.label}`);
+          text = t(`Los dos habéis ido ${art(b.label, "a")}`, `You've both been to ${tl(b.label)}`);
           score = 2;
         }
       } else if (a.category === "hobby") {
-        text = t(`Compartís afición: ${b.label.toLowerCase()}`, `You share a hobby: ${b.label.toLowerCase()}`);
+        text = t(`Compartís afición: ${tl(b.label).toLowerCase()}`, `You share a hobby: ${tl(b.label).toLowerCase()}`);
         score = 1.5;
       } else if (a.category === "estudios") {
-        text = a.year && a.year === b.year ? t(`Los dos hicisteis ${b.label} en ${b.year}`, `You both did ${b.label} in ${b.year}`) : t(`Los dos hicisteis ${b.label}`, `You both did ${b.label}`);
+        text = a.year && a.year === b.year ? t(`Los dos hicisteis ${tl(b.label)} en ${b.year}`, `You both did ${tl(b.label)} in ${b.year}`) : t(`Los dos hicisteis ${tl(b.label)}`, `You both did ${tl(b.label)}`);
         score = a.year && a.year === b.year ? 3 : 2.5;
         strong = true;
       } else if (a.category === "trabajo") {
         const now = new Date().getFullYear();
         const from = Math.max(a.year ?? 0, b.year ?? 0), to = Math.min(a.until ?? now, b.until ?? now);
         const together = !!a.year && !!b.year && from <= to;
-        text = together ? t(`Coincidisteis en ${b.label} (${from === to ? from : `${from}–${to}`})`, `You overlapped at ${b.label} (${from === to ? from : `${from}–${to}`})`) : t(`Los dos habéis trabajado en ${b.label}`, `You've both worked at ${b.label}`);
+        text = together ? t(`Coincidisteis en ${tl(b.label)} (${from === to ? from : `${from}–${to}`})`, `You overlapped at ${tl(b.label)} (${from === to ? from : `${from}–${to}`})`) : t(`Los dos habéis trabajado en ${tl(b.label)}`, `You've both worked at ${tl(b.label)}`);
         score = together ? 3.5 : 2.5;
         strong = true;
       } else {
-        text = t(`Los dos: ${b.label}`, `You both: ${b.label}`);
+        text = t(`Los dos: ${tl(b.label)}`, `You both: ${tl(b.label)}`);
       }
       used.add(b.id);
       out.push({ mine: a, theirs: b, score, text, strong });

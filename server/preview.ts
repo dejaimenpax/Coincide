@@ -1,12 +1,21 @@
 import { Router } from "express";
 import fs from "node:fs";
 import { normalize } from "../src/lib/match.ts";
-import type { Attendee, Category, Fact, Preview, PreviewKind } from "../src/lib/types.ts";
+import { CATEGORIES, type Attendee, type Category, type Fact, type Preview, type PreviewKind } from "../src/lib/types.ts";
 import { matchFacts, rankAttendees } from "../src/lib/match.ts";
 import { matchToRoom } from "./claude.ts";
 import { draftFromRegistration } from "./registration.ts";
 import type { PeopleDb } from "./people.ts";
 import { t } from "./i18n.ts";
+
+/** Facts que manda el navegador: solo campos conocidos, con límites. */
+const cleanFacts = (raw: unknown[]): Fact[] => raw.slice(0, 60).flatMap((f, i) => {
+  const x = f as Partial<Fact>;
+  if (!x || typeof x.label !== "string" || !x.label.trim() || !(typeof x.category === "string" && x.category in CATEGORIES)) return [];
+  const year = typeof x.year === "number" && Number.isInteger(x.year) ? x.year : null;
+  return [{ id: typeof x.id === "string" ? x.id.slice(0, 40) : `chat-${i}`, category: x.category as Category, label: x.label.trim().slice(0, 80), year, visible: x.visible !== false,
+    ...(typeof x.detail === "string" && { detail: x.detail.slice(0, 200) }), ...(typeof x.until === "number" && { until: x.until }) }];
+});
 
 const MIN = 3; // un tema con menos gente señalaría a alguien
 const TOP = 5;
@@ -113,8 +122,10 @@ export function previewRoutes(getDb: () => PeopleDb, save: () => void) {
     const me = registrant(req.params.code, req.params.id);
     if (!me) return res.status(404).json({ error: t("Ese perfil de demo no tiene inscripción", "That demo profile has no registration") });
     const off: unknown[] = Array.isArray(req.body?.off) ? req.body.off : [];
+    // Si lo ha cambiado charlando, llegan sus facts; si no, los de la inscripción.
+    const edited = Array.isArray(req.body?.facts) ? cleanFacts(req.body.facts) : null;
     try {
-      me.facts = (await profile(me, req.params.code)).map((f) => ({ ...f, visible: !off.includes(f.id) }));
+      me.facts = edited ?? (await profile(me, req.params.code)).map((f) => ({ ...f, visible: !off.includes(f.id) }));
       me.shareLinkedin = req.body?.linkedin === true;
       save();
       const { registration: _r, work: _w, pin: _p, shareLinkedin: _s, ...pub } = me;

@@ -1,3 +1,4 @@
+import { useLabels } from "../lib/labels";
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../api";
 import { t } from "../lib/i18n";
@@ -16,6 +17,7 @@ export function Scout() {
   const [invited, setInvited] = useState<string[]>(saved?.invited ?? []);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const tl = useLabels();
   const [error, setError] = useState("");
   useEffect(() => { if (res) saved = { res, chat, invited }; }, [res, chat, invited]);
   const load = () => { setError(""); api.scout(CODE, { description: `${TITLE}. ${DESCRIPTION}` }).then(setRes).catch((e) => setError(e.message)); };
@@ -41,8 +43,8 @@ export function Scout() {
 
   const c = res.criteria;
   const filters = [
-    c.onlyAreas.length && t(`solo ${c.onlyAreas.join(", ")}`, `only ${c.onlyAreas.join(", ")}`), c.onlyCities.length && t(`solo de ${c.onlyCities.join(", ")}`, `only from ${c.onlyCities.join(", ")}`),
-    c.noAreas.length && t(`sin ${c.noAreas.join(", ")}`, `no ${c.noAreas.join(", ")}`), c.noCities.length && t(`nadie de ${c.noCities.join(", ")}`, `nobody from ${c.noCities.join(", ")}`),
+    c.onlyAreas.length && t(`solo ${c.onlyAreas.join(", ")}`, `only ${c.onlyAreas.map(tl).join(", ")}`), c.onlyCities.length && t(`solo de ${c.onlyCities.join(", ")}`, `only from ${c.onlyCities.map(tl).join(", ")}`),
+    c.noAreas.length && t(`sin ${c.noAreas.join(", ")}`, `no ${c.noAreas.map(tl).join(", ")}`), c.noCities.length && t(`nadie de ${c.noCities.join(", ")}`, `nobody from ${c.noCities.map(tl).join(", ")}`),
     c.removed.length && t(`${c.removed.length} ${c.removed.length === 1 ? "quitada" : "quitadas"} a mano`, `${c.removed.length} removed by hand`),
   ].filter(Boolean).join(" · ");
 
@@ -65,11 +67,11 @@ export function Scout() {
           <li key={p.id}>
             <div className="sc-who">
               <Avatar src={p.photo} name={p.name} size={52} />
-              <div><b>{p.name}</b><span>{p.area} · {p.city}</span></div>
+              <div><b>{p.name}</b><span>{tl(p.area)} · {tl(p.city)}</span></div>
               <em aria-label={t(`Puesto ${i + 1}`, `Rank ${i + 1}`)}>{i + 1}</em>
             </div>
             <p>{p.hits.length === 1 ? t("1 evento parecido", "1 similar event") : t(`${p.hits.length} eventos parecidos`, `${p.hits.length} similar events`)}{c.areas.includes(p.area) && <i>{t("Sector afín", "Related industry")}</i>}</p>
-            <div className="sc-tags">{p.hits.map((h) => <span key={h.label + h.year}>{h.label} · {h.year}</span>)}</div>
+            <div className="sc-tags">{p.hits.map((h) => <span key={h.label + h.year}>{tl(h.label)} · {h.year}</span>)}</div>
             <button className="or-btn" disabled={invited.includes(p.id)} onClick={() => setInvited([...invited, p.id])}>{invited.includes(p.id) ? t("✓ Invitado", "✓ Invited") : t("Invitar", "Invite")}</button>
           </li>
         ))}

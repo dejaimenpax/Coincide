@@ -1,3 +1,4 @@
+import { useLabels } from "../lib/labels";
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { t } from "../lib/i18n";
@@ -22,10 +23,11 @@ export type VisitState = NonNullable<ReturnType<typeof useVisit>>;
 export function Before({ host, v }: { host: Host; v: VisitState }) {
   const [room, setRoom] = useState<Preview | null>(null);
   const [failed, setFailed] = useState(false);
+  const tl = useLabels();
   const [hit, setHit] = useState({ atLeast: 0, twice: 0 });
   const [card, btn] = SKIN[host.id];
   const { picks, joined } = v;
-  const kept = picks.filter((p) => p.kind !== "area").map((p) => p.label); // el sector solo sirve para contar
+  const kept = picks.filter((p) => p.kind !== "area").map((p) => tl(p.label)); // el sector solo sirve para contar
   const keys = picks.map((p) => p.key).join("|");
 
   useEffect(() => { api.preview(CODE).then(setRoom).catch(() => setFailed(true)); }, []);
@@ -61,7 +63,7 @@ export function Before({ host, v }: { host: Host; v: VisitState }) {
             return rows.length > 0 && (
               <div key={k} className="before-row" role="group" aria-label={TITLES[k]}>
                 <b>{TITLES[k]}</b>
-                <div>{rows.map((tp) => { const on = picks.some((p) => p.key === tp.key); return <button key={tp.key} aria-pressed={on} aria-label={t(`${tp.label}, ${tp.n} personas`, `${tp.label}, ${tp.n} people`)} onClick={() => toggle(tp)}>{tp.label}<em>{tp.n}</em></button>; })}</div>
+                <div>{rows.map((tp) => { const on = picks.some((p) => p.key === tp.key); return <button key={tp.key} aria-pressed={on} aria-label={t(`${tp.label}, ${tp.n} personas`, `${tl(tp.label)}, ${tp.n} people`)} onClick={() => toggle(tp)}>{tl(tp.label)}<em>{tp.n}</em></button>; })}</div>
               </div>
             );
           })}

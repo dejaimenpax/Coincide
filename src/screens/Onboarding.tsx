@@ -1,3 +1,4 @@
+import { tl } from "../lib/labels";
 import { useMemo, useRef, useState } from "react";
 import { api } from "../api";
 import { normalize } from "../lib/match";
@@ -124,7 +125,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
         {list.map((f) => (
           <div className="row" key={f.id}>
             <div className="row-emoji"><CatIcon cat={cat} /></div>
-            <div className="row-main row-title">{f.label}</div>
+            <div className="row-main row-title">{tl(f.label)}</div>
             {withYear && (
               <input className="year-input" inputMode="numeric" placeholder={t("Año", "Year")} value={f.year ?? ""}
                 onChange={(e) => update(f.id, { year: e.target.value ? Number(e.target.value.replace(/\D/g, "").slice(0, 4)) : null })} />
@@ -139,7 +140,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
   const chips = (cat: Category) => (
     <div className="chips">
       {(suggestions[cat] ?? []).map((l) => (
-        <button key={l} className={`chip ${has(cat, l) ? "on" : ""}`} onClick={() => toggle(cat, l)}>{l}</button>
+        <button key={l} className={`chip ${has(cat, l) ? "on" : ""}`} onClick={() => toggle(cat, l)}>{tl(l)}</button>
       ))}
     </div>
   );
@@ -249,10 +250,10 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
                 {facts.filter((f) => f.category === c).map((f) => (
                   <div className="row" key={f.id}>
                     <div className="row-main">
-                      <div className="row-title" style={{ opacity: f.visible ? 1 : 0.45 }}>{f.label}{f.year ? <span className="muted"> · {f.year}</span> : null}</div>
+                      <div className="row-title" style={{ opacity: f.visible ? 1 : 0.45 }}>{tl(f.label)}{f.year ? <span className="muted"> · {f.year}</span> : null}</div>
                       {f.source === "claude" && <div className="row-sub">{t("Sugerido por Claude", "Suggested by Claude")}</div>}
                     </div>
-                    <Switch on={f.visible} onChange={(v) => update(f.id, { visible: v })} label={t(`Mostrar ${f.label}`, `Show ${f.label}`)} />
+                    <Switch on={f.visible} onChange={(v) => update(f.id, { visible: v })} label={t(`Mostrar ${f.label}`, `Show ${tl(f.label)}`)} />
                   </div>
                 ))}
               </div>

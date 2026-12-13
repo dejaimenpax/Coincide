@@ -16,6 +16,8 @@ import { previewRoutes } from "./preview.ts";
 import { scoutRoutes } from "./scout.ts";
 import { sceneRoutes, type Saved } from "./scenes.ts";
 import { langMiddleware, t } from "./i18n.ts";
+import { collect, labelRoutes, translate } from "./labels.ts";
+import { GOALS } from "../src/lib/types.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SEED = path.join(here, "data", "seed.json");
@@ -41,6 +43,8 @@ function load(): Db {
 }
 let db = load();
 const save = () => fs.writeFileSync(DB, JSON.stringify(db, null, 2));
+// Al arrancar, en segundo plano: traducir las etiquetas de la base y de la bolsa de perfiles que aún no lo estén.
+translate([...collect(db), ...collect(JSON.parse(fs.readFileSync(path.join(here, "data", "pool.json"), "utf8"))), ...GOALS]);
 
 // Nunca enviamos facts ocultos a otros asistentes.
 const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, shareLinkedin: _s, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
@@ -51,6 +55,7 @@ const app = express();
 app.use(express.json({ limit: "4mb" }));
 app.use(langMiddleware);
 
+app.use("/api", labelRoutes());
 app.use("/api/events", peopleRoutes(() => db, save));
 app.use("/api/events", findRoutes(() => db, save));
 app.use("/api/events", insightRoutes(() => db));

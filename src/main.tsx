@@ -18,6 +18,7 @@ import { MeetupEvent } from "./hosts/MeetupEvent";
 import { Organizer } from "./hosts/Organizer";
 import { Onboarding } from "./hosts/Onboarding";
 import { LangSwitch } from "./components/ui";
+import { loadLabels } from "./lib/labels";
 
 const EVENT_PAGE = { luma: LumaEvent, eventbrite: EventbriteEvent, meetup: MeetupEvent };
 
@@ -64,4 +65,5 @@ function Root() {
 const embed = new URLSearchParams(location.search).get("embed");
 if (isHost(embed)) document.documentElement.dataset.host = embed;
 
-createRoot(document.getElementById("root")!).render(<Root />);
+// En inglés, primero el diccionario de etiquetas (como mucho 1,5 s: si tarda, se pinta y llega después).
+Promise.race([loadLabels(), new Promise((ok) => setTimeout(ok, 1500))]).then(() => createRoot(document.getElementById("root")!).render(<Root />));

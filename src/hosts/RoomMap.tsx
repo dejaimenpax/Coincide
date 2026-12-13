@@ -1,3 +1,4 @@
+import { tl } from "../lib/labels";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Insights } from "../lib/types";
 
@@ -58,7 +59,7 @@ export function RoomMap({ map, view, label, focus, onFocus }: { map: Insights["m
           {layer("possible", map.possible)}{layer("before", map.before)}{layer("now", map.now)}
           {map.nodes.map((n, i) => <circle key={i} className={`rm-dot ${view === "now" && n.met ? "met" : ""} ${focus !== null && focus !== n.g ? "off" : ""}`} cx={L.pos[i].x} cy={L.pos[i].y} r={L.dot} />)}
           {map.groups.map((g, i) => {
-            const t = lines(g.label), y = L.centers[i].y - L.rad[i] - 7 - (t.length - 1) * 15;
+            const t = lines(tl(g.label)), y = L.centers[i].y - L.rad[i] - 7 - (t.length - 1) * 15;
             return (
               <g key={g.label} onPointerEnter={() => onFocus(i)} onPointerLeave={() => onFocus(null)} onClick={() => onFocus(focus === i ? null : i)}>
                 <circle cx={L.centers[i].x} cy={L.centers[i].y} r={L.rad[i] + 8} fill="transparent" />

@@ -1,3 +1,4 @@
+import { tl, useLabels } from "../lib/labels";
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { locale, t } from "../lib/i18n";
@@ -15,6 +16,7 @@ const VIEWS: [MapView, string][] = [["before", t("Antes", "Before")], ["possible
 /** Qué está pasando en la sala, qué puede hacer quien organiza y qué queda después. */
 export function Results() {
   const [d, setD] = useState<Insights | null>(null);
+  useLabels();
   const [error, setError] = useState(false);
   useEffect(() => {
     const load = () => api.insights(CODE).then((r) => { setD(r); setError(false); }).catch(() => setError(true));
@@ -44,7 +46,7 @@ function Headline({ d }: { d: Insights }) {
     t(`${d.crossed} unen a gente de grupos distintos.`, `${d.crossed} connect people from different groups.`),
     t(`En ${d.useful} de los ${d.rated} encuentros valorados por los dos, a ambos les fue útil.`, `In ${d.useful} of the ${d.rated} meetings rated by both, both found it useful.`),
     t(`Han quedado en ${n(d.steps, "cosa", "cosas")} y ya han cumplido ${d.done}.`, `They agreed on ${n(d.steps, "thing", "things")} and have already done ${d.done}.`),
-    t(`Lo que más une a la sala: ${d.topics.slice(0, 3).map((x) => x.label).join(", ")}.`, `What connects the room most: ${d.topics.slice(0, 3).map((x) => x.label).join(", ")}.`),
+    t(`Lo que más une a la sala: ${d.topics.slice(0, 3).map((x) => x.label).join(", ")}.`, `What connects the room most: ${d.topics.slice(0, 3).map((x) => tl(x.label)).join(", ")}.`),
     peak?.n ? t(`La mejor hora: ${dayOf(peak.at)} a las ${hourOf(peak.at)}:00.`, `Best time: ${dayOf(peak.at)} at ${hourOf(peak.at)}:00.`) : "",
     ...(d.simulated ? ["", t(`Datos de demo: ${d.simulated} de los ${d.talks} encuentros son simulados.`, `Demo data: ${d.simulated} of the ${d.talks} meetings are simulated.`)] : []),
   ].join("\n");
@@ -79,7 +81,7 @@ function Room({ d }: { d: Insights }) {
     possible: t(`${n(d.pairs, "pareja tiene", "parejas tienen")} algo en común de lo que hablar. Son ${Math.round(d.pairs / Math.max(1, d.known))} veces las que ya se conocían.`, `${n(d.pairs, "pair has", "pairs have")} something in common to talk about. That's ${Math.round(d.pairs / Math.max(1, d.known))} times the ones who already knew each other.`),
     now: t(`${n(d.talks, "pareja ya ha hablado", "parejas ya han hablado")}. ${d.crossed} unen a gente de grupos distintos.`, `${n(d.talks, "pair has already talked", "pairs have already talked")}. ${d.crossed} connect people from different groups.`),
   };
-  const detail = g && (view === "now" ? t(`${g.label}: ${g.met} de ${g.n} ya han hablado con alguien.`, `${g.label}: ${g.met} of ${g.n} have already talked to someone.`) : `${g.label}: ${n(g.n, t("persona", "person"), t("personas", "people"))}.`);
+  const detail = g && (view === "now" ? t(`${g.label}: ${g.met} de ${g.n} ya han hablado con alguien.`, `${tl(g.label)}: ${g.met} of ${g.n} have already talked to someone.`) : `${tl(g.label)}: ${n(g.n, t("persona", "person"), t("personas", "people"))}.`);
   return (
     <section className="or-sec">
       <div className="or-map-head">
@@ -97,7 +99,7 @@ function Room({ d }: { d: Insights }) {
         <summary>{t("Ver el mapa como tabla", "See the map as a table")}</summary>
         <table>
           <thead><tr><th scope="col">{t("Grupo", "Group")}</th><th scope="col">{t("Personas", "People")}</th><th scope="col">{t("Ya han hablado", "Already talked")}</th><th scope="col">{t("Aún no", "Not yet")}</th></tr></thead>
-          <tbody>{d.map.groups.map((x) => <tr key={x.label}><th scope="row">{x.label}</th><td>{x.n}</td><td>{x.met}</td><td>{x.n - x.met}</td></tr>)}</tbody>
+          <tbody>{d.map.groups.map((x) => <tr key={x.label}><th scope="row">{tl(x.label)}</th><td>{x.n}</td><td>{x.met}</td><td>{x.n - x.met}</td></tr>)}</tbody>
         </table>
       </details>
     </section>
@@ -110,8 +112,8 @@ function Actions({ d }: { d: Insights }) {
   const waiting = d.people - d.met;
   const tables = [...d.topics].filter((x) => x.waiting >= 3).sort((a, b) => b.waiting - a.waiting || b.people - a.people).slice(0, 2);
   const call = (label: string) => /summit|congress|sound|final|marat|sanferm/i.test(label)
-  ? t(`Si estuviste en ${label}, nos juntamos en 10 minutos en la barra del café.`, `If you were at ${label}, let's meet in 10 minutes at the coffee bar.`)
-  : t(`Si lo tuyo es ${label}, nos juntamos en 10 minutos en la barra del café.`, `If ${label} is your thing, let's meet in 10 minutes at the coffee bar.`);
+  ? t(`Si estuviste en ${label}, nos juntamos en 10 minutos en la barra del café.`, `If you were at ${tl(label)}, let's meet in 10 minutes at the coffee bar.`)
+  : t(`Si lo tuyo es ${label}, nos juntamos en 10 minutos en la barra del café.`, `If ${tl(label)} is your thing, let's meet in 10 minutes at the coffee bar.`);
   const copy = (label: string) => navigator.clipboard.writeText(call(label)).then(() => { setCopied(label); setTimeout(() => setCopied(""), 1800); }).catch(() => {});
   if (!waiting && !tables.length) return null;
   return (
@@ -126,7 +128,7 @@ function Actions({ d }: { d: Insights }) {
         )}
         {tables.map((x) => (
           <li key={x.label}>
-            <div><b>{t(`Junta a la gente de ${x.label}`, `Bring together the ${x.label} people`)}</b><p>{t(`Son ${x.people} en la sala y ${x.waiting} aún no han hablado con nadie.`, `There are ${x.people} in the room and ${x.waiting} haven't talked to anyone yet.`)}</p></div>
+            <div><b>{t(`Junta a la gente de ${x.label}`, `Bring together the ${tl(x.label)} people`)}</b><p>{t(`Son ${x.people} en la sala y ${x.waiting} aún no han hablado con nadie.`, `There are ${x.people} in the room and ${x.waiting} haven't talked to anyone yet.`)}</p></div>
             <button className="or-btn" onClick={() => copy(x.label)}>{copied === x.label ? t("Copiado", "Copied") : t("Copiar anuncio", "Copy announcement")}</button>
           </li>
         ))}
@@ -171,7 +173,7 @@ function Topics({ d }: { d: Insights }) {
       <h2>{t("Lo que une a tu sala", "What connects your room")}</h2>
       <p>{t("Temas que comparten al menos 3 personas. Te sirven para la charla, la música o el patrocinador.", "Topics shared by at least 3 people. Useful for the talk, the music or the sponsor.")}</p>
       <div className="or-bars">
-        {top.map((x) => <div key={x.label}><span>{x.label}</span><i><u style={{ width: `${(x.people / max) * 100}%` }} /></i><b>{x.people}</b></div>)}
+        {top.map((x) => <div key={x.label}><span>{tl(x.label)}</span><i><u style={{ width: `${(x.people / max) * 100}%` }} /></i><b>{x.people}</b></div>)}
       </div>
     </section>
   );

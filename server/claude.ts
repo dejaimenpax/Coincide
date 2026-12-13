@@ -182,3 +182,17 @@ export async function editSearch(message: string, current: object, lists: { even
   });
   return res.parsed_output ?? null;
 }
+
+const LabelsSchema = z.object({ items: z.array(z.object({ es: z.string(), en: z.string() })) });
+
+/** Traduce etiquetas cortas al inglés. Los nombres propios (empresas, universidades, eventos, ciudades con nombre igual en inglés) se quedan igual. */
+export async function translateLabels(labels: string[]): Promise<Record<string, string>> {
+  const res = await getClient().messages.parse({
+    model: process.env.CLAUDE_LABELS_MODEL || "claude-haiku-5-5",
+    max_tokens: 8000,
+    output_config: { format: zodOutputFormat(LabelsSchema) },
+    system: "Translate each short profile label from Spanish to natural English, as it would appear on an English event app. Keep proper nouns (companies, universities, event names, brands) unchanged; use the English name of places when there is one (Londres → London, Sevilla → Seville). Use sentence case: capitalize only the first word and proper nouns (Product design, Data analytics, Trail running, University of Valencia). If a label is already English or doesn't need translation, return it unchanged. Return one item per input label, with es exactly as given.",
+    messages: [{ role: "user", content: JSON.stringify(labels) }],
+  });
+  return Object.fromEntries((res.parsed_output?.items ?? []).filter((x) => labels.includes(x.es)).map((x) => [x.es, x.en]));
+}

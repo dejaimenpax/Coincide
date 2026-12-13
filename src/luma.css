@@ -153,7 +153,9 @@ main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line
 .lu-consent .lu-goal { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; font-size: 15px; }
 .lu-consent .lu-talk { display: block; width: 100%; margin-top: 10px; text-align: center; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; color: var(--l-ink); }
 .lu-consent .lu-btn.ghost { margin-top: 12px; }
-.lu-consent .lu-voice { gap: 8px; min-height: 50px; font-size: 16px; }
+.lu-accept { display: flex; gap: 8px; } .lu-accept .lu-btn:first-child { flex: 1; } .lu-accept .lu-btn.lu-mic { flex: none; width: 48px; padding: 0; margin: 0; }
+.lu-more { margin-top: 4px; padding: 0; background: none; border: 0; font: inherit; font-size: 14px; color: var(--l-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lu-facts { list-style: none; padding: 0; } .lu-facts li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--l-line); background: var(--l-tint); font-size: 14px; }
 .lu-consent .lu-voice-sub { display: block; margin-top: 6px; text-align: center; font-size: 13px; color: var(--l-ink2); }
 .lu-consent select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--l-ink2); background: transparent; color: var(--l-ink); font: inherit; }
-.lu-opt { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 14px; } .lu-opt input { width: 18px; height: 18px; accent-color: var(--l-ink); }
+.lu-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; padding: 10px 0; border-block: 1px solid var(--l-line); font-size: 14px; }
