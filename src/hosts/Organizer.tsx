@@ -6,7 +6,7 @@ import { Results } from "./Results";
 import { Scout } from "./Scout";
 import { Frame } from "./shared";
 
-const SYNC = ["Leyendo la lista de invitados", "Escuchando nuevas inscripciones", "Publicando el bloque en tu evento"];
+const SYNC = ["Reading the guest list", "Listening for new registrations", "Publishing the block on your event"];
 
 export function Organizer({ host }: { host: Host }) {
   const [tab, setTab] = useState<"results" | "scout" | "settings">("results");
@@ -40,45 +40,45 @@ export function Organizer({ host }: { host: Host }) {
         {!plugin.active ? (
           <section className="lu-card lu-install">
             <Logo size={64} />
-            <h2>Que tus invitados sepan a quién saludar</h2>
-            <p>Coincide enseña a cada asistente con quién comparte conciertos, ciudades o aficiones. Aparece dentro de la página de tu evento.</p>
+            <h2>Let your guests know who to say hello to</h2>
+            <p>Coincide shows each attendee who they share concerts, cities or hobbies with. It appears inside your event page.</p>
             {step < 0
-              ? <button className="lu-btn" onClick={() => setStep(0)}>Activar en este evento</button>
+              ? <button className="lu-btn" onClick={() => setStep(0)}>Turn on for this event</button>
               : <ul className="lu-sync" aria-live="polite">{SYNC.map((s, i) => <li key={s} className={i < step ? "done" : i === step ? "now" : ""}>{s}</li>)}</ul>}
           </section>
         ) : (
           <>
             <div className="lu-between or-top">
-              <div className="or-seg" role="group" aria-label="Sección">
-                <button aria-pressed={tab === "results"} className={tab === "results" ? "on" : ""} onClick={() => setTab("results")}>Resultados</button>
-                <button aria-pressed={tab === "scout"} className={tab === "scout" ? "on" : ""} onClick={() => setTab("scout")}>Participantes</button>
-                <button aria-pressed={tab === "settings"} className={tab === "settings" ? "on" : ""} onClick={() => setTab("settings")}>Ajustes</button>
+              <div className="or-seg" role="group" aria-label="Section">
+                <button aria-pressed={tab === "results"} className={tab === "results" ? "on" : ""} onClick={() => setTab("results")}>Results</button>
+                <button aria-pressed={tab === "scout"} className={tab === "scout" ? "on" : ""} onClick={() => setTab("scout")}>Participants</button>
+                <button aria-pressed={tab === "settings"} className={tab === "settings" ? "on" : ""} onClick={() => setTab("settings")}>Settings</button>
               </div>
-              <a href={`#/${host.id}`}>Ver en la página del evento</a>
+              <a href={`#/${host.id}`}>See it on the event page</a>
             </div>
             {tab === "results" ? <Results /> : tab === "scout" ? <Scout /> : <>
             <section className="lu-section">
-              <h2>Dónde aparece</h2>
+              <h2>Where it appears</h2>
               <div className="lu-card lu-settings">
-                <Setting title="Bloque en la página del evento" sub="Lo ven los invitados con plaza confirmada." on={plugin.block} onChange={(block) => update({ block })} />
-                <Setting title="Chat para encontrar gente" sub="El asistente escribe a quién busca y Coincide le propone personas." on={plugin.chat} onChange={(chat) => update({ chat })} />
-                <Setting title={host.message} sub="Cada invitado rellena su perfil antes de llegar." on={plugin.email} onChange={(email) => update({ email })} />
+                <Setting title="Block on the event page" sub="Seen by guests with a confirmed spot." on={plugin.block} onChange={(block) => update({ block })} />
+                <Setting title="Chat to find people" sub="The attendee writes who they're looking for and Coincide suggests people." on={plugin.chat} onChange={(chat) => update({ chat })} />
+                <Setting title={host.message} sub="Each guest fills in their profile before arriving." on={plugin.email} onChange={(email) => update({ email })} />
               </div>
               {plugin.email && (
                 <div className="lu-email">
-                  <small>Vista previa</small>
-                  <b>Tu plaza está confirmada</b>
-                  <p>Antes de venir, cuenta tres cosas tuyas y te diremos con quién coincides en la sala.</p>
-                  <a className="lu-btn" href={`#/${host.id}/onboarding`}>Crear mi perfil</a>
+                  <small>Preview</small>
+                  <b>Your spot is confirmed</b>
+                  <p>Before you come, share three things about yourself and we'll tell you who you have in common with in the room.</p>
+                  <a className="lu-btn" href={`#/${host.id}/onboarding`}>Create my profile</a>
                 </div>
               )}
             </section>
 
             <section className="lu-section">
-              <h2>Enlace directo</h2>
-              <p>Pégalo en la descripción del evento o en un mensaje a tus invitados.</p>
-              <div className="lu-link"><code>{link}</code><button onClick={copy}>{copied ? "Copiado" : "Copiar"}</button></div>
-              <button className="lu-off" onClick={() => update({ active: false })}>Desactivar Coincide en este evento</button>
+              <h2>Direct link</h2>
+              <p>Paste it into the event description or a message to your guests.</p>
+              <div className="lu-link"><code>{link}</code><button onClick={copy}>{copied ? "Copied" : "Copy"}</button></div>
+              <button className="lu-off" onClick={() => update({ active: false })}>Turn off Coincide for this event</button>
             </section>
             </>}
           </>

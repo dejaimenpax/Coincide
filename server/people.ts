@@ -53,7 +53,7 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
 
   r.get("/:code/people/:meId", (req, res) => {
     const me = find(req.params.code, req.params.meId);
-    if (!me) return res.status(404).json({ error: "No te encuentro en este evento" });
+    if (!me) return res.status(404).json({ error: "I can't find you at this event" });
     res.json(view(req.params.code, me, day(req.query.today)));
   });
 
@@ -61,15 +61,15 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
   r.post("/:code/people/:meId/:otherId", (req, res) => {
     const { code, meId, otherId } = req.params;
     const me = find(code, meId), other = find(code, otherId);
-    if (!me || !other || me === other) return res.status(404).json({ error: "No encuentro a esa persona en este evento" });
+    if (!me || !other || me === other) return res.status(404).json({ error: "I can't find that person at this event" });
     const first = other.name.split(" ")[0];
     if (!meeting(code, meId, otherId)) {
       const k = `${code}/${meId}/${otherId}`, t = tries.get(k);
-      if (t && t.until > Date.now()) return res.status(429).json({ error: "Demasiados intentos. Espera un minuto y vuelve a probar." });
+      if (t && t.until > Date.now()) return res.status(429).json({ error: "Too many attempts. Wait a minute and try again." });
       if (String(req.body?.pin ?? "") !== pinOf(other)) {
         const n = (t?.n ?? 0) + 1;
         tries.set(k, n >= 5 ? { n: 0, until: Date.now() + 60_000 } : { n, until: 0 });
-        return res.status(400).json({ error: `Ese no es el código de ${first}. Pídeselo otra vez.` });
+        return res.status(400).json({ error: `That's not ${first}'s code. Ask them again.` });
       }
       tries.delete(k);
       all().push({ eventCode: code, ids: [meId, otherId], at: new Date().toISOString(), notes: {} });
@@ -83,25 +83,25 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
     const { code, meId, otherId } = req.params;
     const me = find(code, meId), other = find(code, otherId);
     const m = meeting(code, meId, otherId);
-    if (!me || !other || !m) return res.status(404).json({ error: "Primero confirma con su código que habéis hablado" });
+    if (!me || !other || !m) return res.status(404).json({ error: "First confirm with their code that you've talked" });
     const { history, note, today } = req.body ?? {};
-    if (!Array.isArray(history) || history.at(-1)?.role !== "user" || !String(history.at(-1)?.content ?? "").trim()) return res.status(400).json({ error: "Falta tu respuesta" });
+    if (!Array.isArray(history) || history.at(-1)?.role !== "user" || !String(history.at(-1)?.content ?? "").trim()) return res.status(400).json({ error: "Your answer is missing" });
     try {
       res.json(await debrief(me.name, other.name, history.slice(-12), cleanNote(note ?? EMPTY, note ?? EMPTY, day(today)), day(today), receivedFrom(m.notes[otherId])));
     } catch (e) {
       console.error(e);
-      res.status(500).json({ error: "No he podido responder. Inténtalo otra vez." });
+      res.status(500).json({ error: "I couldn't answer. Please try again." });
     }
   });
 
   r.put("/:code/people/:meId/:otherId/note", (req, res) => {
     const { code, meId, otherId } = req.params;
     const me = find(code, meId), m = meeting(code, meId, otherId);
-    if (!me || !m) return res.status(404).json({ error: "Primero confirma con su código que habéis hablado" });
+    if (!me || !m) return res.status(404).json({ error: "First confirm with their code that you've talked" });
     const today = day(req.body?.today);
     const sent = req.body?.note ?? EMPTY;
     const n = cleanNote(sent, sent, today); // los pasos llegan ya con su id
-    if (!n.summary && !n.steps.length) return res.status(400).json({ error: "No hay nada que guardar todavía" });
+    if (!n.summary && !n.steps.length) return res.status(400).json({ error: "There's nothing to save yet" });
     // Lo que haya hecho la otra persona con un paso (hecho, eliminado, otro día) manda sobre el borrador.
     const stored = new Map((m.notes[meId]?.steps ?? []).map((s) => [s.id, s]));
     n.steps = n.steps.map(({ dropped: _, ...s }) => {
@@ -120,7 +120,7 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
     const m = meeting(code, meId, otherId);
     const own = m?.notes[meId]?.steps.find((s) => s.id === stepId);
     const step = own ?? findReceived(m, otherId, stepId);
-    if (!me || !step) return res.status(404).json({ error: "No encuentro ese paso" });
+    if (!me || !step) return res.status(404).json({ error: "I can't find that step" });
     const today = day(req.body?.today);
     if (typeof req.body?.done === "boolean") step.done = req.body.done;
     if (req.body?.snooze) step[own ? "due" : "theirDue"] = addDays(today, 1);
@@ -132,7 +132,7 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
   r.delete("/:code/people/:meId/:otherId/steps/:stepId", (req, res) => {
     const { code, meId, otherId, stepId } = req.params;
     const me = find(code, meId), step = findReceived(meeting(code, meId, otherId), otherId, stepId);
-    if (!me || !step) return res.status(404).json({ error: "No encuentro ese paso" });
+    if (!me || !step) return res.status(404).json({ error: "I can't find that step" });
     step.dropped = true;
     save();
     res.json(view(code, me, day(req.query.today)));
@@ -141,13 +141,13 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
   // --- Solo para la maqueta: los asistentes de demo no tienen móvil donde enseñar su código.
   r.get("/:code/demo-pin/:id", (req, res) => {
     const a = find(req.params.code, req.params.id);
-    if (!a?.seed || isGuest(getDb(), req.params.code, a.id)) return res.status(404).json({ error: "No es una persona de demo" });
+    if (!a?.seed || isGuest(getDb(), req.params.code, a.id)) return res.status(404).json({ error: "Not a demo person" });
     res.json({ pin: pinOf(a) });
   });
   r.delete("/:code/people/:meId", (req, res) => {
     const { code, meId } = req.params;
     const me = find(code, meId);
-    if (!me?.demoMe) return res.status(404).json({ error: "Solo se puede con el perfil de demo" });
+    if (!me?.demoMe) return res.status(404).json({ error: "Only available with the demo profile" });
     getDb().meetings = all().filter((m) => !(m.eventCode === code && m.ids.includes(meId)));
     getDb().searches = (getDb().searches ?? []).filter((s) => !(s.eventCode === code && [s.from, s.to].includes(meId)));
     save();

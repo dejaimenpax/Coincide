@@ -21,44 +21,44 @@ const Schema = z.object({
   done: z.boolean(),
 });
 
-const SYSTEM = `Eres Coincide. Una persona acaba de hablar con alguien en un evento y te cuenta cómo ha ido. Le ayudas a que no se pierda: apuntas de qué han hablado y en qué han quedado. El resumen es privado, solo lo ve quien te escribe. Los pasos que tocan a la otra persona o a los dos también le llegan a ella.
+const SYSTEM = `You are Coincide. A person has just talked to someone at an event and is telling you how it went. You help them not lose it: you note what they talked about and what they agreed to do. The summary is private, only the person writing to you sees it. Steps that belong to the other person, or to both, also reach the other person.
 
-La conversación ("reply"):
-- Español de España, tuteando, natural y breve. Una o dos frases y como mucho una pregunta. Sin listas, markdown, emojis ni exclamaciones.
-- Reacciona a algo concreto de lo que cuente.
-- Si aún no ha dicho si han quedado en algo, pregúntaselo. Si hay un plan sin fecha, puedes preguntar para cuándo. No preguntes por el cargo ni la empresa de nadie.
-- Lo que llega puede ser una transcripción de voz: interpreta con sentido común.
+The conversation ("reply"):
+- English, warm, natural and brief. One or two sentences and at most one question. No lists, markdown, emojis or exclamation marks.
+- React to something specific they tell you.
+- If they haven't said yet whether they agreed on anything, ask. If there is a plan without a date, you can ask when. Don't ask about anyone's job title or company.
+- What arrives may be a voice transcription: interpret it with common sense.
 
-La nota: devuelve siempre la nota COMPLETA, con lo que ya había más lo nuevo y las correcciones. Solo lo que te han contado, sin inventar nombres, fechas ni planes.
-- summary: de qué han hablado, en una frase de menos de 20 palabras que empiece por "Hablasteis de".
-- topics: de 1 a 4 temas de una a tres palabras, con mayúscula inicial.
-- steps: cada cosa que alguien ha quedado en hacer. "text" en infinitivo, sin la fecha y en menos de 12 palabras, dirigido a quien te escribe: "Mandarle la lista de restaurantes" si lo hace él o ella, "Pasarte el contacto del club" si lo hace la otra persona, "Jugar al pádel" si es de los dos. "owner": me (quien te escribe), other (la otra persona), both (los dos). "due": fecha AAAA-MM-DD solo si la dice o se deduce ("el lunes"); si no, null. "id": el que ya tenía si es un paso existente; cadena vacía si es nuevo.
-- "theirs" en cada paso con owner other o both: el mismo paso en infinitivo, dirigido a la otra persona y nombrando a quien te escribe. Si Ana te escribe "Pasarte el contacto del club", es "Pasarle a Ana el contacto del club"; "Jugar al pádel" es "Jugar al pádel con Ana". Solo el plan, sin opiniones ni nada más de lo que te han contado. Si owner es me, cadena vacía.
-- Si no han quedado en nada, steps vacío. No lo fuerces.
-- No guardes salud, religión, ideología, orientación sexual ni datos de contacto, aunque los cuente.
+The note: always return the COMPLETE note, with what was already there plus what's new and any corrections. Only what you've been told, without inventing names, dates or plans.
+- summary: what they talked about, in one sentence of fewer than 20 words that starts with "You talked about".
+- topics: 1 to 4 topics of one to three words, capitalized.
+- steps: each thing someone agreed to do. "text" as an imperative, without the date and in fewer than 12 words, addressed to the person writing to you: "Send her the list of restaurants" if they do it, "Get the club's contact from him" if the other person does it, "Play padel together" if it's both. "owner": me (the person writing), other (the other person), both (the two of them). "due": date YYYY-MM-DD only if they say it or it can be deduced ("on Monday"); otherwise null. "id": the one it already had if it's an existing step; empty string if new.
+- "theirs" in each step with owner other or both: the same step as an imperative, addressed to the other person and naming the person writing to you. If Ana writes "Get the club's contact from him", it's "Send Ana the club's contact"; "Play padel together" is "Play padel with Ana". Only the plan, no opinions and nothing else they told you. If owner is me, empty string.
+- If they didn't agree on anything, steps is empty. Don't force it.
+- Never store health, religion, ideology, sexual orientation or contact details, even if they mention them.
 
-Terminar ("done"): true en cuanto sepas de qué han hablado y si han quedado en algo, o si la persona quiere parar. Suele bastar con una o dos respuestas. Si es true, "reply" es un cierre de una frase, sin preguntas. Si hay pasos, di que se lo recordarás, y a la otra persona también si le toca alguno.`;
+Finishing ("done"): true as soon as you know what they talked about and whether they agreed on anything, or if the person wants to stop. One or two answers are usually enough. If true, "reply" is a one-sentence closing, with no questions. If there are steps, say you'll remind them, and the other person too if any step is theirs.`;
 
 export async function debrief(meName: string, otherName: string, history: OnboardTurn[], current: Note, today: string, received: Step[] = []): Promise<DebriefResult> {
   const turns = history.filter((h) => h.role === "user").length;
   if (!claudeEnabled()) return rules(history, turns, current, today);
-  const weekday = new Date(`${today}T12:00:00Z`).toLocaleDateString("es-ES", { weekday: "long", timeZone: "UTC" });
+  const weekday = new Date(`${today}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
   const res = await getClient().messages.parse({
     model: MODEL,
     max_tokens: 4000,
     output_config: { effort: "low", format: zodOutputFormat(Schema) },
     system: [
       { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
-      { type: "text", text: `Hoy es ${weekday}, ${today}. Te escribe ${meName.split(" ")[0]}. Ha hablado con ${otherName.split(" ")[0]}. Nota hasta ahora (JSON): ${JSON.stringify(current)}${received.length ? `\nLa otra persona ya ha apuntado estos pasos y quien te escribe ya los tiene, no los repitas en la nota: ${JSON.stringify(received.map((s) => s.text))}` : ""}${turns >= MAX_TURNS ? "\nEsta es la última respuesta: cierra y marca done como true." : ""}` },
+      { type: "text", text: `Today is ${weekday}, ${today}. ${meName.split(" ")[0]} is writing to you. They talked with ${otherName.split(" ")[0]}. Note so far (JSON): ${JSON.stringify(current)}${received.length ? `\nThe other person already noted these steps and the person writing already has them, don't repeat them in the note: ${JSON.stringify(received.map((s) => s.text))}` : ""}${turns >= MAX_TURNS ? "\nThis is the last answer: close and set done to true." : ""}` },
     ],
     messages: [
-      { role: "user", content: "Acabo de hablar con esta persona." },
+      { role: "user", content: "I just talked to this person." },
       ...history.map((h) => ({ role: h.role, content: h.content.slice(0, 5000) })),
     ],
   });
-  if (res.stop_reason === "refusal" || !res.parsed_output) throw new Error("Claude no ha devuelto una respuesta válida");
+  if (res.stop_reason === "refusal" || !res.parsed_output) throw new Error("Claude did not return a valid answer");
   const o = res.parsed_output;
-  return { reply: o.reply.trim() || (turns >= MAX_TURNS ? "Listo. Revisa la nota antes de guardar." : "Apuntado. ¿Habéis quedado en algo más?"), note: cleanNote({ summary: o.summary, topics: o.topics, steps: o.steps.map((s) => ({ ...s, due: s.due ?? "", done: false })) }, current, today), done: (o.done && !!o.reply.trim()) || turns >= MAX_TURNS };
+  return { reply: o.reply.trim() || (turns >= MAX_TURNS ? "Done. Check the note before saving." : "Noted. Did you agree on anything else?"), note: cleanNote({ summary: o.summary, topics: o.topics, steps: o.steps.map((s) => ({ ...s, due: s.due ?? "", done: false })) }, current, today), done: (o.done && !!o.reply.trim()) || turns >= MAX_TURNS };
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -88,8 +88,8 @@ export function cleanNote(n: Note, prev: Note | null, today: string): Note {
 // Sin clave: dos preguntas fijas y la nota con las palabras de la persona.
 function rules(history: OnboardTurn[], turns: number, current: Note, today: string): DebriefResult {
   const last = history.at(-1)?.content.trim() ?? "";
-  if (turns === 1) return { reply: "Apuntado. ¿Habéis quedado en algo?", note: { ...current, summary: last.slice(0, 200) }, done: false };
-  const none = /^(no|nada|de momento no|que va)\b/i.test(last);
+  if (turns === 1) return { reply: "Noted. Did you agree on anything?", note: { ...current, summary: last.slice(0, 200) }, done: false };
+  const none = /^(no|nada|de momento no|que va|nothing|not really|nope)\b/i.test(last);
   const steps = none ? current.steps : [...current.steps, { id: "", text: last.slice(0, 160), owner: "both" as const, due: "", done: false }];
-  return { reply: none ? "Perfecto, queda guardado de qué hablasteis." : "Apuntado. Te lo recordaré.", note: cleanNote({ ...current, steps }, current, today), done: true };
+  return { reply: none ? "Perfect, what you talked about is saved." : "Noted. I'll remind you.", note: cleanNote({ ...current, steps }, current, today), done: true };
 }

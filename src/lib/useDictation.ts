@@ -16,10 +16,10 @@ const getCtor = () => {
 };
 
 const ERRORS: Record<string, string> = {
-  "not-allowed": "El navegador no tiene permiso para usar el micrófono. Actívalo o escribe tu respuesta.",
-  "service-not-allowed": "Este navegador no permite dictar aquí. Abre la página en Chrome o Safari, o escribe tu respuesta.",
-  "audio-capture": "No encuentro ningún micrófono. Conecta uno o escribe tu respuesta.",
-  network: "No he podido transcribir el audio. Abre la página en Chrome o Safari, o escribe tu respuesta.",
+  "not-allowed": "The browser doesn't have permission to use the microphone. Allow it or type your answer.",
+  "service-not-allowed": "This browser doesn't allow dictation here. Open the page in Chrome or Safari, or type your answer.",
+  "audio-capture": "I can't find a microphone. Connect one or type your answer.",
+  network: "I couldn't transcribe the audio. Open the page in Chrome or Safari, or type your answer.",
 };
 
 export function useDictation(onDone: (text: string) => void) {
@@ -40,13 +40,13 @@ export function useDictation(onDone: (text: string) => void) {
 
   function start() {
     const C = getCtor();
-    if (!C) { setError("Este navegador no puede transcribir audio. Abre la página en Chrome o Safari, o escribe tu respuesta."); return; }
-    if (!window.isSecureContext) { setError("El micrófono solo funciona en localhost o con https. Aquí puedes escribir tu respuesta."); return; }
+    if (!C) { setError("This browser can't transcribe audio. Open the page in Chrome or Safari, or type your answer."); return; }
+    if (!window.isSecureContext) { setError("The microphone only works on localhost or over https. You can type your answer here."); return; }
     const st = s.current;
     const rec = new C();
     Object.assign(st, { rec, mode: "on", done: "", live: "" });
     setText(""); setSeconds(0); setError("");
-    rec.lang = "es-ES"; rec.continuous = true; rec.interimResults = true;
+    rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true;
     rec.onresult = (e) => {
       st.live = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -57,7 +57,7 @@ export function useDictation(onDone: (text: string) => void) {
     };
     rec.onerror = (e) => {
       if (e.error === "no-speech" || e.error === "aborted") return;
-      setError(ERRORS[e.error] ?? "El micrófono ha fallado. Vuelve a intentarlo o escribe tu respuesta.");
+      setError(ERRORS[e.error] ?? "The microphone failed. Try again or type your answer.");
       if (st.mode === "on") st.mode = "send"; // lo ya dictado no se pierde
     };
     rec.onend = () => {
@@ -71,7 +71,7 @@ export function useDictation(onDone: (text: string) => void) {
       setListening(false); setText("");
       if (send) cb.current(out);
     };
-    try { rec.start(); setListening(true); } catch { setError("No he podido abrir el micrófono. Escribe tu respuesta."); }
+    try { rec.start(); setListening(true); } catch { setError("I couldn't open the microphone. Type your answer."); }
   }
   const finish = (mode: "send" | "drop") => { s.current.mode = mode; if (mode === "send") s.current.rec?.stop(); else s.current.rec?.abort(); };
 

@@ -14,11 +14,11 @@ export function useFind(code: string, meId?: string) {
 /** Lo que se cuenta de una búsqueda en una línea. Null si no hay nada que avisar. */
 export function findLine(f: Finding): { title: string; sub: string } | null {
   const name = f.person.name.split(" ")[0];
-  if (f.status === "waiting") return f.sent ? { title: `Esperando a ${name}`, sub: "Le hemos avisado de que le buscas" } : { title: `${name} te está buscando`, sub: f.common };
+  if (f.status === "waiting") return f.sent ? { title: `Waiting for ${name}`, sub: "We've let them know you're looking for them" } : { title: `${name} is looking for you`, sub: f.common };
   if (f.status === "expired") return null;
-  if (f.together) return { title: `Estás con ${name}`, sub: "Cuando acabéis, pulsa «Ya hemos hablado»" };
+  if (f.together) return { title: `You're with ${name}`, sub: "When you're done, tap \"We've talked\"" };
   const last = f.messages.filter((m) => !m.mine).at(-1);
-  return { title: `${name} y tú os estáis buscando`, sub: last?.text ?? "Dile dónde estás" };
+  return { title: `You and ${name} are looking for each other`, sub: last?.text ?? "Tell them where you are" };
 }
 
 /** Avisos de búsqueda en la sala. Primero, quien te busca a ti. */
@@ -31,7 +31,7 @@ export function FindNotices({ code, list }: { code: string; list: Finding[] }) {
         <a key={f.person.id} href={`#/e/${code}/buscar/${f.person.id}`} className={!f.sent && f.status === "waiting" ? "new" : ""}>
           <Avatar src={f.person.photo} name={f.person.name} size={44} />
           <span><b>{title}</b><small>{sub}</small></span>
-          <em>Ver</em>
+          <em>View</em>
         </a>
       ))}
     </div>

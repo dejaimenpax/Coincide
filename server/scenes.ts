@@ -21,7 +21,7 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
     const { code, scene } = req.params;
     const db = getDb(), seed = seedMe(code);
     const i = db.attendees.findIndex((a) => a.id === seed?.id && a.eventCode === code);
-    if (!seed || i < 0) return res.status(404).json({ error: "Este evento no tiene perfil de demo" });
+    if (!seed || i < 0) return res.status(404).json({ error: "This event has no demo profile" });
     const id = seed.id, saved = db.saved?.[code];
     const myMeeting = (m: Meeting) => m.eventCode === code && m.ids.includes(id);
     const mySearch = (s: Search) => s.eventCode === code && [s.from, s.to].includes(id);
@@ -49,10 +49,10 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
     const step = (s: Pick<Step, "text" | "owner" | "due" | "theirs">): Step => ({ id: randomUUID(), done: false, ...s });
     const met = (at: string, note?: Note): Meeting => ({ eventCode: code, ids: [id, LAURA], at, notes: note ? { [id]: note } : {} });
     const yesterday = () => met(`${addDays(today, -1)}T12:00:00.000Z`, {
-      summary: "Hablasteis de Singularu y de la campaña en redes que estáis preparando.", topics: ["Singularu", "Marketing"],
+      summary: "You talked about Singularu and the social media campaign you're preparing.", topics: ["Singularu", "Marketing"],
       steps: [
-        step({ text: "Mandarle ideas para la campaña", owner: "me", due: today }),
-        step({ text: "Pasarte su calendario de contenidos", owner: "other", due: today, theirs: "Pasarle a Sergio tu calendario de contenidos" }),
+        step({ text: "Send her ideas for the campaign", owner: "me", due: today }),
+        step({ text: "Get her content calendar", owner: "other", due: today, theirs: "Send Sergio your content calendar" }),
       ],
     });
     const search = (from: string, to: string, status: Search["status"], messages: Search["messages"] = []): Search => ({ eventCode: code, from, to, at: now, status, messages });
@@ -63,13 +63,13 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
       sala: () => ({}),
       persona: () => ({}),
       "te-buscan": () => ({ searches: [search(CLARA, id, "pending")] }),
-      encontraros: () => ({ searches: [search(id, GERARDO, "accepted", [{ from: GERARDO, at: now, simulated: true, text: "Hola, Sergio. Estoy al lado de la entrada. ¿Dónde estás tú?" }])] }),
+      encontraros: () => ({ searches: [search(id, GERARDO, "accepted", [{ from: GERARDO, at: now, simulated: true, text: "Hi, Sergio. I'm by the entrance. Where are you?" }])] }),
       dos: () => ({}),
       hablado: () => ({ meetings: [met(now)] }),
       recordatorio: () => ({ meetings: [yesterday()] }),
       "otra-persona": () => ({ meetings: [yesterday()] }),
     };
-    if (!Object.hasOwn(SCENES, scene)) return res.status(404).json({ error: "No conozco ese escenario" });
+    if (!Object.hasOwn(SCENES, scene)) return res.status(404).json({ error: "I don't know that scenario" });
     const s = SCENES[scene]();
     freeGuest();
     const mine = db.attendees[i];

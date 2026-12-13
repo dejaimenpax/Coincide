@@ -43,7 +43,7 @@ export function previewRoutes(getDb: () => PeopleDb) {
 
   r.get("/:code/preview", (req, res) => {
     const { room, shown } = read(req.params.code);
-    if (!room.length) return res.status(404).json({ error: "Evento no encontrado" });
+    if (!room.length) return res.status(404).json({ error: "Event not found" });
     res.json({ people: room.length, topics: shown } satisfies Preview);
   });
 
@@ -79,7 +79,7 @@ export function previewRoutes(getDb: () => PeopleDb) {
   r.post("/:code/trial", async (req, res) => {
     const raw: unknown = req.body?.facts;
     if (!Array.isArray(raw) || raw.length > 4 || raw.some((f) => !TRIAL.includes(f?.category) || typeof f.label !== "string" || !f.label.trim()))
-      return res.status(400).json({ error: "Marca hasta 4 cosas" });
+      return res.status(400).json({ error: "Pick up to 4 things" });
     let facts: Fact[] = raw.map((f, i) => ({ id: `prueba-${i}`, category: f.category, label: f.label.trim().slice(0, 80), year: null, visible: true }));
     if (aiAllowed(req.ip ?? "")) {
       const labels = await matchToRoom(facts, groups(req.params.code));
@@ -93,7 +93,7 @@ export function previewRoutes(getDb: () => PeopleDb) {
   // shortcut: sin auth y con nombres, vale para la demo; con datos reales exige sesión de Luma y permiso de cada persona.
   r.get("/:code/demo/:id/people", async (req, res) => {
     const me = getDb().attendees.find((x) => x.id === req.params.id && x.eventCode === req.params.code && x.registration);
-    if (!me) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
+    if (!me) return res.status(404).json({ error: "That demo profile has no registration" });
     try {
       const mine = await draftFromRegistration(me.registration!, groups(req.params.code).map((t) => `${t.label} (${t.category})`));
       const contacts = new Set(KNOWN.filter((p) => p.includes(me.id)).map(([a, b]) => (a === me.id ? b : a)));
@@ -106,21 +106,21 @@ export function previewRoutes(getDb: () => PeopleDb) {
       });
     } catch (e) {
       console.error(e);
-      res.status(500).json({ error: "No he podido leer tu inscripción" });
+      res.status(500).json({ error: "I couldn't read your registration" });
     }
   });
 
   // shortcut: sin auth porque son datos inventados de demo; nunca exponer así inscripciones reales.
   r.get("/:code/demo/:id/registration", (req, res) => {
     const a = getDb().attendees.find((x) => x.id === req.params.id && x.eventCode === req.params.code && x.registration);
-    if (!a) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
+    if (!a) return res.status(404).json({ error: "That demo profile has no registration" });
     res.json({ name: a.name, photo: a.photo, registration: a.registration });
   });
 
   // "Esto es lo que usaremos": lo que dio al inscribirse (y lo de la prueba) como borrador. No guarda nada.
   r.post("/:code/demo/:id/draft", async (req, res) => {
     const a = getDb().attendees.find((x) => x.id === req.params.id && x.eventCode === req.params.code && x.registration);
-    if (!a) return res.status(404).json({ error: "Ese perfil de demo no tiene inscripción" });
+    if (!a) return res.status(404).json({ error: "That demo profile has no registration" });
     try {
       const draft = await draftFromRegistration(a.registration!, groups(req.params.code).map((t) => `${t.label} (${t.category})`));
       const trial: unknown[] = Array.isArray(req.body?.trial) ? req.body.trial.slice(0, 4) : [];
@@ -132,7 +132,7 @@ export function previewRoutes(getDb: () => PeopleDb) {
       res.json(draft);
     } catch (e) {
       console.error(e);
-      res.status(500).json({ error: "No he podido leer tu inscripción" });
+      res.status(500).json({ error: "I couldn't read your registration" });
     }
   });
   return r;

@@ -33,28 +33,28 @@ export function Scout() {
 
   if (!res) return (
     <section className="lu-section">
-      <h2>Perfiles recomendados</h2>
-      {error ? <><p role="alert">{error}</p><button className="or-btn" onClick={load}>Reintentar</button></> : <p role="status">Buscando perfiles para tu evento…</p>}
+      <h2>Recommended profiles</h2>
+      {error ? <><p role="alert">{error}</p><button className="or-btn" onClick={load}>Retry</button></> : <p role="status">Looking for profiles for your event…</p>}
     </section>
   );
 
   const c = res.criteria;
   const filters = [
-    c.onlyAreas.length && `solo ${c.onlyAreas.join(", ")}`, c.onlyCities.length && `solo de ${c.onlyCities.join(", ")}`,
-    c.noAreas.length && `sin ${c.noAreas.join(", ")}`, c.noCities.length && `nadie de ${c.noCities.join(", ")}`,
-    c.removed.length && `${c.removed.length} ${c.removed.length === 1 ? "quitada" : "quitadas"} a mano`,
+    c.onlyAreas.length && `only ${c.onlyAreas.join(", ")}`, c.onlyCities.length && `only from ${c.onlyCities.join(", ")}`,
+    c.noAreas.length && `without ${c.noAreas.join(", ")}`, c.noCities.length && `nobody from ${c.noCities.join(", ")}`,
+    c.removed.length && `${c.removed.length} removed by hand`,
   ].filter(Boolean).join(" · ");
 
   return (
     <section className="lu-section">
-      <h2>Perfiles recomendados</h2>
-      <p>Según la descripción de tu evento, {res.total === 1 ? "encaja 1 persona" : `encajan ${res.total} personas`} de {res.pool}{c.events.length ? ` por haber ido a ${c.events.join(", ")}` : ""}.{filters && ` Filtros: ${filters}.`}</p>
+      <h2>Recommended profiles</h2>
+      <p>Based on your event description, {res.total === 1 ? "1 person fits" : `${res.total} people fit`} out of {res.pool}{c.events.length ? ` because they went to ${c.events.join(", ")}` : ""}.{filters && ` Filters: ${filters}.`}</p>
       <div aria-live="polite">
         {chat.map((l, i) => <p key={i} style={{ marginTop: 8, textAlign: l.mine ? "right" : "left", fontWeight: l.mine ? 600 : 400 }}>{l.text}</p>)}
       </div>
       <form className="lu-link" onSubmit={ask} style={{ margin: "12px 0" }}>
-        <input aria-label="Pide cambios en la lista" maxLength={500} placeholder="Solo gente de Madrid, más perfiles de finanzas, quita a…" value={text} onChange={(e) => setText(e.target.value)} style={{ flex: 1, minWidth: 0, border: 0, outline: 0, background: "none", font: "inherit" }} />
-        <button disabled={busy || !text.trim()}>{busy ? "Ajustando…" : "Enviar"}</button>
+        <input aria-label="Ask for changes to the list" maxLength={500} placeholder="Only people from Madrid, more finance profiles, remove…" value={text} onChange={(e) => setText(e.target.value)} style={{ flex: 1, minWidth: 0, border: 0, outline: 0, background: "none", font: "inherit" }} />
+        <button disabled={busy || !text.trim()}>{busy ? "Adjusting…" : "Send"}</button>
       </form>
       {error && <p role="alert">{error}</p>}
       <ul className="or-do">
@@ -64,12 +64,12 @@ export function Scout() {
               <Avatar src={p.photo} name={p.name} size={44} />
               <div><b>{p.name}</b><p>{p.hits.map((h) => `${h.label} ${h.year}`).join(" · ")} · {p.area}, {p.city}</p></div>
             </div>
-            <button className="or-btn" disabled={invited.includes(p.id)} onClick={() => setInvited([...invited, p.id])}>{invited.includes(p.id) ? "Invitado" : "Invitar"}</button>
+            <button className="or-btn" disabled={invited.includes(p.id)} onClick={() => setInvited([...invited, p.id])}>{invited.includes(p.id) ? "Invited" : "Invite"}</button>
           </li>
         ))}
       </ul>
-      {res.total > res.people.length && <p className="lu-note">Ves las {res.people.length} primeras.</p>}
-      {invited.length > 0 && <p className="lu-note" role="status">En la demo las invitaciones no se envían.</p>}
+      {res.total > res.people.length && <p className="lu-note">You see the first {res.people.length}.</p>}
+      {invited.length > 0 && <p className="lu-note" role="status">Invitations aren't sent in the demo.</p>}
     </section>
   );
 }

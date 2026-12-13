@@ -42,14 +42,14 @@ export function Incoming({ code, meId, list, onList, onAccept }: {
       <div className="incoming-by"><Logo size={30} accent="#fff" /> Coincide</div>
       <div className="incoming-who">
         <div className="find-pulse"><Avatar src={f.person.photo} name={f.person.name} size={184} /></div>
-        <h1 id="incoming-t">{first} te está buscando</h1>
+        <h1 id="incoming-t">{first} is looking for you</h1>
         <p id="incoming-d">{f.common}</p>
       </div>
       <div className="incoming-act">
         {error && <p role="alert">{error}</p>}
-        <button className="yes" autoFocus disabled={busy} onClick={() => answer(true)}>Aceptar y encontrarnos</button>
-        <button disabled={busy} onClick={() => answer(false)}>Ahora no</button>
-        <small>Si dices que no, {first} no lo sabrá.</small>
+        <button className="yes" autoFocus disabled={busy} onClick={() => answer(true)}>Accept and meet up</button>
+        <button disabled={busy} onClick={() => answer(false)}>Not now</button>
+        <small>If you say no, {first} won't know.</small>
       </div>
     </dialog>
   );

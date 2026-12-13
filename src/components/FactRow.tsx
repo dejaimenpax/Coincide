@@ -9,10 +9,10 @@ export function FactRow({ f, onToggle, onRemove }: { f: Fact; onToggle: () => vo
     <div className={`ob-fact ${f.visible ? "" : "off"}`}>
       <CatIcon cat={f.category} size={20} />
       <div><b>{tag(f)}</b>{f.detail && <span>{f.detail}</span>}</div>
-      <button className="del" onClick={onRemove} aria-label={`Borrar ${f.label}`}>
+      <button className="del" onClick={onRemove} aria-label={`Delete ${f.label}`}>
         <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg>
       </button>
-      <Switch on={f.visible} onChange={onToggle} label={`Mostrar ${f.label}`} />
+      <Switch on={f.visible} onChange={onToggle} label={`Show ${f.label}`} />
     </div>
   );
 }

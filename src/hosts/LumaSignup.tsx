@@ -17,43 +17,43 @@ interface Item { section: string; label: string; value: string; use: Use; note?:
 
 // Por qué un campo del formulario no sirve para el perfil.
 const reason = (q: string) =>
-  /nombre/i.test(q) ? undefined
-  : /email/i.test(q) ? "Contacto"
-  : /url|portfolio/i.test(q) ? "Solo para leer el perfil"
-  : /rol|experiencia|equipo/i.test(q) ? "Trabajo"
-  : NOT_USED.test(q) ? "Solo para el organizador"
+  /nombre|name/i.test(q) ? undefined
+  : /email/i.test(q) ? "Contact"
+  : /url|portfolio/i.test(q) ? "Only to read the profile"
+  : /rol|experiencia|equipo|role|experience|team/i.test(q) ? "Work"
+  : NOT_USED.test(q) ? "Only for the organizer"
   : undefined;
 
-const range = (from: number, to: number | null) => `${from}–${to ?? "hoy"}`;
+const range = (from: number, to: number | null) => `${from}–${to ?? "now"}`;
 
 function itemsOf(reg: Registration): Item[] {
-  const form = "Formulario de inscripción";
-  const out: Item[] = reg.answers.map(({ q, a }) => /nombre/i.test(q) ? { section: form, label: q, value: a, use: "si", note: "Nombre del perfil" } : ({
-    section: form, label: q, value: a || "(sin rellenar)",
+  const form = "Registration form";
+  const out: Item[] = reg.answers.map(({ q, a }) => /nombre|name/i.test(q) ? { section: form, label: q, value: a, use: "si", note: "Profile name" } : ({
+    section: form, label: q, value: a || "(left blank)",
     use: a && !NOT_USED.test(q) ? "si" : "no",
     note: a ? reason(q) : undefined,
   }));
   const li = reg.linkedin;
   if (li) {
-    const s = "LinkedIn (simulado, a partir de la URL)";
-    out.push({ section: s, label: "Titular", value: li.headline, use: "no", note: "Trabajo" });
-    out.push({ section: s, label: "Ubicación", value: li.location, use: "si" });
-    for (const e of li.education) out.push({ section: s, label: "Estudios", value: `${e.degree} · ${e.school} (${e.city}), ${range(e.from, e.to)}`, use: "si" });
-    for (const e of li.experience) out.push({ section: s, label: "Experiencia", value: `${e.title} en ${e.company} (${e.city}), ${range(e.from, e.to)}`, use: "parcial", note: "Solo la ciudad y el año" });
-    for (const v of li.volunteering) out.push({ section: s, label: "Voluntariado", value: `${v.role} · ${v.org}, ${v.year}`, use: "si" });
-    out.push({ section: s, label: "Idiomas", value: li.languages.join(", "), use: "no" });
+    const s = "LinkedIn (simulated, from the URL)";
+    out.push({ section: s, label: "Headline", value: li.headline, use: "no", note: "Work" });
+    out.push({ section: s, label: "Location", value: li.location, use: "si" });
+    for (const e of li.education) out.push({ section: s, label: "Education", value: `${e.degree} · ${e.school} (${e.city}), ${range(e.from, e.to)}`, use: "si" });
+    for (const e of li.experience) out.push({ section: s, label: "Experience", value: `${e.title} at ${e.company} (${e.city}), ${range(e.from, e.to)}`, use: "parcial", note: "Only the city and year" });
+    for (const v of li.volunteering) out.push({ section: s, label: "Volunteering", value: `${v.role} · ${v.org}, ${v.year}`, use: "si" });
+    out.push({ section: s, label: "Languages", value: li.languages.join(", "), use: "no" });
   }
   const gh = reg.github;
   if (gh) {
-    const s = "GitHub (simulado, a partir de la URL)";
+    const s = "GitHub (simulated, from the URL)";
     for (const r of gh.repos) out.push({ section: s, label: r.name, value: r.description, use: "si" });
   }
   return out;
 }
 
-const TRIAL_Q: Partial<Record<string, string>> = { vivido: "Una ciudad donde has vivido", hobby: "Una afición", estudios: "Dónde estudiaste", evento: "Un evento al que fuiste" };
+const TRIAL_Q: Partial<Record<string, string>> = { vivido: "A city you've lived in", hobby: "A hobby", estudios: "Where you studied", evento: "An event you went to" };
 
-const TAG: Record<Use, string> = { si: "Coincide lo usa", parcial: "Coincide usa una parte", no: "No se usa" };
+const TAG: Record<Use, string> = { si: "Coincide uses it", parcial: "Coincide uses part of it", no: "Not used" };
 
 export function LumaSignup() {
   const [list, setList] = useState<Persona[]>([]);
@@ -78,7 +78,7 @@ export function LumaSignup() {
 
   // Lo que marcó en la prueba de la página del evento (sin apuntarse): va con la inscripción.
   const items = useMemo(() => (reg ? [...itemsOf(reg.registration), ...local.trial().map((f): Item => ({
-    section: "Tu prueba en la página del evento", label: TRIAL_Q[f.category] ?? f.category, value: f.label, use: "si", note: "Solo en tu navegador hasta que aceptes",
+    section: "Your preview on the event page", label: TRIAL_Q[f.category] ?? f.category, value: f.label, use: "si", note: "Only in your browser until you accept",
   }))] : []), [reg]);
   const current = items[step - 1];
   const done = step >= items.length && typed >= (current?.value.length ?? 0);
@@ -110,11 +110,11 @@ export function LumaSignup() {
     <Frame host={HOSTS.luma} view="signup">
       <main className="lu-signup">
         <div className="lu-label">Claude Community × Nova Hackathon</div>
-        <h1>Inscripción</h1>
-        <p className="lu-signup-sub">Así se apunta una persona al evento en Luma. Pulsa «Avanzar» para ver cada dato que rellena y si Coincide lo usa para su perfil. Los datos son inventados.</p>
+        <h1>Registration</h1>
+        <p className="lu-signup-sub">This is how someone registers for the event on Luma. Tap "Next" to see each field they fill in and whether Coincide uses it for their profile. The data is made up.</p>
 
         <div className="lu-signup-who">
-          <label>Persona inscrita
+          <label>Registered person
             <select className="lu-as" value={as} onChange={(e) => setAs(e.target.value)}>
               {list.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
@@ -143,25 +143,25 @@ export function LumaSignup() {
           </section>
         ))}
 
-        {!step && reg && <p className="lu-signup-sub">El formulario está vacío. Empieza con «Avanzar».</p>}
+        {!step && reg && <p className="lu-signup-sub">The form is empty. Start with "Next".</p>}
 
         {done && items.length > 0 && (
           <section className="lu-card lu-signup-card">
             <div className="lu-card-body">
-              <h3 style={{ margin: 0 }}>Inscripción enviada</h3>
+              <h3 style={{ margin: 0 }}>Registration sent</h3>
               <p className="lu-signup-sub" style={{ margin: "6px 0 12px" }}>
-                {used} de {items.length} datos sirven para encontrarle gente. Coincide no los toca hasta que {reg?.name.split(" ")[0]} da permiso.
+                {used} of {items.length} fields help find people for them. Coincide doesn't touch them until {reg?.name.split(" ")[0]} gives permission.
               </p>
-              <button className="lu-btn" onClick={goToEvent}>Entrar como {reg?.name.split(" ")[0]} en el evento</button>
+              <button className="lu-btn" onClick={goToEvent}>Enter the event as {reg?.name.split(" ")[0]}</button>
             </div>
           </section>
         )}
 
         <div className="lu-signup-bar">
           <span>{Math.min(step, items.length)} / {items.length}</span>
-          <button className="lu-btn ghost" onClick={restart} disabled={!step}>Empezar de nuevo</button>
-          <button className="lu-btn ghost" onClick={fillAll} disabled={done}>Rellenar todo</button>
-          <button className="lu-btn" onClick={advance} disabled={done || !items.length} autoFocus>Avanzar</button>
+          <button className="lu-btn ghost" onClick={restart} disabled={!step}>Start over</button>
+          <button className="lu-btn ghost" onClick={fillAll} disabled={done}>Fill in everything</button>
+          <button className="lu-btn" onClick={advance} disabled={done || !items.length} autoFocus>Next</button>
         </div>
       </main>
     </Frame>

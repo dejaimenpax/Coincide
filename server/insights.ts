@@ -48,7 +48,7 @@ export function insightRoutes(getDb: () => PeopleDb) {
   r.get("/:code/insights", (req, res) => {
     const { code } = req.params, db = getDb();
     const room: Attendee[] = db.attendees.filter((a) => a.eventCode === code).map((a) => ({ ...a, facts: a.facts.filter((f) => f.visible) }));
-    if (!room.length) return res.status(404).json({ error: "Evento no encontrado" });
+    if (!room.length) return res.status(404).json({ error: "Event not found" });
     const here = new Set(room.map((a) => a.id));
 
     const pairs: Pair[] = [];
@@ -85,7 +85,7 @@ export function insightRoutes(getDb: () => PeopleDb) {
       ids.forEach((id) => left.delete(id));
       groups.push({ label: t.label, ids });
     }
-    if (left.size) groups.push({ label: "Otros temas", ids: [...left] });
+    if (left.size) groups.push({ label: "Other topics", ids: [...left] });
     const order = groups.flatMap((g, i) => g.ids.sort((x, y) => fixed(x) - fixed(y)).map((id) => ({ id, g: i })));
     const index = new Map(order.map((n, i) => [n.id, i]));
     const link = (x: { a: string; b: string }): [number, number] => [index.get(x.a)!, index.get(x.b)!];

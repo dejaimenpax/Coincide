@@ -11,21 +11,21 @@ export interface Host {
 export const HOSTS: Record<HostId, Host> = {
   luma: {
     id: "luma", name: "Luma",
-    tabs: ["Resumen", "Invitados", "Coincide", "Inscripción", "Mensajes", "Estadísticas"],
-    shares: "Tu nombre, tu foto y que vienes.",
-    message: "Enlace en el correo de confirmación",
+    tabs: ["Overview", "Guests", "Coincide", "Registration", "Messages", "Insights"],
+    shares: "Your name, your photo and that you're coming.",
+    message: "Link in the confirmation email",
   },
   eventbrite: {
     id: "eventbrite", name: "Eventbrite",
-    tabs: ["Panel", "Pedidos", "Coincide", "Asistentes", "Marketing"],
-    shares: "Tu nombre, tu correo y que tienes entrada para este evento.",
-    message: "Enlace en la confirmación del pedido",
+    tabs: ["Dashboard", "Orders", "Coincide", "Attendees", "Marketing"],
+    shares: "Your name, your email and that you have a ticket for this event.",
+    message: "Link in the order confirmation",
   },
   meetup: {
     id: "meetup", name: "Meetup",
-    tabs: ["Evento", "Asistentes", "Coincide", "Mensajes"],
-    shares: "Tu nombre y que vas a este evento.",
-    message: "Enlace en el mensaje a los asistentes",
+    tabs: ["Event", "Attendees", "Coincide", "Messages"],
+    shares: "Your name and that you're going to this event.",
+    message: "Link in the message to attendees",
   },
 };
 export const HOST_IDS = Object.keys(HOSTS) as HostId[];
@@ -36,4 +36,4 @@ export const CODE = "nova-claude";
 export const TITLE = "Claude Community × Nova Hackathon — Reinventing Networking";
 export const COVER = "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=2,background=white,quality=75,width=400,height=400/uploads/om/d1e0c386-8918-42c6-8a78-e70ee73f9ddf.png";
 
-export const DESCRIPTION = "Hackathon de Claude Code en la oficina de Nova en Madrid. Cada equipo elige su enfoque y enseña un prototipo el domingo.";
+export const DESCRIPTION = "Claude Code hackathon at the Nova office in Madrid. Each team picks its approach and shows a prototype on Sunday.";

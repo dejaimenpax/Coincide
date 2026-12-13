@@ -14,13 +14,13 @@ export function MeetupEvent() {
       <main className="mu-page">
         <div className="mu-title">
           <h1>{TITLE}</h1>
-          <div className="mu-org"><Avatar name="Geoffrey Rolin" size={40} /><span>Organizado por <b>Geoffrey R.</b><br /><b>Claude Community Events</b></span></div>
+          <div className="mu-org"><Avatar name="Geoffrey Rolin" size={40} /><span>Hosted by <b>Geoffrey R.</b><br /><b>Claude Community Events</b></span></div>
         </div>
         <aside className="mu-side">
           <Cover />
           <div className="mu-info">
-            <div><CalIcon /><span><b>vie, 11 dic 2026 · 18:00</b><br />hasta el dom, 13 dic · 18:00 CET</span></div>
-            <div><PinIcon /><span><b>Oficina de Nova</b><br />C/ de Aranjuez, 2, Madrid</span></div>
+            <div><CalIcon /><span><b>Fri, Dec 11, 2026 · 6:00 PM</b><br />to Sun, Dec 13 · 6:00 PM CET</span></div>
+            <div><PinIcon /><span><b>Nova office</b><br />C/ de Aranjuez, 2, Madrid</span></div>
           </div>
         </aside>
         <div className="mu-main">
@@ -28,7 +28,7 @@ export function MeetupEvent() {
           <About />
         </div>
       </main>
-      <div className="mu-bar"><div><b>{v && !v.joined ? "Gratis" : "Vas a ir"}</b><span>vie, 11 dic · 18:00</span></div>{v && !v.joined ? <button className="mu-btn" onClick={v.join}>Asistir</button> : <i>Gratis</i>}</div>
+      <div className="mu-bar"><div><b>{v && !v.joined ? "Free" : "You're going"}</b><span>Fri, Dec 11 · 6:00 PM</span></div>{v && !v.joined ? <button className="mu-btn" onClick={v.join}>Attend</button> : <i>Free</i>}</div>
       {c.panel}
     </Frame>
   );
@@ -39,7 +39,7 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
   const data = m.status === "ready" ? m.data : null;
   return (
     <section className="mu-block">
-      <div className="lu-between"><h2>Asistentes con los que coincides{data?.total ? ` (${data.total})` : ""}</h2><By /></div>
+      <div className="lu-between"><h2>Attendees you have in common with{data?.total ? ` (${data.total})` : ""}</h2><By /></div>
       <HostReminder m={m} open={open} />
       {data?.total ? (
         <>
@@ -48,19 +48,19 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
               <li key={p.id}><button onClick={() => open(p.id)}>
                 <Avatar src={p.photo} name={p.name} size={64} />
                 <b>{p.name}</b>
-                <span>{p.common.length} en común</span>
+                <span>{p.common.length} in common</span>
               </button></li>
             ))}
           </ul>
           <div className="mu-first">
-            <p><b>Empieza por {data.people[0].name}</b>{data.people[0].common[0].text}.</p>
-            <button className="mu-btn" onClick={() => open()}>Ver todos</button>
+            <p><b>Start with {data.people[0].name}</b>{data.people[0].common[0].text}.</p>
+            <button className="mu-btn" onClick={() => open()}>See all</button>
           </div>
         </>
       ) : (
         <div className="mu-first">
-          <p>Cuenta algo de ti y verás con qué asistentes tienes algo en común.</p>
-          <a className="mu-btn" href="#/meetup/onboarding">Empezar</a>
+          <p>Share something about yourself and you'll see which attendees you have something in common with.</p>
+          <a className="mu-btn" href="#/meetup/onboarding">Get started</a>
         </div>
       )}
     </section>

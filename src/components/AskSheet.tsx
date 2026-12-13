@@ -12,10 +12,10 @@ export interface ChatMsg {
 }
 
 const SUGGESTIONS = [
-  "Quiero conocer a alguien de la industria farmacéutica",
-  "¿Quién está contratando?",
-  "Alguien del mundo de las finanzas",
-  "Gente de tecnología con la que tenga cosas en común",
+  "I want to meet someone from the pharmaceutical industry",
+  "Who is hiring?",
+  "Someone from the finance world",
+  "Tech people I have things in common with",
 ];
 
 /** Texto que aparece palabra a palabra. */
@@ -51,7 +51,7 @@ function AssistantMsg({ m, me, byId, onOpen, onRendered }: {
                 <div className="row-main">
                   <div className="ask-person-name">
                     {a.name}
-                    {n > 0 && <span className="person-count">{n} EN COMÚN</span>}
+                    {n > 0 && <span className="person-count">{n} IN COMMON</span>}
                   </div>
                   <div className="row-sub">{p.reason}</div>
                 </div>
@@ -105,8 +105,8 @@ export function AskSheet({ code, me, attendees, msgs, setMsgs, onOpenPerson, onC
     <Sheet onClose={onClose}>
       <div className="ask">
         <div className="ask-head">
-          <span className="brand" style={{ fontSize: 17 }}><Logo size={26} /> Pregúntale a Coincide</span>
-          <button className="ask-close" onClick={onClose} aria-label="Cerrar">
+          <span className="brand" style={{ fontSize: 17 }}><Logo size={26} /> Ask Coincide</span>
+          <button className="ask-close" onClick={onClose} aria-label="Close">
             <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg>
           </button>
         </div>
@@ -114,9 +114,9 @@ export function AskSheet({ code, me, attendees, msgs, setMsgs, onOpenPerson, onC
         <div className="ask-scroll" ref={scroller}>
           {msgs.length === 0 && (
             <div className="ask-empty pop">
-              <div className="large-title" style={{ margin: "0 0 10px", fontSize: 32 }}>¿A quién te gustaría conocer?</div>
+              <div className="large-title" style={{ margin: "0 0 10px", fontSize: 32 }}>Who would you like to meet?</div>
               <p className="row-sub" style={{ fontSize: 15, margin: "0 0 22px" }}>
-                Dime qué buscas y te digo quién de la sala encaja y con quién tienes más en común.
+                Tell me what you're looking for and I'll tell you who in the room fits and who you have the most in common with.
               </p>
               <div className="ask-suggestions">
                 {SUGGESTIONS.map((s, i) => (
@@ -138,11 +138,11 @@ export function AskSheet({ code, me, attendees, msgs, setMsgs, onOpenPerson, onC
             ref={inputRef}
             rows={1}
             value={input}
-            placeholder="Busco a alguien que…"
+            placeholder="I'm looking for someone who…"
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
           />
-          <button type="submit" className={`ask-send ${input.trim() ? "on" : ""}`} disabled={!input.trim() || thinking} aria-label="Enviar">
+          <button type="submit" className={`ask-send ${input.trim() ? "on" : ""}`} disabled={!input.trim() || thinking} aria-label="Send">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
           </button>
         </form>

@@ -6,7 +6,7 @@
       "name": "Claude x Nova Hackathon",
       "organizer": "Nova Talent",
       "date": "11–13 dic 2026",
-      "venue": "Oficina de Nova · Madrid",
+      "venue": "Nova office · Madrid",
       "city": "Madrid"
     }
   },
@@ -63,7 +63,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "Social Media Manager & PR",
-        "trayectoria": "Social Media Manager & PR en Singularu. Vive en Valencia. Antes en: Transvia. Estudios: ESIC, Istituto Marangoni.",
+        "trayectoria": "Social Media Manager & PR at Singularu. Lives in Valencia. Previously at: Transvia. Studied at: ESIC, Istituto Marangoni.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -137,7 +137,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Staff QA Engineer",
-        "trayectoria": "Staff QA Engineer en RingCentral. Vive en Valencia. Antes en: VK, Dell, Peter-Service. Estudios: ITMO University.",
+        "trayectoria": "Staff QA Engineer at RingCentral. Lives in Valencia. Previously at: VK, Dell, Peter-Service. Studied at: ITMO University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -200,7 +200,7 @@
         {
           "id": "R081-6",
           "category": "estudios",
-          "label": "Universidad de Valencia",
+          "label": "University of Valencia",
           "year": 2014,
           "visible": true,
           "source": "dataset"
@@ -235,7 +235,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "Brand Manager",
-        "trayectoria": "Brand Manager en Singularu. Vive en Valencia. Antes en: Designerlife, WE ARE STRAP, Snipes. Estudios: EDEM, UPV, Universidad de Valencia, Australian Pacific College.",
+        "trayectoria": "Brand Manager at Singularu. Lives in Valencia. Previously at: Designerlife, WE ARE STRAP, Snipes. Studied at: EDEM, UPV, University of Valencia, Australian Pacific College.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -309,7 +309,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Senior QA Engineer",
-        "trayectoria": "Senior QA Engineer en RingCentral. Vive en Valencia. Antes en: Yandex, Elisoft, TYDEX. Estudios: ITMO University.",
+        "trayectoria": "Senior QA Engineer at RingCentral. Lives in Valencia. Previously at: Yandex, Elisoft, TYDEX. Studied at: ITMO University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -340,7 +340,7 @@
         {
           "id": "R005-2",
           "category": "trabajo",
-          "label": "Clínicas Carla Barber",
+          "label": "Carla Barber Clinics",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -364,7 +364,7 @@
         {
           "id": "R005-5",
           "category": "estudios",
-          "label": "Tevian Escuela de Estética",
+          "label": "Tevian School of Aesthetics",
           "year": 2017,
           "visible": true,
           "source": "dataset"
@@ -391,7 +391,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "CM & Content Creator",
-        "trayectoria": "CM & Content Creator en Singularu. Vive en Valencia. Antes en: Canal 7 Televalencia, Clínicas Carla Barber, Le Petit Salon. Estudios: Capitol FP, Tevian Escuela de Estética.",
+        "trayectoria": "CM & Content Creator at Singularu. Lives in Valencia. Previously at: Canal 7 Televalencia, Carla Barber Clinics, Le Petit Salon. Studied at: Capitol FP, Tevian School of Aesthetics.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -457,7 +457,7 @@
         "sector": "GE",
         "area": "Testing",
         "rol": "Senior QA Engineer",
-        "trayectoria": "Senior QA Engineer en GE. Vive en Valencia. Antes en: RingCentral, Motorola Solutions. Estudios: VOENMEH.",
+        "trayectoria": "Senior QA Engineer at GE. Lives in Valencia. Previously at: RingCentral, Motorola Solutions. Studied at: VOENMEH.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -496,7 +496,7 @@
         {
           "id": "R020-3",
           "category": "tema",
-          "label": "Diseño",
+          "label": "Design",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -505,9 +505,9 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Diseño",
+        "area": "Design",
         "rol": "Head of UX",
-        "trayectoria": "Head of UX en Singularu. Vive en Valencia. Antes en: sin datos. Estudios: UPV, UOC.",
+        "trayectoria": "Head of UX at Singularu. Lives in Valencia. Previously at: no data. Studied at: UPV, UOC.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -546,7 +546,7 @@
         {
           "id": "R021-3",
           "category": "estudios",
-          "label": "Academia de Telecomunicaciones de Odesa",
+          "label": "Odesa Academy of Telecommunications",
           "year": 2014,
           "visible": true,
           "source": "dataset"
@@ -573,7 +573,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Quality Assurance Engineer",
-        "trayectoria": "Quality Assurance Engineer en RingCentral. Vive en Valencia. Antes en: Diseño Global Meridiano, AB Soft. Estudios: Academia de Telecomunicaciones de Odesa.",
+        "trayectoria": "Quality Assurance Engineer at RingCentral. Lives in Valencia. Previously at: Diseño Global Meridiano, AB Soft. Studied at: Odesa Academy of Telecommunications.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -612,7 +612,7 @@
         {
           "id": "R022-3",
           "category": "estudios",
-          "label": "Academia de Telecomunicaciones de Odesa",
+          "label": "Odesa Academy of Telecommunications",
           "year": 2007,
           "visible": true,
           "source": "dataset"
@@ -647,7 +647,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Senior SDET",
-        "trayectoria": "Senior SDET en RingCentral. Vive en Torrent. Antes en: Diseño Global Meridiano, AB Soft. Estudios: Academia de Telecomunicaciones de Odesa.",
+        "trayectoria": "Senior SDET at RingCentral. Lives in Torrent. Previously at: Diseño Global Meridiano, AB Soft. Studied at: Odesa Academy of Telecommunications.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -721,7 +721,7 @@
         "sector": "Singularu",
         "area": "",
         "rol": "Talent Acquisition Specialist",
-        "trayectoria": "Talent Acquisition Specialist en Singularu. Vive en Valencia. Antes en: Decathlon, NATUWA. Estudios: UPV.",
+        "trayectoria": "Talent Acquisition Specialist at Singularu. Lives in Valencia. Previously at: Decathlon, NATUWA. Studied at: UPV.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -771,7 +771,7 @@
         "sector": "Singularu",
         "area": "Datos",
         "rol": "Data Analyst",
-        "trayectoria": "Data Analyst en Singularu. Vive en Valencia. Antes en: Caixa Popular. Estudios: UPV.",
+        "trayectoria": "Data Analyst at Singularu. Lives in Valencia. Previously at: Caixa Popular. Studied at: UPV.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -818,7 +818,7 @@
         {
           "id": "R027-4",
           "category": "estudios",
-          "label": "Universidad de Valencia",
+          "label": "University of Valencia",
           "year": 2016,
           "visible": true,
           "source": "dataset"
@@ -834,7 +834,7 @@
         {
           "id": "R027-6",
           "category": "vivido",
-          "label": "Pekín",
+          "label": "Beijing",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -853,7 +853,7 @@
         "sector": "Singularu",
         "area": "",
         "rol": "VP of Procurement",
-        "trayectoria": "VP of Procurement en Singularu. Vive en Valencia. Antes en: anartxy, Mayland Research, Infortisa. Estudios: Universidad de Valencia, Beijing Technology and Business University.",
+        "trayectoria": "VP of Procurement at Singularu. Lives in Valencia. Previously at: anartxy, Mayland Research, Infortisa. Studied at: University of Valencia, Beijing Technology and Business University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -892,7 +892,7 @@
         {
           "id": "R031-3",
           "category": "estudios",
-          "label": "Universidad de Valencia",
+          "label": "University of Valencia",
           "year": 2019,
           "visible": true,
           "source": "dataset"
@@ -911,7 +911,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "Ecommerce & Marketplace",
-        "trayectoria": "Ecommerce & Marketplace en Singularu. Vive en Valencia. Antes en: SKLUM, Druni. Estudios: Universidad de Valencia.",
+        "trayectoria": "Ecommerce & Marketplace at Singularu. Lives in Valencia. Previously at: SKLUM, Druni. Studied at: University of Valencia.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -942,7 +942,7 @@
         {
           "id": "R036-2",
           "category": "estudios",
-          "label": "Universidad de Valencia",
+          "label": "University of Valencia",
           "year": 2011,
           "visible": true,
           "source": "dataset"
@@ -961,7 +961,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "Outbound Manager",
-        "trayectoria": "Outbound Manager en Singularu. Vive en Valencia. Antes en: THE-ARE. Estudios: Universidad de Valencia.",
+        "trayectoria": "Outbound Manager at Singularu. Lives in Valencia. Previously at: THE-ARE. Studied at: University of Valencia.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1000,7 +1000,7 @@
         {
           "id": "R037-3",
           "category": "estudios",
-          "label": "Universidad de Alicante",
+          "label": "University of Alicante",
           "year": 2018,
           "visible": true,
           "source": "dataset"
@@ -1019,7 +1019,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "CRM Manager",
-        "trayectoria": "CRM Manager en Singularu. Vive en Valencia. Antes en: Decathlon. Estudios: EDEM, Universidad de Alicante.",
+        "trayectoria": "CRM Manager at Singularu. Lives in Valencia. Previously at: Decathlon. Studied at: EDEM, University of Alicante.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1066,7 +1066,7 @@
         {
           "id": "R047-4",
           "category": "estudios",
-          "label": "Universidad de Valencia",
+          "label": "University of Valencia",
           "year": 2019,
           "visible": true,
           "source": "dataset"
@@ -1085,7 +1085,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "Marketplaces Trainee",
-        "trayectoria": "Marketplaces Trainee en Singularu. Vive en Valencia. Antes en: Lecoc Arquitectura, Vicky Foods. Estudios: ESIC, Universidad de Valencia.",
+        "trayectoria": "Marketplaces Trainee at Singularu. Lives in Valencia. Previously at: Lecoc Arquitectura, Vicky Foods. Studied at: ESIC, University of Valencia.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1140,7 +1140,7 @@
         {
           "id": "R051-5",
           "category": "vivido",
-          "label": "Nápoles",
+          "label": "Naples",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -1148,7 +1148,7 @@
         {
           "id": "R051-6",
           "category": "tema",
-          "label": "Diseño",
+          "label": "Design",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -1157,9 +1157,9 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Diseño",
+        "area": "Design",
         "rol": "UX/UI Designer",
-        "trayectoria": "UX/UI Designer en Singularu. Vive en Valencia. Antes en: UPV. Estudios: UPV, CEI, Accademia di Belle Arti di Napoli.",
+        "trayectoria": "UX/UI Designer at Singularu. Lives in Valencia. Previously at: UPV. Studied at: UPV, CEI, Accademia di Belle Arti di Napoli.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1198,7 +1198,7 @@
         {
           "id": "R077-3",
           "category": "tema",
-          "label": "Diseño",
+          "label": "Design",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -1207,9 +1207,9 @@
       "seed": true,
       "work": {
         "sector": "Singularu",
-        "area": "Diseño",
+        "area": "Design",
         "rol": "Graphic Design Specialist",
-        "trayectoria": "Graphic Design Specialist en Singularu. Vive en Valencia. Antes en: sin datos. Estudios: CEI, EHU.",
+        "trayectoria": "Graphic Design Specialist at Singularu. Lives in Valencia. Previously at: no data. Studied at: CEI, EHU.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1275,7 +1275,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "VP of Marketing",
-        "trayectoria": "VP of Marketing en Singularu. Vive en Valencia. Antes en: GLOWFILTER, ISTOBAL. Estudios: UPV, KSchool.",
+        "trayectoria": "VP of Marketing at Singularu. Lives in Valencia. Previously at: GLOWFILTER, ISTOBAL. Studied at: UPV, KSchool.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1349,7 +1349,7 @@
         "sector": "Singularu",
         "area": "Marketing",
         "rol": "Head of Marketing",
-        "trayectoria": "Head of Marketing en Singularu. Vive en Valencia. Antes en: Forward Media, Arena Media. Estudios: EOI.",
+        "trayectoria": "Head of Marketing at Singularu. Lives in Valencia. Previously at: Forward Media, Arena Media. Studied at: EOI.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1462,8 +1462,8 @@
       "work": {
         "sector": "Singularu",
         "area": "",
-        "rol": "Producer, comunicación y eventos",
-        "trayectoria": "Producer, comunicación y eventos en Singularu. Vive en Valencia. Antes en: Grupo Idex, Imedes, KULTO, Marquistas. Estudios: thePower, CEI, CESINE, Nottingham Trent University.",
+        "rol": "Producer, communications and events",
+        "trayectoria": "Producer, comunicación y eventos at Singularu. Lives in Valencia. Previously at: Grupo Idex, Imedes, KULTO, Marquistas. Studied at: thePower, CEI, CESINE, Nottingham Trent University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1561,7 +1561,7 @@
         "sector": "Singularu",
         "area": "",
         "rol": "Producer",
-        "trayectoria": "Producer en Singularu. Vive en Valencia. Antes en: Tempe Inditex, ScrapWorld, La Tropa Produce. Estudios: UNIR, Condé Nast College, Northeastern State University.",
+        "trayectoria": "Producer at Singularu. Lives in Valencia. Previously at: Tempe Inditex, ScrapWorld, La Tropa Produce. Studied at: UNIR, Condé Nast College, Northeastern State University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1600,7 +1600,7 @@
         {
           "id": "R151-3",
           "category": "estudios",
-          "label": "Universidad de Valencia",
+          "label": "University of Valencia",
           "year": 2012,
           "visible": true,
           "source": "dataset"
@@ -1616,7 +1616,7 @@
         {
           "id": "R151-5",
           "category": "vivido",
-          "label": "Londres",
+          "label": "London",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -1635,7 +1635,7 @@
         "sector": "Singularu",
         "area": "",
         "rol": "HR Business Partner",
-        "trayectoria": "HR Business Partner en Singularu. Vive en Valencia. Antes en: Druni, Pret A Manger. Estudios: Universidad de Valencia, CEF.",
+        "trayectoria": "HR Business Partner at Singularu. Lives in Valencia. Previously at: Druni, Pret A Manger. Studied at: University of Valencia, CEF.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1674,7 +1674,7 @@
         {
           "id": "R152-3",
           "category": "estudios",
-          "label": "Universidad de Alicante",
+          "label": "University of Alicante",
           "year": 2007,
           "visible": true,
           "source": "dataset"
@@ -1701,7 +1701,7 @@
         "sector": "Singularu",
         "area": "",
         "rol": "RSC Manager",
-        "trayectoria": "RSC Manager en Singularu. Vive en Valencia. Antes en: Adolfo Domínguez, Pull&Bear. Estudios: Universidad de Alicante, EDEM.",
+        "trayectoria": "RSC Manager at Singularu. Lives in Valencia. Previously at: Adolfo Domínguez, Pull&Bear. Studied at: University of Alicante, EDEM.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1775,7 +1775,7 @@
         "sector": "Singularu",
         "area": "",
         "rol": "VP of Finance",
-        "trayectoria": "VP of Finance en Singularu. Vive en Valencia. Antes en: Luckia, Altair, HGBS. Estudios: UPV.",
+        "trayectoria": "VP of Finance at Singularu. Lives in Valencia. Previously at: Luckia, Altair, HGBS. Studied at: UPV.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1814,7 +1814,7 @@
         {
           "id": "R171-3",
           "category": "estudios",
-          "label": "Universidad LETI de San Petersburgo",
+          "label": "LETI University of Saint Petersburg",
           "year": 2019,
           "visible": true,
           "source": "dataset"
@@ -1857,7 +1857,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "QA Engineer",
-        "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: DINS. Estudios: IU International, Universidad LETI de San Petersburgo, VOENMEH.",
+        "trayectoria": "QA Engineer at RingCentral. Lives in Valencia. Previously at: DINS. Studied at: IU International, LETI University of Saint Petersburg, VOENMEH.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1931,7 +1931,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Staff QA Engineer",
-        "trayectoria": "Staff QA Engineer en RingCentral. Vive en Valencia. Antes en: DINS, ARRIVAL. Estudios: Volga Region State University, Volzhsky University.",
+        "trayectoria": "Staff QA Engineer at RingCentral. Lives in Valencia. Previously at: DINS, ARRIVAL. Studied at: Volga Region State University, Volzhsky University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -1994,7 +1994,7 @@
         {
           "id": "R179-6",
           "category": "vivido",
-          "label": "Rostov del Don",
+          "label": "Rostov-on-Don",
           "year": null,
           "visible": true,
           "source": "dataset"
@@ -2013,7 +2013,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Lead QA Engineer",
-        "trayectoria": "Lead QA Engineer en RingCentral. Vive en Valencia. Antes en: Dell, i-Free, OTR. Estudios: Russian State Economic University.",
+        "trayectoria": "Lead QA Engineer at RingCentral. Lives in Valencia. Previously at: Dell, i-Free, OTR. Studied at: Russian State Economic University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2095,7 +2095,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "QA Engineer",
-        "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, Yandex, Testbirds. Estudios: Voronezh State University.",
+        "trayectoria": "QA Engineer at RingCentral. Lives in Valencia. Previously at: JettyCloud, DINS, Yandex, Testbirds. Studied at: Voronezh State University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2145,7 +2145,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "QA Engineer",
-        "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: AB Soft. Estudios: sin datos.",
+        "trayectoria": "QA Engineer at RingCentral. Lives in Valencia. Previously at: AB Soft. Studied at: sin datos.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2219,7 +2219,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "QA Engineer",
-        "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, Yandex. Estudios: sin datos.",
+        "trayectoria": "QA Engineer at RingCentral. Lives in Valencia. Previously at: JettyCloud, DINS, Yandex. Studied at: sin datos.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2293,7 +2293,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "QA Engineer",
-        "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: Diseño Global Meridiano, AB Soft. Estudios: Odesa National Pedagogical University, Kyiv National University of Culture and Art.",
+        "trayectoria": "QA Engineer at RingCentral. Lives in Valencia. Previously at: Diseño Global Meridiano, AB Soft. Studied at: Odesa National Pedagogical University, Kyiv National University of Culture and Art.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2340,7 +2340,7 @@
         {
           "id": "R014-4",
           "category": "estudios",
-          "label": "Politécnica de San Petersburgo",
+          "label": "Saint Petersburg Polytechnic",
           "year": 2017,
           "visible": true,
           "source": "dataset"
@@ -2375,7 +2375,7 @@
         "sector": "RingCentral",
         "area": "",
         "rol": "DevOps Engineer",
-        "trayectoria": "DevOps Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, GS Labs. Estudios: Politécnica de San Petersburgo.",
+        "trayectoria": "DevOps Engineer at RingCentral. Lives in Valencia. Previously at: JettyCloud, DINS, GS Labs. Studied at: Saint Petersburg Polytechnic.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2465,7 +2465,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Senior QA Engineer",
-        "trayectoria": "Senior QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, Yandex. Estudios: Saint Petersburg State University, Vytautas Magnus University.",
+        "trayectoria": "Senior QA Engineer at RingCentral. Lives in Valencia. Previously at: JettyCloud, DINS, Yandex. Studied at: Saint Petersburg State University, Vytautas Magnus University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2531,7 +2531,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Senior QA Engineer",
-        "trayectoria": "Senior QA Engineer en RingCentral. Vive en Campello. Antes en: Diseño Global Meridiano, AB Soft. Estudios: sin datos.",
+        "trayectoria": "Senior QA Engineer at RingCentral. Lives in Campello. Previously at: Diseño Global Meridiano, AB Soft. Studied at: sin datos.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2613,7 +2613,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Senior QA Engineer",
-        "trayectoria": "Senior QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, Yandex, Kontur. Estudios: Ural State Technical University.",
+        "trayectoria": "Senior QA Engineer at RingCentral. Lives in Valencia. Previously at: JettyCloud, Yandex, Kontur. Studied at: Ural State Technical University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2652,7 +2652,7 @@
         {
           "id": "R010-3",
           "category": "estudios",
-          "label": "Academia de Telecomunicaciones de Odesa",
+          "label": "Odesa Academy of Telecommunications",
           "year": 2004,
           "visible": true,
           "source": "dataset"
@@ -2679,7 +2679,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "QA Lead",
-        "trayectoria": "QA Lead en RingCentral. Vive en Valencia. Antes en: AB Soft, Lohika. Estudios: Academia de Telecomunicaciones de Odesa.",
+        "trayectoria": "QA Lead at RingCentral. Lives in Valencia. Previously at: AB Soft, Lohika. Studied at: Odesa Academy of Telecommunications.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2745,7 +2745,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "QA Engineer",
-        "trayectoria": "QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, GROTEM. Estudios: Saint Petersburg State University of Finance.",
+        "trayectoria": "QA Engineer at RingCentral. Lives in Valencia. Previously at: JettyCloud, GROTEM. Studied at: Saint Petersburg State University of Finance.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2827,7 +2827,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "QA Engineer",
-        "trayectoria": "QA Engineer en RingCentral. Vive en Alicante. Antes en: Diseño Global Meridiano, AB Soft, Nova Odesa TV. Estudios: Odesa National Polytechnic University.",
+        "trayectoria": "QA Engineer at RingCentral. Lives in Alicante. Previously at: Diseño Global Meridiano, AB Soft, Nova Odesa TV. Studied at: Odesa National Polytechnic University.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2901,7 +2901,7 @@
         "sector": "RingCentral",
         "area": "Testing",
         "rol": "Senior Performance QA Engineer",
-        "trayectoria": "Senior Performance QA Engineer en RingCentral. Vive en Valencia. Antes en: JettyCloud, DINS, Ecwid. Estudios: sin datos.",
+        "trayectoria": "Senior Performance QA Engineer at RingCentral. Lives in Valencia. Previously at: JettyCloud, DINS, Ecwid. Studied at: sin datos.",
         "busca": "",
         "contratando": "No",
         "puede_ayudar": ""
@@ -2924,7 +2924,7 @@
         {
           "id": "me-1",
           "category": "evento",
-          "label": "Final de la Champions en Madrid",
+          "label": "Champions League Final in Madrid",
           "year": 2019,
           "visible": true,
           "source": "usuario"
@@ -3014,7 +3014,7 @@
             "a": "pablo.herrero@example.com"
           },
           {
-            "q": "Perfil de LinkedIn (URL)",
+            "q": "LinkedIn profile (URL)",
             "a": "https://www.linkedin.com/in/pablo-herrero-demo"
           },
           {
@@ -3030,31 +3030,31 @@
             "a": "Madrid"
           },
           {
-            "q": "¿Cuál es tu rol principal?",
+            "q": "What's your main role?",
             "a": "Desarrollo (backend)"
           },
           {
-            "q": "Años de experiencia",
+            "q": "Years of experience",
             "a": "8-10"
           },
           {
-            "q": "¿Vienes con equipo?",
-            "a": "No, busco equipo"
+            "q": "Are you coming with a team?",
+            "a": "No, I'm looking for a team"
           },
           {
-            "q": "¿Qué te gustaría construir en el hackathon?",
-            "a": "Algo con agentes que ayude a organizar quedadas de deporte; llevo años montando salidas de trail con amigos por WhatsApp y es un caos."
+            "q": "What would you like to build at the hackathon?",
+            "a": "Something with agents that helps organize sports meetups; I've been organizing trail runs with friends on WhatsApp for years and it's chaos."
           },
           {
-            "q": "Cuéntanos algo de ti que no esté en tu LinkedIn",
-            "a": "Soy de Gijón, he corrido la Transvulcania dos veces y los domingos hago paella para quien se apunte."
+            "q": "Tell us something about you that isn't on your LinkedIn",
+            "a": "I'm from Gijón, I've run the Transvulcania twice and on Sundays I make paella for whoever shows up."
           },
           {
-            "q": "¿Has participado antes en algún hackathon?",
-            "a": "Sí, en HackUPC 2015 y en el de la Junction de Helsinki en 2018"
+            "q": "Have you taken part in a hackathon before?",
+            "a": "Yes, HackUPC 2015 and Junction in Helsinki in 2018"
           },
           {
-            "q": "Talla de camiseta",
+            "q": "T-shirt size",
             "a": "L"
           },
           {
@@ -3062,26 +3062,26 @@
             "a": "Ninguna"
           },
           {
-            "q": "¿Cómo te enteraste del evento?",
-            "a": "Por un amigo"
+            "q": "How did you hear about the event?",
+            "a": "Through a friend"
           }
         ],
         "linkedin": {
           "url": "https://www.linkedin.com/in/pablo-herrero-demo",
           "headline": "Backend engineer",
-          "location": "Madrid, Comunidad de Madrid",
+          "location": "Madrid, Community of Madrid",
           "education": [
             {
               "school": "UPV",
               "city": "Valencia",
-              "degree": "Grado en Ingeniería Informática",
+              "degree": "BSc in Computer Engineering",
               "from": 2010,
               "to": 2014
             },
             {
               "school": "EDEM",
               "city": "Valencia",
-              "degree": "Máster",
+              "degree": "Master's",
               "from": 2015,
               "to": 2016
             },
@@ -3109,7 +3109,7 @@
               "to": 2020
             },
             {
-              "title": "Becario de desarrollo",
+              "title": "Software development intern",
               "company": "Asturtec",
               "city": "Gijón",
               "from": 2014,
@@ -3119,14 +3119,14 @@
           "volunteering": [
             {
               "role": "Voluntario",
-              "org": "Maratón de Valencia",
+              "org": "Valencia Marathon",
               "year": 2022
             }
           ],
           "languages": [
-            "Español",
-            "Inglés",
-            "Finés (básico)"
+            "Spanish",
+            "English",
+            "Finnish (basic)"
           ]
         },
         "github": {
@@ -3135,15 +3135,15 @@
           "repos": [
             {
               "name": "trail-routes",
-              "description": "Rutas de trail por los Picos de Europa en GPX, con desnivel y fuentes de agua"
+              "description": "Trail routes in the Picos de Europa in GPX, with elevation and water sources"
             },
             {
               "name": "paella-calc",
-              "description": "Calculadora de raciones de paella según comensales"
+              "description": "Paella portion calculator by number of guests"
             },
             {
               "name": "quedadas-bot",
-              "description": "Bot de Telegram para organizar salidas a correr"
+              "description": "Telegram bot to organize runs"
             }
           ]
         }
@@ -3167,7 +3167,7 @@
             "a": "irene.valdes@example.com"
           },
           {
-            "q": "Perfil de LinkedIn (URL)",
+            "q": "LinkedIn profile (URL)",
             "a": "https://www.linkedin.com/in/irene-valdes-demo"
           },
           {
@@ -3183,31 +3183,31 @@
             "a": "Madrid"
           },
           {
-            "q": "¿Cuál es tu rol principal?",
-            "a": "Diseño de producto"
+            "q": "What's your main role?",
+            "a": "Product design"
           },
           {
-            "q": "Años de experiencia",
+            "q": "Years of experience",
             "a": "5-7"
           },
           {
-            "q": "¿Vienes con equipo?",
-            "a": "No, busco equipo"
+            "q": "Are you coming with a team?",
+            "a": "No, I'm looking for a team"
           },
           {
-            "q": "¿Qué te gustaría construir en el hackathon?",
-            "a": "Una app que te diga con quién compartir coche para ir a carreras de montaña."
+            "q": "What would you like to build at the hackathon?",
+            "a": "An app that tells you who to carpool with to mountain races."
           },
           {
-            "q": "Cuéntanos algo de ti que no esté en tu LinkedIn",
-            "a": "Soy de Oviedo y en 2019 corrí la Transvulcania; llegué destrozada pero volvería mañana."
+            "q": "Tell us something about you that isn't on your LinkedIn",
+            "a": "I'm from Oviedo and in 2019 I ran the Transvulcania; I finished wrecked but I'd do it again tomorrow."
           },
           {
-            "q": "¿Has participado antes en algún hackathon?",
-            "a": "Sí, en HackUPC 2015, mi primer hackathon"
+            "q": "Have you taken part in a hackathon before?",
+            "a": "Yes, HackUPC 2015, my first hackathon"
           },
           {
-            "q": "Talla de camiseta",
+            "q": "T-shirt size",
             "a": "S"
           },
           {
@@ -3215,19 +3215,19 @@
             "a": "Vegetariana"
           },
           {
-            "q": "¿Cómo te enteraste del evento?",
-            "a": "Por LinkedIn"
+            "q": "How did you hear about the event?",
+            "a": "On LinkedIn"
           }
         ],
         "linkedin": {
           "url": "https://www.linkedin.com/in/irene-valdes-demo",
           "headline": "Product designer",
-          "location": "Madrid, Comunidad de Madrid",
+          "location": "Madrid, Community of Madrid",
           "education": [
             {
               "school": "UPV",
               "city": "Valencia",
-              "degree": "Grado en Diseño Industrial",
+              "degree": "BSc in Industrial Design",
               "from": 2009,
               "to": 2014
             },
@@ -3248,7 +3248,7 @@
               "to": null
             },
             {
-              "title": "Diseñadora UX",
+              "title": "UX Designer",
               "company": "Ondaria",
               "city": "Valencia",
               "from": 2015,
@@ -3257,8 +3257,8 @@
           ],
           "volunteering": [],
           "languages": [
-            "Español",
-            "Inglés"
+            "Spanish",
+            "English"
           ]
         },
         "github": {
@@ -3267,11 +3267,11 @@
           "repos": [
             {
               "name": "carpool-montana",
-              "description": "Prototipo para compartir coche a carreras de trail"
+              "description": "Prototype for carpooling to trail races"
             },
             {
               "name": "sketches-picos",
-              "description": "Dibujos y mapas de rutas por los Picos de Europa"
+              "description": "Drawings and route maps of the Picos de Europa"
             }
           ]
         }

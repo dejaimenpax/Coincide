@@ -71,15 +71,15 @@ export interface EventInfo {
 }
 
 export const CATEGORIES: Record<Category, { emoji: string; title: string; verb: string }> = {
-  evento: { emoji: "🎟️", title: "Eventos", verb: "Estuvo en" },
-  origen: { emoji: "🏡", title: "Origen", verb: "Es de" },
-  vivido: { emoji: "🌍", title: "Ha vivido en", verb: "Vivió en" },
-  viaje: { emoji: "✈️", title: "Viajes", verb: "Viajó a" },
-  hobby: { emoji: "🎯", title: "Aficiones", verb: "Le gusta" },
-  estudios: { emoji: "🎓", title: "Estudios", verb: "" },
-  trabajo: { emoji: "🏢", title: "Ha trabajado en", verb: "Ha trabajado en" },
-  tema: { emoji: "💬", title: "Hablaría horas de", verb: "Hablaría horas de" },
-  otro: { emoji: "✨", title: "Curiosidades", verb: "" },
+  evento: { emoji: "🎟️", title: "Events", verb: "Went to" },
+  origen: { emoji: "🏡", title: "Hometown", verb: "From" },
+  vivido: { emoji: "🌍", title: "Has lived in", verb: "Lived in" },
+  viaje: { emoji: "✈️", title: "Trips", verb: "Traveled to" },
+  hobby: { emoji: "🎯", title: "Hobbies", verb: "Likes" },
+  estudios: { emoji: "🎓", title: "Studies", verb: "" },
+  trabajo: { emoji: "🏢", title: "Has worked at", verb: "Has worked at" },
+  tema: { emoji: "💬", title: "Could talk for hours about", verb: "Could talk for hours about" },
+  otro: { emoji: "✨", title: "Fun facts", verb: "" },
 };
 
 /** Lo que ve quien aún no se ha apuntado: recuentos de temas con 3 personas o más. */
