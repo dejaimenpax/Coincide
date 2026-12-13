@@ -71,7 +71,3 @@ El servidor importa de `src/lib`. Lo que use de ahí tiene que funcionar sin nav
 1. `npx tsc --noEmit` y `npm run build` sin errores.
 2. Prueba en el navegador lo que has tocado, en tamaño móvil y en los dos idiomas.
 3. Si has tocado la API, comprueba que no devuelve ningún campo de la regla 2.
-
-## Límites conocidos
-
-No hay inicio de sesión: la API se fía del id que recibe, así que notas y códigos no están protegidos. `db.json` se reescribe entero en cada cambio y no admite varios procesos. Sirve para la demo, no para gente real.
