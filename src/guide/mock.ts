@@ -3,8 +3,15 @@ import { local, type MatchesResponse } from "../api";
 import type { Attendee, Fact, Note } from "../lib/types";
 import { ME } from "./script";
 
-// En la demo guiada nada depende del micrófono, de otra persona ni de lo que tarde la IA: se sustituye lo justo
+// Mientras la demo se lleva con las flechas, nada depende del micrófono, de otra persona ni de lo que tarde la IA: se sustituye lo justo
 // dentro de los marcos. El resto (coincidencias, código, puntos, encuentros, organizador) es la app de verdad.
+// En cuanto alguien toca una pantalla, Claude y el micrófono también son los de verdad, hasta el siguiente paso.
+
+/** Lo último ha sido una mano de verdad y no la demo (sus clics no son `isTrusted`). Lo apaga cada paso. */
+const manual = () => !!(window.top as unknown as { guiaManual?: boolean }).guiaManual;
+/** Quien enseña la demo ha tocado el micro: lo que diga lo escuchan el dictado y Claude de verdad. */
+const voice = () => !!(window.top as unknown as { guiaVoice?: boolean }).guiaVoice;
+const VOICE = '[aria-label="Record a voice note"], [aria-label="Send voice note"], .ob-cancel';
 
 const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
@@ -17,9 +24,9 @@ function wednesday() {
 }
 
 const note = (): Note => ({
-  summary: "You talked about the Erasmus in Bologna, padel and a new project.",
-  topics: ["Erasmus in Bologna", "Padel", "A new project"],
-  steps: [{ id: "guia-1", text: "Send Gerardo your partner's contact", owner: "me", due: wednesday(), done: false }],
+  summary: "You talked about UPV, data analytics and a new project.",
+  topics: ["UPV", "Data analytics", "A new project"],
+  steps: [{ id: "guia-1", text: "Send Remedios your sales data", owner: "me", due: wednesday(), done: false }],
 });
 
 /** Respuestas de Claude ya escritas, a partir de lo que contesta de verdad a estas mismas frases. */
@@ -35,8 +42,8 @@ const CLAUDE: [RegExp, (body: { facts?: Fact[] }) => unknown][] = [
     ],
     skipped: [], closing: false, done: true, via: "guia",
   })],
-  [/\/debrief$/, () => ({ reply: "Bologna and padel sound like a good mix. I'll remind you on Wednesday to send Gerardo your partner's contact.", note: note(), done: true })],
-  [/\/icebreaker$/, () => ({ opener: "Hi Laura! We were both at Singularu in 2022. Which campaign from back then would you do again?", via: "guia" })],
+  [/\/debrief$/, () => ({ reply: "UPV and data analytics: good ground for a project. I'll remind you on Wednesday to send Remedios your sales data.", note: note(), done: true })],
+  [/\/icebreaker$/, () => ({ opener: "Hi Remedios! We both studied at UPV. How did you get into data analytics? I'd love a tip or two.", via: "guia" })],
 ];
 
 /** Dictado simulado: las palabras salen al ritmo de quien habla. Al enviar antes de tiempo, va la frase entera. */
@@ -80,15 +87,15 @@ export function installGuide() {
   document.documentElement.dataset.guia = "";
   const { section, as } = frame();
   if (as) become(as);
-  else Object.assign(local, { getAs: () => ME, ...(section === 0 && { inside: () => null }) }); // en el primer paso aún no se ha inscrito
+  else Object.assign(local, { getAs: () => ME });
   const real = window.fetch.bind(window);
   const get = async <T>(path: string): Promise<T> => (await real(path)).json();
 
   window.fetch = async (input, init) => {
     const path = String(input).split("?")[0], code = path.split("/")[3];
     const canned = CLAUDE.find(([re]) => re.test(path));
-    if (canned) { await wait(1300); return json(canned[1](JSON.parse(String(init?.body ?? "{}")))); }
-    if (path === "/api/labels") return real(input, { ...init, body: JSON.stringify({ labels: [] }) }); // sin traducir nada nuevo
+    if (canned && !manual() && !voice()) { await wait(1300); return json(canned[1](JSON.parse(String(init?.body ?? "{}")))); }
+    if (path === "/api/labels" && !manual() && !voice()) return real(input, { ...init, body: JSON.stringify({ labels: [] }) }); // sin traducir nada nuevo
     // Sergio no tiene inscripción de prueba como Pablo: lo que se sabe de él y con quién coincide salen de su perfil de verdad.
     if (path.endsWith(`/demo/${ME}/people`)) {
       const [m, { attendees }] = await Promise.all([get<MatchesResponse>(`/api/events/${code}/matches/${ME}`), get<{ attendees: Attendee[] }>(`/api/events/${code}`)]);
@@ -100,22 +107,39 @@ export function installGuide() {
         people: [...firsts, ...people.filter((p) => !firsts.includes(p))].slice(0, 3).map((p) => ({ id: p.id, name: p.name, photo: p.photo, reasons: p.common.slice(0, 2).map((c) => c.text) })),
       });
     }
-    if (path.endsWith(`/demo/${ME}/join`)) return json((await get<{ attendees: Attendee[] }>(`/api/events/${code}`)).attendees.find((a) => a.id === ME)!.facts.filter((f) => REGISTERED.includes(f.category)));
+    if (path.endsWith(`/demo/${ME}/join`)) {
+      const me = (await get<{ attendees: Attendee[] }>(`/api/events/${code}`)).attendees.find((a) => a.id === ME)!;
+      if (init?.method !== "POST") return json(me.facts.filter((f) => REGISTERED.includes(f.category)));
+      // Aceptar: lo que haya añadido charlando se guarda junto a lo que ya se sabía.
+      const added = ((JSON.parse(String(init.body)).facts ?? []) as Fact[]).filter((f) => !me.facts.some((x) => x.id === f.id));
+      Object.assign(window.top!, { guiaJoined: true });
+      if (!added.length) return json(me);
+      return real(`/api/events/${code}/attendees/${ME}`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: me.name, photo: me.photo, facts: [...me.facts, ...added] }) });
+    }
     // Recién inscrito: hasta que acepta no hay coincidencias.
-    if (section === 1 && path.endsWith(`/matches/${ME}`)) return json({ ...(await get<MatchesResponse>(path)), total: 0, people: [] });
+    if (section <= 1 && !(window.top as unknown as { guiaJoined?: boolean }).guiaJoined && path.endsWith(`/matches/${ME}`)) return json({ ...(await get<MatchesResponse>(path)), total: 0, people: [] });
     return real(input, init);
   };
 
   // Los dos móviles miran si hay novedades cada dos segundos: aquí, más a menudo, para que no se note la espera.
   const every = window.setInterval.bind(window);
   Object.assign(window, { setInterval: (f: () => void, ms: number) => every(f, ms === 2000 || ms === 2500 ? 500 : ms) });
-  Object.assign(window, { SpeechRecognition: FakeSpeech });
+  const Speech = (window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition;
+  // Un constructor que devuelve un objeto: `new` entrega ese objeto.
+  Object.assign(window, { SpeechRecognition: function () { return (manual() || voice()) && Speech ? new Speech() : new FakeSpeech(); } });
   // Abierto desde un móvil por la red local no hay https: ni micrófono, ni portapapeles, ni randomUUID.
   Object.defineProperty(window, "isSecureContext", { value: true, configurable: true });
   Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (s: string) => { await window.top?.navigator.clipboard?.writeText(s).catch(() => {}); } } });
-  // Sin foco dentro del marco: no sale el teclado del móvil y las teclas siguen moviendo la demo.
-  HTMLElement.prototype.focus = () => {};
+  // La demo no pone el foco dentro del marco: no sale el teclado del móvil y las teclas siguen moviéndola.
+  const focus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (o) { if (manual()) focus.call(this, o); };
+  // Tocar el micro no saca de la demo: es lo que se espera que se haga a mano.
+  const touched = (e: Event) => { if (e.isTrusted) Object.assign(window.top!, (e.target as Element).closest?.(VOICE) ? { guiaVoice: true } : { guiaManual: true }); };
+  window.addEventListener("pointerdown", touched, true);
   window.addEventListener("keydown", (e) => {
+    touched(e);
+    // Lo que se escribe en un campo es del campo; lo demás mueve la demo.
+    if ((e.target as Element).closest?.("input, textarea, select, [contenteditable]")) return;
     e.preventDefault(); e.stopImmediatePropagation();
     window.top?.dispatchEvent(new KeyboardEvent("keydown", { key: e.key, repeat: e.repeat }));
   }, true);

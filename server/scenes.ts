@@ -10,7 +10,7 @@ export interface Saved { scene: string; me: Attendee; meetings: Meeting[]; searc
 export interface SceneDb extends PeopleDb { saved?: Record<string, Saved> }
 
 // Personas de la sala de demo que salen en los escenarios.
-const LAURA = "R183", GERARDO = "R081", CLARA = "R056";
+const LAURA = "R183", GERARDO = "R081", CLARA = "R056", REMEDIOS = "R026";
 
 /** Escenarios para enseñar la demo (idea de la rama de Jaime). Solo tocan al perfil de demo. */
 export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (code: string) => Attendee | undefined, pub: (a: Attendee) => Attendee) {
@@ -61,6 +61,11 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
       summary: t("Hablasteis del Erasmus en Bolonia, de pádel y de un proyecto nuevo.", "You talked about the Erasmus in Bologna, padel and a new project."), topics: [t("Erasmus en Bolonia", "Erasmus in Bologna"), t("Pádel", "Padel")],
       steps: [step({ text: t("Mandarle a Gerardo el contacto de tu socio", "Send Gerardo your partner's contact"), owner: "me", due: today })],
     }, GERARDO);
+    // En la demo guiada se busca a Remedios: el recordatorio es lo que se acaba de acordar con ella.
+    const withRemedios = () => met(`${addDays(today, -1)}T12:00:00.000Z`, {
+      summary: t("Hablasteis de la UPV, de análisis de datos y de un proyecto nuevo.", "You talked about UPV, data analytics and a new project."), topics: ["UPV", t("Análisis de datos", "Data analytics")],
+      steps: [step({ text: t("Mandarle a Remedios vuestros datos de ventas", "Send Remedios your sales data"), owner: "me", due: today })],
+    }, REMEDIOS);
     const search = (from: string, to: string, status: Search["status"], messages: Search["messages"] = []): Search => ({ eventCode: code, from, to, at: now, status, messages });
 
     const SCENES: Record<string, () => { facts?: Attendee["facts"]; meetings?: Meeting[]; searches?: Search[] }> = {
@@ -76,6 +81,9 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
       recordatorio: () => ({ meetings: [yesterday()] }),
       "hablado-gerardo": () => ({ meetings: [met(now, undefined, GERARDO)] }),
       "recordatorio-gerardo": () => ({ meetings: [withGerardo()] }),
+      "dos-remedios": () => ({ searches: [search(id, REMEDIOS, "pending")] }),
+      "hablado-remedios": () => ({ meetings: [met(now, undefined, REMEDIOS)] }),
+      "recordatorio-remedios": () => ({ meetings: [withRemedios()] }),
       "otra-persona": () => ({ meetings: [yesterday()] }),
     };
     if (!Object.hasOwn(SCENES, scene)) return res.status(404).json({ error: t("No conozco ese escenario", "I don't know that scenario") });
@@ -83,7 +91,7 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
     freeGuest();
     const mine = db.attendees[i];
     (db.saved ??= {})[code] = saved ? { ...saved, scene } : { scene, me: mine, meetings: (db.meetings ?? []).filter(myMeeting), searches: (db.searches ?? []).filter(mySearch) };
-    const guest = scene === "dos" ? CLARA : scene === "dos-gerardo" ? GERARDO : null;
+    const guest = scene === "dos" ? CLARA : scene === "dos-gerardo" ? GERARDO : scene === "dos-remedios" ? REMEDIOS : null;
     db.saved[code].guest = guest ? structuredClone(db.attendees.find((a) => a.id === guest && a.eventCode === code)) : undefined;
     const { noFind: _, ...clean } = seed;
     put({ ...clean, pin: mine.pin, facts: s.facts ?? seed.facts }, s.meetings ?? [], s.searches ?? []);

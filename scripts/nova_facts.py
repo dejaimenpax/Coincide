@@ -80,6 +80,18 @@ CURATED = {
     "R057": [("viaje", "Camino de Santiago", 2021, "Lo hace por tramos con amigas de la carrera")],
 }
 
+# Aficiones, eventos y sitios inventados (source "sintetico") para que el perfil del presentador
+# coincida en vivo con gente variada: cruzan con DEMO_ME y con lo que añade por voz en la demo
+# (Berlín, pádel, Mad Cool). Fuera de Laura, Clara y Gerardo para no cambiar sus escenarios.
+SEMBRADO = {
+    "R026": [("evento", "Primavera Sound", 2024), ("hobby", "Surf", None)],
+    "R153": [("origen", "Argentina", None), ("hobby", "Escalada", None)],
+    "R132": [("evento", "Sanfermines", 2022), ("hobby", "Pádel", None)],
+    "R151": [("vivido", "Berlín", 2020), ("evento", "Mad Cool", 2026)],
+    "R005": [("evento", "Final de la Champions en Madrid", 2019)],
+    "R020": [("vivido", "Berlín", None), ("hobby", "Pádel", None)],
+}
+
 # Perfil del presentador para la demo (se puede editar desde la app o aquí).
 DEMO_ME = {
     "id": "demo-sergio",

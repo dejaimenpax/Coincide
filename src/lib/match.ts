@@ -160,6 +160,18 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
       break;
     }
   }
+  // Parecidos que encontró Claude al guardar el perfil (Primavera Sound ~ Mad Cool), solo si ese dato no coincidió tal cual.
+  for (const a of myFacts) {
+    if (!a.visible || !a.near?.length || out.some((m) => m.mine === a)) continue;
+    for (const n of a.near) {
+      const b = other.facts.find((f) => f.visible && !used.has(f.id) && f.category === n.category && normalize(f.label) === normalize(n.label));
+      if (!b) continue;
+      const goal = a.category === "busca" || a.category === "ofrece";
+      used.add(b.id);
+      out.push({ mine: a, theirs: b, score: goal ? 4 : 1, text: t(n.es, n.en).replaceAll("{nombre}", name), strong: goal });
+      break;
+    }
+  }
   return out.sort((x, y) => y.score - x.score);
 }
 

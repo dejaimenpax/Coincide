@@ -16,7 +16,7 @@ const scale = (size: number[], pair: boolean) => {
   return small() ? 1 : Math.min(1.15, (window.innerHeight - (wide ? 176 : pair ? 88 : 40)) / h, (window.innerWidth - (wide ? 96 : 420)) / (pair ? 2 * w : w));
 };
 
-/** Demo que se lleva sola: cada clic (o flecha, espacio, mando) hace el paso siguiente sobre la app de verdad. */
+/** Demo que se lleva sola: las pantallas se usan como la app; flecha, espacio o mando hacen el paso siguiente (en un móvil, cada toque). */
 export function Guide() {
   const [at, setAt] = useState({ section: 0, beat: 0 }); // beat: pasos ya hechos de la sección
   const [, resized] = useState(0);
@@ -32,6 +32,7 @@ export function Guide() {
   const work = useCallback(async (job: () => Promise<unknown>) => {
     if (run.current.busy) return;
     run.current.busy = true; setBusy(true); setError("");
+    Object.assign(window, { guiaManual: false }); // lo que viene lo hace la demo
     try { await job(); } catch (e) { console.error(e); setError("That step didn't run. Press R to restart this section."); }
     setTouch({});
     run.current.busy = false; setBusy(false);
@@ -43,9 +44,12 @@ export function Guide() {
     const s = SECTIONS[i];
     if (!(forward && s.keep)) {
       const { me } = await enterScene(CODE, s.scene);
-      local.setInside(me.id);
+      // En la primera sección aún no se ha inscrito: lo hace quien lleva la demo, con «Register».
+      if (i === 0) localStorage.removeItem("coincide:luma-inscrito"); else local.setInside(me.id);
+      Object.assign(window, { guiaJoined: false });
       setPlugin("luma", { ...getPlugin("luma"), active: true, block: true });
     }
+    Object.assign(window, { guiaVoice: false }); // la voz de verdad vale hasta cambiar de sección
     // El otro móvil necesita saber quién es antes de cargar.
     if (s.pair) Object.assign(window, { guiaOther: (await api.event(CODE)).attendees.find((a) => a.id === s.pair!.id) });
     const old = screens.flatMap((x) => [...x.current!.querySelectorAll("iframe")]);
@@ -62,7 +66,8 @@ export function Guide() {
     const frames = [mine.frame, ...(other ? [other.frame] : [])];
     try {
       await Promise.all([mine.stage.find(s.ready, undefined, 12000), other?.stage.find(s.pair!.ready, undefined, 12000)]);
-      await s.prep?.(mine.stage);
+      // Llegando con la flecha y con `enter`: empieza arriba de la página y baja sola hasta su sitio.
+      if (!(forward && s.enter)) await s.prep?.(mine.stage);
     } catch (e) { frames.forEach((f) => f.remove()); throw e; }
     frames.forEach((f) => f.classList.add("on"));
     stage.current = [mine.stage, other?.stage ?? mine.stage];
@@ -70,14 +75,23 @@ export function Guide() {
     move({ section: i, beat: 0 });
     await new Promise((ok) => setTimeout(ok, 260));
     old.forEach((f) => f.remove());
+    if (forward && s.enter) await s.enter(mine.stage);
+    if (forward && s.auto) { await s.beats[0](...stage.current); move({ section: i, beat: 1 }); }
   }, []);
 
-  const next = useCallback(() => work(async () => {
+  const next = useCallback(() => {
+    // La flecha sigue siempre el guion, aunque se haya tocado una pantalla (para darle el foco, por ejemplo).
+    return work(async () => {
     const { section, beat } = run.current.at, s = SECTIONS[section];
     if (!stage.current) return open(section);
-    if (beat < s.beats.length) { await s.beats[beat](...stage.current); move({ section, beat: beat + 1 }); }
+    if (beat < s.beats.length) {
+      const r = await s.beats[beat](...stage.current);
+      if (r === "next" && section < SECTIONS.length - 1) await open(section + 1, true);
+      else if (r !== false) move({ section, beat: beat + 1 });
+    }
     else if (section < SECTIONS.length - 1) { await s.leave?.(...stage.current).catch(() => {}); setTouch({}); await open(section + 1, true); }
-  }), [work, open]);
+    });
+  }, [work, open]);
   const go = useCallback((i: number) => work(() => open(Math.max(0, Math.min(SECTIONS.length - 1, i)))), [work, open]);
   /** Al principio de esta sección; si ya se está ahí, a la anterior. */
   const back = useCallback(() => go(run.current.at.section - (run.current.at.beat ? 0 : 1)), [go]);
@@ -112,7 +126,7 @@ export function Guide() {
   const size = desktop ? DESKTOP : PHONE, [W, H] = size, k = scale(size, !!pair);
   const total = SECTIONS.length, done = at.section === total - 1 && at.beat === SECTIONS[total - 1].beats.length;
   return (
-    <main className={`guide ${desktop ? "wide" : ""}`} onClick={next} aria-busy={busy}>
+    <main className={`guide ${desktop ? "wide" : ""}`} onClick={small() ? next : undefined} aria-busy={busy}>
       <div className="guide-side">
         <p>{at.section + 1} / {total}</p>
         <h1>{SECTIONS[at.section].title}</h1>

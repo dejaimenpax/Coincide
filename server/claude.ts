@@ -3,6 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import type { Category, Fact } from "../src/lib/types.ts";
 import { sys, t } from "./i18n.ts";
+import { normalize } from "../src/lib/match.ts";
 
 const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 
@@ -148,6 +149,63 @@ export async function matchToRoom(inputs: { category: Category; label: string }[
     console.error("matchToRoom", (e as Error).message);
     return none;
   }
+}
+
+const NEAR_OK: Record<string, Category[]> = {
+  origen: PLACE, vivido: PLACE, viaje: PLACE, evento: ["evento"], hobby: ["hobby", "tema"], tema: ["hobby", "tema"],
+  estudios: ["estudios"], busca: ["ofrece"], ofrece: ["busca"], // sin empresas: Claude no sabe el sector de casi ninguna
+};
+const NearSchema = z.object({ near: z.array(z.object({ i: z.number().int(), c: z.number().int(), es: z.string(), en: z.string() })) });
+const nearCache = new Map<string, Fact["near"][]>();
+
+/**
+ * Para cada dato de la persona, qué temas de la sala se le parecen sin ser lo mismo (Berlín ~ Múnich, Primavera Sound ~ Mad Cool,
+ * busca analítica ~ ofrece IA). Claude solo puede elegir candidatos de la lista. Sin clave o si falla, devuelve los facts como estaban.
+ */
+export async function addNear(facts: Fact[], room: Fact[]): Promise<Fact[]> {
+  const cands = [...new Map(room.map((f) => [`${f.category}/${f.label}`, { category: f.category, label: f.label }])).values()];
+  const mine = facts.map((f, i) => ({ i, f })).filter(({ f }) => f.visible && NEAR_OK[f.category]);
+  if (!claudeEnabled() || !mine.length) return facts;
+  const key = JSON.stringify([mine.map(({ i, f }) => [i, f.category, f.label, f.year]), cands]);
+  let near = nearCache.get(key);
+  if (!near) {
+    // A cada dato, solo los candidatos de su familia y que no sean idénticos.
+    const datos = mine.map(({ i, f }) => ({ i, categoria: f.category, label: f.label,
+      candidatos: cands.flatMap((c, k) => NEAR_OK[f.category].includes(c.category) && normalize(c.label) !== normalize(f.label) ? [{ c: k, categoria: c.category, label: c.label }] : []) }))
+      .filter((d) => d.candidatos.length);
+    try {
+      const res = await getClient().messages.parse({
+        model: MODEL, // con el rápido salían parecidos forzados (escalada ~ pádel "por el agarre")
+        max_tokens: 3000,
+        output_config: { effort: "low", format: zodOutputFormat(NearSchema) },
+        system: `Coincide junta a gente en un evento por lo que tiene en común. Los temas idénticos ya se emparejan solos; tú buscas PARECIDOS que alguien reconocería al momento como buena excusa para hablar.
+Cada dato trae sus candidatos de la sala. Elige hasta 3 por dato, solo si el parecido es evidente y concreto:
+- sitios: la misma ciudad con otro nombre no cuenta (ya se empareja); sí una ciudad y el país o la región donde está (Berlín y Alemania). Dos ciudades distintas NO, aunque estén cerca o compartan costa.
+- eventos: del mismo tipo exacto (dos festivales de música, dos maratones, dos finales de fútbol). Una fiesta popular no es un festival.
+- aficiones y temas: el mismo deporte en otra versión (pádel y tenis) o el mismo campo (marketing y marca y contenido).
+- estudios: universidades o escuelas de la misma ciudad.
+- busca/ofrece: lo que uno ofrece responde a lo que el otro busca (ofrecer marketing digital a quien busca marca y contenido; ofrecer inteligencia artificial a quien busca analítica de datos). Si son campos distintos, NO (marketing no sirve a quien busca inteligencia artificial). Prioriza estos: son lo más útil.
+Categorías: origen es de donde es, vivido donde vivió, viaje un sitio que ya visitó, evento uno al que ya fue; busca y ofrece son de hoy. No cambies los tiempos.
+Si dudas, no lo incluyas. Mejor dos parecidos claros que diez forzados.
+es: una frase en español de España, tuteando, de 8 a 16 palabras, que nombre los dos datos y por qué encajan. Usa {nombre} para la otra persona. Ejemplos: "Tú viviste en Berlín y {nombre} es de Alemania"; "Tú fuiste al Primavera Sound y {nombre} al Mad Cool: los dos sois de festivales"; "{nombre} busca marca y contenido, y tú sabes de marketing digital".
+en: la misma frase en inglés natural, también con {nombre}.`,
+        messages: [{ role: "user", content: JSON.stringify(datos) }],
+      }, { timeout: 15000, maxRetries: 1 });
+      near = facts.map(() => undefined);
+      for (const n of res.parsed_output?.near ?? []) {
+        const f = facts[n.i], c = cands[n.c];
+        // Nunca algo fuera de la lista, de otra familia de categorías o idéntico (eso ya lo emparejan las reglas).
+        if (!f || !c || !NEAR_OK[f.category]?.includes(c.category) || normalize(c.label) === normalize(f.label) || !n.es.includes("{nombre}")) continue;
+        if ((near[n.i] ??= []).length < 3) near[n.i]!.push({ category: c.category, label: c.label, es: n.es, en: n.en });
+      }
+      if (nearCache.size > 200) nearCache.clear();
+      nearCache.set(key, near);
+    } catch (e) {
+      console.error("addNear", (e as Error).message);
+      return facts;
+    }
+  }
+  return facts.map((f, i) => ({ ...f, near: near![i] }));
 }
 
 const ScoutSchema = z.object({ events: z.array(z.string()), areas: z.array(z.string()) });

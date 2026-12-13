@@ -11,10 +11,11 @@
 .guide-phones.two figcaption { display: block; margin-bottom: 18px; text-align: center; font-size: 17px; font-weight: 500; }
 .guide-phone { border-radius: 46px; box-shadow: 0 0 0 9px #111, 0 24px 60px rgba(0,0,0,.18); overflow: clip; background: #fff; }
 .guide-screen { position: relative; transform-origin: 0 0; overflow: clip; }
-/* Los clics son para avanzar: nunca llegan a la app. */
+/* En un móvil de verdad los toques avanzan; con ratón, dentro de la pantalla se usa la app (media query de abajo). */
 .guide-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; opacity: 0; transition: opacity .24s; }
 .guide-screen iframe.on { opacity: 1; }
-.guide-touch { position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(17,17,17,.2); border: 2px solid rgba(255,255,255,.85); box-shadow: 0 1px 8px rgba(0,0,0,.3); animation: guide-touch .34s cubic-bezier(.2,.8,.2,1) both; }
+@media (min-width: 601px) { .guide { cursor: default; } .guide-screen iframe.on { pointer-events: auto; } }
+.guide-touch { pointer-events: none; position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(17,17,17,.2); border: 2px solid rgba(255,255,255,.85); box-shadow: 0 1px 8px rgba(0,0,0,.3); animation: guide-touch .34s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes guide-touch { from { transform: scale(1.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .guide-bar { align-self: end; padding-bottom: 28px; cursor: default; }
 .guide-bar nav { display: flex; }

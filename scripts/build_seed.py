@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nova_facts import DEMO_ME, DEMO_REGISTRANT, DEMO_REGISTRANT_2, NOVA_FACTS  # noqa: E402
+from nova_facts import DEMO_ME, DEMO_REGISTRANT, DEMO_REGISTRANT_2, NOVA_FACTS, SEMBRADO  # noqa: E402
 
 KIT = Path(sys.argv[1] if len(sys.argv) > 1 else "../kit_hackathon_networking")
 OUT = Path(__file__).resolve().parent.parent / "server" / "data" / "seed.json"
@@ -38,9 +38,12 @@ for pid, p in zip(IDS, NOVA):
     facts = ([("busca", p["busca"], None), ("ofrece", p["ofrece"], None)]
              + [("trabajo", c, p["anos"].get(c, [None])[0]) for c in p["trabajos"]] + [("estudios", s, y) for s, y in p["estudios"]]
              + [("vivido", c, None) for c in p["vividos"]] + [("tema", p["tema"], None)])
-    facts = [{"id": f"{pid}-{k}", "category": c, "label": l, "year": y, "visible": True, "source": "sintetico" if c in ("busca", "ofrece") else "dataset",
+    facts = [f for f in facts if f[1]]
+    sembrado = len(facts)  # a partir de aquí, inventados
+    facts += SEMBRADO.get(pid, [])
+    facts = [{"id": f"{pid}-{k}", "category": c, "label": l, "year": y, "visible": True, "source": "sintetico" if c in ("busca", "ofrece") or k >= sembrado else "dataset",
               **({"until": p["anos"][l][1]} if c == "trabajo" and l in p["anos"] else {})}
-             for k, (c, l, y) in enumerate(f for f in facts if f[1])]
+             for k, (c, l, y) in enumerate(facts)]
     # Solo para el buscador por chat: nunca se envía a la app.
     work = {"sector": p["company"], "area": p["company"], "rol": p["role"],
             "trayectoria": f"{p['role']} en {p['company']}. Vive en {p['city']}. Antes en: {', '.join(c for c in p['trabajos'] if c != p['company']) or 'sin datos'}. Estudios: {', '.join(s for s, _ in p['estudios']) or 'sin datos'}.",
@@ -63,7 +66,7 @@ for reg in (DEMO_REGISTRANT, DEMO_REGISTRANT_2):
                       "facts": [], "registration": reg["registration"]})
 
 OUT.write_text(json.dumps({
-    "seedVersion": 18,
+    "seedVersion": 19,
     "events": {"nova-claude": {"code": "nova-claude", "name": "Claude x Nova Hackathon", "organizer": "Nova Talent",
                                "date": "11–13 dic 2026", "venue": "Oficina de Nova · Madrid", "city": "Madrid"}},
     "attendees": attendees,

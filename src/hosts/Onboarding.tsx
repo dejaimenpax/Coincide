@@ -28,19 +28,19 @@ const saved = (): State => {
 };
 
 // Lo que ya venía de la inscripción: al revisar solo se enseña lo demás.
-export const key = (f: Fact) => `${f.category}:${tag(f)}`;
+const key = (f: Fact) => `${f.category}:${tag(f)}`;
 const added = (s: State) => s.facts.filter((f) => !s.base?.includes(key(f)));
 
 // Lo cambiado charlando desde la tarjeta: vive en la pestaña hasta que acepta.
 const CARD = (id: string) => `coincide:tarjeta:${id}`;
-export const saveCardDraft = (id: string, d: { facts: Fact[]; linkedin: boolean; base?: string[] }) => sessionStorage.setItem(CARD(id), JSON.stringify(d));
-export const cardDraft = (id: string): { facts: Fact[]; linkedin: boolean; base?: string[] } | null => { try { return JSON.parse(sessionStorage.getItem(CARD(id)) ?? "null"); } catch { return null; } };
+export const saveCardDraft = (id: string, d: { facts: Fact[]; linkedin: boolean }) => sessionStorage.setItem(CARD(id), JSON.stringify(d));
+export const cardDraft = (id: string): { facts: Fact[]; linkedin: boolean } | null => { try { return JSON.parse(sessionStorage.getItem(CARD(id)) ?? "null"); } catch { return null; } };
 export const clearCardDraft = (id: string) => sessionStorage.removeItem(CARD(id));
 
 /** Entrar directo a charlar, sin repetir el permiso: ya lo dio en la tarjeta del evento. */
-export function startChat(first: string, facts: Fact[], linkedin: boolean, base = facts.map(key)) {
-  const content = t(`Hola, ${first}. Tu trabajo y tus estudios ya los tengo. Cuéntame lo que no sale ahí: dónde has vivido, una afición, un viaje o algo que sorprenda de ti. Si algo está mal, dímelo también.`, `Hi, ${first}. I already have your work and studies. Tell me what isn't there: where you've lived, a hobby, a trip or something surprising about you. If anything's wrong, tell me too.`);
-  sessionStorage.setItem(KEY, JSON.stringify({ ...EMPTY, step: "chat", facts, base, linkedin, card: true, msgs: [{ role: "assistant", fresh: true, content }] } satisfies State));
+export function startChat(first: string, facts: Fact[], linkedin: boolean) {
+  const content = t(`Hola, ${first}. Ya tengo lo de tu inscripción. Dime qué quieres cambiar, añadir o quitar, o cuéntame algo que no salga ahí: una afición, un viaje o algo que sorprenda de ti.`, `Hi, ${first}. I already have your registration. Tell me what to change, add or remove, or something that isn't in it: a hobby, a trip or something surprising about you.`);
+  sessionStorage.setItem(KEY, JSON.stringify({ ...EMPTY, step: "chat", facts, base: facts.map(key), linkedin, card: true, msgs: [{ role: "assistant", fresh: true, content }] } satisfies State));
   location.hash = "/luma/onboarding";
 }
 
@@ -87,7 +87,7 @@ export function Onboarding({ host }: { host: Host }) {
       {s.step === "permiso" && <Consent host={host} me={me} s={s} patch={patch} onAccept={start} />}
       {s.step === "borrador" && <Draft host={host} me={me} s={s} patch={patch} onMore={chat} />}
       {s.step === "chat" && (
-        <TalkChat msgs={s.msgs} setMsgs={(f) => setS((x) => ({ ...x, msgs: f(x.msgs) }))} canFinish={s.facts.length > 0} endLabel={s.card ? t("Confirmar y revisar", "Confirm and review") : t("Ver mi perfil", "See my profile")}
+        <TalkChat msgs={s.msgs} setMsgs={(f) => setS((x) => ({ ...x, msgs: f(x.msgs) }))} canFinish={s.facts.length > 0} endLabel={s.card ? t("Volver y revisar", "Back to review") : t("Ver mi perfil", "See my profile")}
           ask={(history) => api.onboard(CODE, { name: me.name, history, facts: s.facts, skipped: s.skipped, off: offFacets(s.share) })} canSkip
           onReply={(r) => {
             const had = new Set(s.facts.map((f) => f.id));
@@ -99,7 +99,7 @@ export function Onboarding({ host }: { host: Host }) {
           right={<button onClick={() => setS(EMPTY)}>{t("Reiniciar", "Restart")}</button>}
           // Si la charla no ha añadido nada a lo de la inscripción, no hay nada que revisar.
           onFinish={() => {
-            if (s.card) { saveCardDraft(me.id, { facts: s.facts, linkedin: !!s.linkedin, base: s.base }); sessionStorage.removeItem(KEY); location.hash = `#/${host.id}`; return; }
+            if (s.card) { saveCardDraft(me.id, { facts: s.facts, linkedin: !!s.linkedin }); sessionStorage.removeItem(KEY); location.hash = `#/${host.id}`; return; }
             if (s.base?.length && !added(s).length) saveProfile(host, me, s).catch(() => patch({ step: "resumen" }));
             else patch({ step: "resumen" });
           }} />

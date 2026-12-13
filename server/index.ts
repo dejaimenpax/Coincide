@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { rankAttendees } from "../src/lib/match.ts";
 import type { Attendee, EventInfo, Fact, Meeting, Search } from "../src/lib/types.ts";
-import { claudeEnabled, extractFacts, icebreaker } from "./claude.ts";
+import { addNear, claudeEnabled, extractFacts, icebreaker } from "./claude.ts";
 import { ask, type AskTurn } from "./ask.ts";
 import { onboard, type OnboardTurn } from "./onboard.ts";
 import { findRoutes } from "./find.ts";
@@ -49,7 +49,23 @@ translate([...collect(db), ...collect(JSON.parse(fs.readFileSync(path.join(here,
 // Nunca enviamos facts ocultos a otros asistentes.
 const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, shareLinkedin: _s, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
 
-const seedMe = (code: string) => (JSON.parse(fs.readFileSync(SEED, "utf8")) as Db).attendees.find((a) => a.demoMe && a.eventCode === code);
+// Los parecidos de cada perfil los busca Claude con lo que hay en la sala (ver addNear).
+const roomFacts = (me: Attendee) => db.attendees.filter((a) => a.eventCode === me.eventCode && a.id !== me.id).flatMap((a) => a.facts.filter((f) => f.visible));
+const withNear = async (me: Attendee): Promise<Attendee> => ({ ...me, facts: await addNear(me.facts, roomFacts(me)) });
+
+// Parecidos del perfil de demo tal como viene en seed.json, para que los escenarios y "restaurar" no los pierdan.
+const demoNear = new Map<string, Fact[]>();
+const seedMe = (code: string) => {
+  const me = (JSON.parse(fs.readFileSync(SEED, "utf8")) as Db).attendees.find((a) => a.demoMe && a.eventCode === code);
+  return me && demoNear.has(code) ? { ...me, facts: demoNear.get(code)! } : me;
+};
+// Al arrancar, en segundo plano: calcular los parecidos del perfil de demo (si aún tiene los datos de seed.json, también en la base).
+for (const me of db.attendees.filter((a) => a.demoMe))
+  withNear(seedMe(me.eventCode)!).then((n) => {
+    demoNear.set(me.eventCode, n.facts);
+    const i = db.attendees.findIndex((a) => a.id === me.id && a.eventCode === me.eventCode);
+    if (i >= 0 && JSON.stringify(db.attendees[i].facts.map((f) => f.label)) === JSON.stringify(n.facts.map((f) => f.label))) { db.attendees[i] = { ...db.attendees[i], facts: n.facts }; save(); }
+  });
 
 const app = express();
 app.use(express.json({ limit: "4mb" }));
@@ -101,15 +117,16 @@ app.post("/api/events", (req, res) => {
 });
 
 // Crear o actualizar mi perfil en un evento
-app.put("/api/events/:code/attendees{/:id}", (req, res) => {
+app.put("/api/events/:code/attendees{/:id}", async (req, res) => {
   const ev = db.events[req.params.code];
   if (!ev) return res.status(404).json({ error: t("Evento no encontrado", "Event not found") });
   const { name, photo, facts, consent, noFind, shareLinkedin } = req.body as { name: string; photo: string; facts: Fact[]; noFind?: boolean; shareLinkedin?: boolean; consent?: Attendee["consent"] };
   if (!name?.trim()) return res.status(400).json({ error: t("Falta el nombre", "Name is missing") });
   const id = req.params.id ?? randomUUID();
   const i = db.attendees.findIndex((a) => a.id === id && a.eventCode === ev.code);
-  const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }), ...(typeof noFind === "boolean" && { noFind }), ...(typeof shareLinkedin === "boolean" && { shareLinkedin }) };
-  if (i >= 0) db.attendees[i] = me; else db.attendees.push(me);
+  const me: Attendee = await withNear({ ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }), ...(typeof noFind === "boolean" && { noFind }), ...(typeof shareLinkedin === "boolean" && { shareLinkedin }) });
+  const k = db.attendees.findIndex((a) => a.id === id && a.eventCode === ev.code); // puede haber cambiado mientras pensaba Claude
+  if (k >= 0) db.attendees[k] = me; else db.attendees.push(me);
   save();
   res.json(me);
 });

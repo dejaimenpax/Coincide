@@ -11,14 +11,20 @@ export class Stage {
     return page?.querySelector(".lu-panel") ? [panel] : [page];
   }
 
+  /** Lo que se ve ahora mismo, sin esperar. */
+  has(selector: string, text?: RegExp): HTMLElement | undefined {
+    if (!this.frame.isConnected) return;
+    for (const doc of this.docs()) {
+      const el = [...(doc?.querySelectorAll<HTMLElement>(selector) ?? [])]
+        .find((e) => e.getClientRects().length && !(e as HTMLButtonElement).disabled && (!text || text.test((e.textContent ?? "").trim())));
+      if (el) return el;
+    }
+  }
+
   async find(selector: string, text?: RegExp, ms = 8000): Promise<HTMLElement> {
-    for (const end = Date.now() + ms; Date.now() < end; await wait(50)) {
-      if (!this.frame.isConnected) break;
-      for (const doc of this.docs()) {
-        const el = [...(doc?.querySelectorAll<HTMLElement>(selector) ?? [])]
-          .find((e) => e.getClientRects().length && !(e as HTMLButtonElement).disabled && (!text || text.test((e.textContent ?? "").trim())));
-        if (el) return el;
-      }
+    for (const end = Date.now() + ms; Date.now() < end && this.frame.isConnected; await wait(50)) {
+      const el = this.has(selector, text);
+      if (el) return el;
     }
     throw new Error(`Not on screen: ${selector} ${text ?? ""}`);
   }

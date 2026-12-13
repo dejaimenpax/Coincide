@@ -15,6 +15,8 @@ export interface Fact {
   source?: "usuario" | "claude" | "dataset" | "sintetico";
   /** De dónde salió un dato del borrador: "Inscripción", "LinkedIn", "GitHub" o "prueba". */
   from?: string;
+  /** Temas parecidos de la sala que encontró Claude (Berlín ~ Múnich). "{nombre}" se cambia por el de la otra persona. */
+  near?: { category: Category; label: string; es: string; en: string }[];
 }
 
 export interface Attendee {

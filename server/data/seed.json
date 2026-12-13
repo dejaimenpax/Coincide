@@ -1,5 +1,5 @@
 {
-  "seedVersion": 18,
+  "seedVersion": 19,
   "events": {
     "nova-claude": {
       "code": "nova-claude",
@@ -471,6 +471,14 @@
           "year": null,
           "visible": true,
           "source": "dataset"
+        },
+        {
+          "id": "R005-10",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
         }
       ],
       "seed": true,
@@ -621,6 +629,22 @@
           "year": null,
           "visible": true,
           "source": "dataset"
+        },
+        {
+          "id": "R020-6",
+          "category": "vivido",
+          "label": "Berlín",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R020-7",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
         }
       ],
       "seed": true,
@@ -950,6 +974,22 @@
           "year": null,
           "visible": true,
           "source": "dataset"
+        },
+        {
+          "id": "R026-6",
+          "category": "evento",
+          "label": "Primavera Sound",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R026-7",
+          "category": "hobby",
+          "label": "Surf",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
         }
       ],
       "seed": true,
@@ -1798,6 +1838,22 @@
           "year": null,
           "visible": true,
           "source": "dataset"
+        },
+        {
+          "id": "R132-13",
+          "category": "evento",
+          "label": "Sanfermines",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R132-14",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
         }
       ],
       "seed": true,
@@ -1989,6 +2045,22 @@
           "year": null,
           "visible": true,
           "source": "dataset"
+        },
+        {
+          "id": "R151-8",
+          "category": "vivido",
+          "label": "Berlín",
+          "year": 2020,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R151-9",
+          "category": "evento",
+          "label": "Mad Cool",
+          "year": 2026,
+          "visible": true,
+          "source": "sintetico"
         }
       ],
       "seed": true,
@@ -2147,6 +2219,22 @@
           "year": null,
           "visible": true,
           "source": "dataset"
+        },
+        {
+          "id": "R153-8",
+          "category": "origen",
+          "label": "Argentina",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R153-9",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
         }
       ],
       "seed": true,
