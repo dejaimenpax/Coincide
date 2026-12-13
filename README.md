@@ -1,16 +1,55 @@
 # Coincide
 
-**Lo que tenéis en común, antes de saludar.**
+**La gente va a eventos a conocer a alguien y se vuelve a casa sin haber hablado con casi nadie. Coincide le dice a cada asistente con quién tiene algo en común, le ayuda a encontrarlo en la sala y hace que lo que acuerden no se quede en nada.**
 
-Coincide le dice a cada asistente de un evento con quién tiene algo en común y por qué, le ayuda a encontrarlo en la sala y le recuerda en qué quedaron. Va dentro de la página del evento (Luma, Eventbrite o Meetup) y nunca enseña el cargo de nadie.
+> «Hablas un rato con alguien y luego se pierde.»
+> Una de las 200 respuestas de la encuesta de networking de Nova
 
-Prototipo del hackathon Claude Community × Nova, *Reinventing Networking in the AI Era* (Madrid, 11-13 de diciembre de 2026).
+## El problema
 
-> **In English:** Coincide shows each event attendee who they have something in common with and why, helps them find each other in the room, and reminds them what they agreed on. It lives inside the event page and never shows job titles. The app runs in English by default, with a switch to Spanish.
+El networking falla en tres momentos, y los datos de Nova lo enseñan:
 
-| La sala | Alguien te busca | Después de hablar |
+- **Antes:** no sabes quién va ni si encajas. Una persona pide «que hubiera otra persona nueva como yo para no ir sola».
+- **Durante:** cuesta acercarse. 63 de 200 se sienten incómodas haciendo networking, y otra lo resume como «un desfile de tarjetas».
+- **Después:** el contacto se enfría. De 121 relaciones que empezaron en un evento o una comunidad del sector, 85 llevan más de seis meses sin hablar.
+
+<sub>Fuente: kit de datos de Nova para el hackathon. Son respuestas simuladas a partir de trayectorias reales, así que orientan, pero no demuestran.</sub>
+
+## Qué hace Coincide
+
+**Antes del evento**, al inscribirte, hablas un par de minutos con Claude: dónde has vivido, qué te gusta, en qué buscas ayuda y en qué puedes ayudar. Revisas lo que ha entendido, quitas lo que quieras y ves con quién coincides y por qué: «Coincidisteis en Singularu», «Puede ayudarte con analítica de datos».
+
+**Durante**, avisas a quien quieras conocer. Si acepta, os decís dónde estáis y os encontráis. Si no le apetece, no te enteras. Al terminar, confirmáis que habéis hablado con un código de cuatro cifras. Lo que cuenta es la conversación, no el match.
+
+**Después**, le cuentas a Claude de qué hablasteis. Apunta en qué habéis quedado, quién lo hace y para cuándo, y os lo recuerda a los dos.
+
+Nunca enseñamos el cargo de nadie. Queremos que la conversación empiece por lo que tenéis en común, no por quién es más importante.
+
+| Con quién coincides | Alguien te busca | En qué quedasteis |
 |---|---|---|
 | ![Lista de asistentes ordenada por lo que tienes en común con cada uno](docs/sala.jpg) | ![Aviso a pantalla completa: Clara te está buscando](docs/te-buscan.jpg) | ![Perfil con puntos, código y recordatorios](docs/perfil.jpg) |
+
+## Por qué ahora, con IA
+
+La IA está llenando los buzones de mensajes: en la encuesta, 91 de 200 ya reciben a menudo mensajes que parecen escritos por una máquina. Coincide la usa para lo contrario, para que dos personas hablen cara a cara.
+
+Un formulario no saca que hiciste un Erasmus en Bolonia o que escalas los domingos. Una charla sí. Claude escucha, pregunta lo que falta y convierte lo que cuentas en motivos para saludar a alguien. También te propone cómo empezar y, al acabar, ordena lo que habéis acordado.
+
+## Quién paga
+
+**Quien organiza el evento.** Para los asistentes es gratis: la mitad de los encuestados (100 de 200) no pagaría por una herramienta así. Quien organiza se lleva:
+
+- **Pruebas de que su evento funciona:** cuánta gente ha conocido a alguien, en cuántos encuentros les sirvió a los dos y un resumen listo para patrocinadores.
+- **Una sala que se mueve sola:** el mapa de grupos y cuánta gente falta por hablar con alguien.
+- **Posibles asistentes para invitar:** perfiles que encajan con su evento, elegidos por su sector y los eventos a los que han ido.
+
+Funciona dentro de la página del evento, así que nadie tiene que descargar otra app.
+
+![Panel de quien organiza, con los resultados y el mapa de la sala](docs/organizador.jpg)
+
+> **In English:** people go to events to meet someone and leave having talked to almost nobody. Coincide shows each attendee who they have something in common with and why, helps them find each other in the room, and reminds both what they agreed on. Claude turns a short chat into reasons to say hi, and into next steps afterwards. Organizers pay; attendees don't. The app runs in English by default.
+
+Prototipo del hackathon Claude Community × Nova, *Reinventing Networking in the AI Era* (Madrid, 11-13 de diciembre de 2026).
 
 ## Arrancar
 
@@ -33,19 +72,7 @@ Para que las charlas las lleve Claude, copia `.env.example` a `.env` y pon tu `A
 
 Para empezar de cero, pulsa «Reiniciar demo» en la página de Luma.
 
-## Cómo funciona
-
-1. **Cuentas algo de ti.** Charlas con Claude por texto o voz. Saca datos concretos (dónde has vivido, qué te gusta, en qué puedes ayudar) y tú decides cuáles se ven.
-2. **Ves con quién coincides.** Primero van quienes se pueden ayudar entre sí y lo que comparte poca gente. Cada coincidencia lleva su motivo.
-3. **Os encontráis.** Avisas a esa persona. Si acepta, os decís dónde estáis. Si no, no te enteras.
-4. **Confirmáis que habéis hablado.** Cada uno tiene un código de cuatro cifras. Meter el de la otra persona suma puntos a los dos.
-5. **No se queda en nada.** Le cuentas a Claude de qué hablasteis, apunta en qué habéis quedado y os lo recuerda a los dos el día que toca.
-
-Quien organiza lo activa con un botón. De su sala ve recuentos, nunca quién ha hablado con quién:
-
-![Panel de quien organiza, con el mapa de la sala](docs/organizador.jpg)
-
-## Qué hace Claude
+## Dónde está Claude en el código
 
 | Momento | Qué hace | Código |
 |---|---|---|
@@ -64,6 +91,7 @@ Las respuestas llegan con un esquema fijo (salidas estructuradas con Zod). Las c
 - Nadie ve nada de ti hasta que lo revisas y lo aceptas. Cada dato se puede ocultar o borrar.
 - Antes de apuntarse solo hay recuentos, y ningún tema con menos de tres personas.
 - Quien organiza no ve quién ha hablado con quién, ni las notas.
+- Los perfiles recomendados para invitar son inventados. Con gente real, solo saldría quien haya aceptado recibir invitaciones; ese permiso aún no está hecho.
 
 ## Qué es real y qué es de demo
 
