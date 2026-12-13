@@ -100,6 +100,13 @@ Answers come back with a fixed schema (structured outputs with Zod). Claude does
 - The organizer doesn't see who talked to whom, or the notes.
 - The recommended profiles to invite are made up. With real people, only those who agreed to receive invitations would appear; that permission isn't built yet.
 
+## Branches
+
+- **`main`**: the version we submit. It brings together the work of the whole team.
+- **`demo-guiada`**: the guided demo we use on stage, at [`#/guia`](http://localhost:5173/#/guia). One click per step, on one phone, with two phones for the meeting and the organizer on desktop. Claude's replies, the microphone and the other person are scripted so the demo doesn't depend on the network; the rest is the real app. Use the arrow keys to move, `1`–`8` to jump to a step and `R` to replay it.
+
+The earlier working branches of each team member were folded into `main` and removed. They're kept as tags `archivo/<branch>` (`sergio`, `jaime`, `ernesto2604`, `ecbc-zonas`, `ecbc-foco`, `ecbc-backup-pre-sync`), and the ideas we discarded as `backup/jaime-*`.
+
 ## What's real and what's demo
 
 - **Real:** the match calculation, the chats with Claude, the searches, the codes, the messages and the reminders.
