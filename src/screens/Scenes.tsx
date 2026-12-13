@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { api, local } from "../api";
 import { Chevron, Logo, Nav } from "../components/ui";
 import { CODE, HOSTS, HOST_IDS, type HostId } from "../hosts/hosts";
-import { setDemoDay } from "../lib/day";
 import { t } from "../lib/i18n";
 import { getPlugin, setPlugin } from "../lib/plugin";
+import { enterScene } from "../lib/scene";
 
 /** to: lo que se abre detrás de #/{plataforma}. "ver/…" abre el panel de Coincide en esa pantalla. */
 const SCENES: { title: string; rows: { id: string; to: string; t: string; s: string }[] }[] = [
@@ -42,12 +42,7 @@ export function Scenes() {
   async function enter(id: string, to?: string) {
     setBusy(id); setError("");
     try {
-      setDemoDay(null);
-      const r = await api.enterScene(CODE, id);
-      // Los chats a medias son de la situación anterior.
-      Object.keys(sessionStorage).filter((k) => k.startsWith("coincide:")).forEach((k) => sessionStorage.removeItem(k));
-      if (id === "mio") local.unstash(CODE, r.me);
-      else { local.stash(CODE); local.setMe(CODE, r.me); }
+      const r = await enterScene(CODE, id);
       if (to !== "/antes") local.setInside(r.me.id);
       setActive(r.active);
       if (id !== "mio") plug(true);
@@ -86,6 +81,10 @@ export function Scenes() {
 
       <div className="segmented" role="group" aria-label={t("Plataforma", "Platform")}>
         {HOST_IDS.map((h) => <button key={h} className={h === host ? "on" : ""} aria-pressed={h === host} onClick={() => setHost(h)}>{HOSTS[h].name}</button>)}
+      </div>
+
+      <div className="scenes">
+        <button onClick={() => { location.hash = "/guia"; }}><span><b>{t("Demo guiada", "Guided demo")}</b><small>{t("En un móvil y en inglés. Cada clic hace el paso siguiente, sin nadie más.", "On a phone screen. Each click does the next step, with no one else needed.")}</small></span><Chevron /></button>
       </div>
 
       {SCENES.map((g) => (

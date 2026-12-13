@@ -19,6 +19,9 @@ import { Organizer } from "./hosts/Organizer";
 import { Onboarding } from "./hosts/Onboarding";
 import { LangSwitch } from "./components/ui";
 import { loadLabels } from "./lib/labels";
+import { Guide } from "./guide/Guide";
+import { guided } from "./guide/guided";
+import { installGuide } from "./guide/mock";
 
 const EVENT_PAGE = { luma: LumaEvent, eventbrite: EventbriteEvent, meetup: MeetupEvent };
 
@@ -45,6 +48,7 @@ function App() {
     return <Page />;
   }
   if (route === "/demo") return <Scenes />;
+  if (route === "/guia") return <Guide />;
   const m = route.match(/^\/e\/([\w-]+)(?:\/([\w-]+))?(?:\/([\w-]+))?/);
   if (!m) return <div className="app"><Landing /></div>;
   const [, code, sub, id] = m;
@@ -59,8 +63,10 @@ function App() {
 // Las páginas de plataforma llevan el selector en su cabecera; el panel incrustado, ninguno.
 function Root() {
   const [, hostId] = useHash().split("/");
-  return <><App />{!isHost(embed) && !isHost(hostId) && <LangSwitch />}</>;
+  return <><App />{!isHost(embed) && !isHost(hostId) && hostId !== "guia" && <LangSwitch />}</>;
 }
+
+if (window !== window.top && guided()) installGuide();
 
 const embed = new URLSearchParams(location.search).get("embed");
 if (isHost(embed)) {
