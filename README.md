@@ -23,13 +23,12 @@ Sin clave de Claude todo funciona con reglas simples. Con clave, Claude (`claude
 - `src/screens/EventScreen.tsx`: lista de asistentes ordenada por coincidencias, ficha de cada persona y sugerencia para saludar.
 - `src/lib/match.ts`: el matching. Mismo evento y mismo año pesa más ("Los dos estuvisteis en el Mutua Madrid Open 2022"); también cruza origen, sitios vividos y viajes.
 - `server/`: API Express con almacenamiento en `server/data/db.json` (se crea a partir de `seed.json`). `POST /api/reset-demo` lo devuelve al estado inicial.
-- `scripts/build_seed.py`: genera 36 asistentes de demo a partir del kit de Nova (`npm run seed`).
 
 ## Datos de demo
 
-37 personas del kit de Nova. Sus facts de origen, sitios donde vivieron y algunas aficiones están sacados de su trayectoria, cambios recientes, respuestas e historial (`scripts/nova_facts.py`, marcados como `dataset`). El kit no trae eventos concretos, así que **los eventos y parte de las aficiones son sintéticos** (`sintetico`). Las fotos son de randomuser.me.
+37 personas del kit de Nova. Sus facts de origen, sitios donde vivieron y algunas aficiones están sacados de su trayectoria, cambios recientes, respuestas e historial (marcados como `dataset`). El kit no trae eventos concretos, así que **los eventos y parte de las aficiones son sintéticos** (`sintetico`). Las fotos son de randomuser.me.
 
-La demo entra directamente con el perfil del presentador (`DEMO_ME` en `scripts/nova_facts.py`). Tras cambiar los datos, `npm run seed` y sube `seedVersion` en `build_seed.py` para que el servidor recargue.
+La demo entra directamente con el perfil del presentador (`demoMe` en `server/data/seed.json`). Tras cambiar los datos, sube `seedVersion` en ese mismo archivo para que el servidor recargue.
 
 ## Coincide headless: Luma, Eventbrite y Meetup
 

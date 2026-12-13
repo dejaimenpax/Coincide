@@ -16,7 +16,6 @@ npm run dev                             # API en :8787 y web en :5173
 npx tsc --noEmit                        # tipos
 npm run build                           # compila la web en dist/
 npx tsx --test server/scout.test.ts     # los únicos tests que hay
-npm run seed                            # regenera seed.json; necesita ../kit_hackathon_networking
 ```
 
 - `.env` es opcional (ver `.env.example`). Sin `ANTHROPIC_API_KEY` casi todo funciona con reglas simples.
@@ -40,8 +39,7 @@ server/
   find.ts          Buscar a alguien en la sala
   scenes.ts        Escenarios para enseñar la demo
   insights.ts      Recuentos para quien organiza
-  data/            seed.json (demo, generado), labels-en.json (traducciones); db.json es local y no se sube
-scripts/           Generan los datos de demo
+  data/            seed.json (datos de demo), labels-en.json (traducciones); db.json es local y no se sube
 ```
 
 El servidor importa de `src/lib`. Lo que use de ahí tiene que funcionar sin navegador, y sus imports van con extensión `.ts` (los de solo tipos, no hace falta).
@@ -62,7 +60,7 @@ El servidor importa de `src/lib`. Lo que use de ahí tiene que funcionar sin nav
 ## Datos de demo
 
 - Evento `nova-claude`, con 43 personas. Las de demo son `demo-sergio`, `demo-pablo` y `demo-irene`. La maqueta de Luma entra como Pablo; los escenarios, como Sergio.
-- Para cambiarlos: edita `scripts/nova_facts.py` o `scripts/build_seed.py`, sube `seedVersion` y ejecuta `npm run seed`. El servidor regenera `db.json` al arrancar.
+- Para cambiarlos: edita `server/data/seed.json` y sube su `seedVersion`. El servidor regenera `db.json` al arrancar.
 - `server/data/labels-en.json` se rellena solo con el servidor en marcha. Revisa sus cambios antes de subirlos.
 - La demo guiada (`#/guia`) está en la rama `demo-guiada`, todavía no en main.
 
