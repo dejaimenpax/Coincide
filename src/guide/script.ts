@@ -1,9 +1,15 @@
 import type { Stage } from "./stage";
 
-export const ME = "demo-sergio", GERARDO = "R081", LAURA = "R183";
+export const ME = "demo-sergio", GERARDO = "R081";
+
+type Beat = (s: Stage, other: Stage) => Promise<unknown>;
 
 export interface Section {
   title: string;
+  /** Con un segundo móvil al lado: el de esta persona, llevado igual que el de Sergio. */
+  pair?: { id: string; name: string; ready: string };
+  /** En una ventana de ordenador en vez de en un móvil. */
+  desktop?: boolean;
   scene: string;
   /** Lo que se abre detrás de #/luma. */
   to: string;
@@ -12,37 +18,37 @@ export interface Section {
   /** Coloca la pantalla antes de enseñarla. */
   prep?: (s: Stage) => Promise<unknown>;
   /** Un clic, un paso. */
-  beats: ((s: Stage) => Promise<unknown>)[];
+  beats: Beat[];
   /** El toque que lleva a la sección siguiente. Solo se ve: la siguiente entra desde su escenario. */
-  leave?: (s: Stage) => Promise<unknown>;
+  leave?: Beat;
   /** Si se llega desde la anterior, sigue con lo que ha pasado en ella. */
   keep?: boolean;
 }
 
 const MIC = '[aria-label="Record a voice note"]', SEND = '[aria-label="Send voice note"]';
 
+const say = async (who: Stage, text: string) => { await who.type(".find-say input", text, 35); await who.tap(".find-say button"); };
+
 export const SECTIONS: Section[] = [
   {
-    title: "Before signing up", scene: "antes", to: "/antes", ready: ".before-row",
-    beats: [
-      (s) => s.show(".before"),
-      async (s) => {
-        await s.tap(".before-row button", /^Marketing/);
-        await s.tap(".before-row button", /^Singularu/);
-        await s.show(".before");
-      },
-    ],
-    leave: (s) => s.point(".before-end button"),
+    title: "Before signing up", scene: "sala", to: "", ready: ".lu-trial .lu-matches",
+    beats: [(s) => s.show(".lu-between", { text: /^Who else is going/ })],
+    leave: (s) => s.point(".lu-trial .lu-btn"),
   },
   {
-    title: "First time in", scene: "nuevo", to: "/onboarding", ready: ".ob-consent",
+    title: "First time in", scene: "sala", to: "", ready: ".lu-consent .lu-complete",
+    prep: (s) => s.show(".lu-between", { text: /^Before showing you/, smooth: false }),
     beats: [
-      async (s) => { await s.tap("button", /^Accept and start/); await s.find(MIC); },
-      (s) => s.dictate(MIC, "I lived in London for two years and did an Erasmus in Bologna in 2016."),
+      async (s) => { await s.tap(".lu-complete"); await s.find(MIC); },
+      (s) => s.dictate(MIC, "I lived in London for two years and did an Erasmus in Bologna in 2016. I climb, I surf, and I was at San Fermín in 2022."),
       async (s) => { await s.tap(SEND); await s.find(".ob-end button"); },
-      async (s) => { await s.tap(".ob-end button"); await s.find(".ob-summary"); },
+      async (s) => {
+        await s.tap(".ob-end button");
+        await s.find(".lu-known.new");
+        await s.show(".lu-between", { text: /^Before showing you/, smooth: false });
+      },
     ],
-    leave: (s) => s.point(".ob-actions .btn"),
+    leave: (s) => s.point(".lu-consent .lu-btn", /^Accept/),
   },
   {
     title: "Who you have in common", scene: "sala", to: "", ready: ".lu-matches",
@@ -64,28 +70,33 @@ export const SECTIONS: Section[] = [
     beats: [(s) => s.tap(".incoming-act button", /^Not now/)],
   },
   {
-    title: "Finding Gerardo", scene: "encontraros", to: `/ver/buscar/${GERARDO}`, ready: ".find-say",
+    title: "Finding Gerardo", scene: "dos-gerardo", to: `/ver/buscar/${GERARDO}`, ready: ".find-pulse",
+    pair: { id: GERARDO, name: "Gerardo", ready: ".incoming[open]" },
     beats: [
-      async (s) => { await s.type(".find-say input", "I'm at the coffee bar"); await s.tap(".find-say button"); },
-      async (s) => { await s.tap("button", /^We're together now/); await s.find("button", /^We've talked/); },
-      async (s) => { await s.tap("button", /^We've talked/); await s.find(".mock-note", /\d{4}/); },
-      async (s) => {
-        const code = (await s.find(".mock-note", /\d{4}/)).textContent!.match(/\d{4}/)![0];
+      async (s, g) => { await g.tap(".incoming-act .yes"); await Promise.all([s.find(".find-say"), g.find(".find-say")]); },
+      async (s, g) => {
+        await say(s, "I'm at the coffee bar"); await g.find(".find-them", /coffee bar/);
+        await say(g, "Coming over. I'm in a blue shirt."); await s.find(".find-them", /blue shirt/);
+      },
+      async (s, g) => { await s.tap("button", /^We're together now/); await Promise.all([s.find("button", /^We've talked/), g.find("button", /^We've talked/)]); },
+      async (s, g) => { await Promise.all([s.tap("button", /^We've talked/), g.tap("button", /^We've talked/)]); await Promise.all([s.find("#pin"), g.find(".meet-mine b", /\d{4}/)]); },
+      async (s, g) => {
+        const code = (await g.find(".meet-mine b", /\d{4}/)).textContent!; // se lo lee Gerardo de su pantalla
         await s.type("#pin", code, 260);
-        await s.find(".meet-won");
+        await Promise.all([s.find(".meet-won"), g.find(".meet-won")]);
       },
     ],
   },
   {
-    title: "What you talked about", scene: "hablado", to: `/ver/hablado/${LAURA}`, ready: ".ob-chat .msg-ai",
+    title: "What you talked about", scene: "hablado-gerardo", to: `/ver/hablado/${GERARDO}`, ready: ".ob-chat .msg-ai",
     beats: [
-      (s) => s.dictate(MIC, "We talked about the Erasmus in Bologna, padel and her next project. I'll send her my partner's contact on Wednesday."),
+      (s) => s.dictate(MIC, "We talked about the Erasmus in Bologna, padel and a new project. I'll send Gerardo my partner's contact on Wednesday."),
       async (s) => { await s.tap(SEND); await s.find(".ob-end button"); },
       async (s) => { await s.tap(".ob-end button"); await s.find(".ob-summary"); },
     ],
   },
   {
-    title: "Was it useful?", scene: "recordatorio", to: "", ready: ".host-reminder",
+    title: "Was it useful?", scene: "recordatorio-gerardo", to: "", ready: ".host-reminder",
     prep: (s) => s.show(".lu-between", { text: /^Who you match with/, smooth: false }),
     beats: [
       async (s) => { await s.tap("button", /^My Coincide/); await s.find(".useful"); await s.show(".met"); },
@@ -93,7 +104,7 @@ export const SECTIONS: Section[] = [
     ],
   },
   {
-    title: "The organizer", scene: "recordatorio", keep: true, to: "/organizador", ready: ".or-hero",
+    title: "The organizer", desktop: true, scene: "recordatorio-gerardo", keep: true, to: "/organizador", ready: ".or-hero",
     beats: [
       (s) => s.tap(".or-btn", /^Copy summary/),
       (s) => s.show(".or-map-head"),

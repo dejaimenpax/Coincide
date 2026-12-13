@@ -4,6 +4,7 @@ import { t } from "../lib/i18n";
 import { Avatar, CatIcon } from "../components/ui";
 import { TrialBlock } from "./Trial";
 import { Consent } from "./Consent";
+import { guided } from "../guide/guided";
 import { Before, useVisit } from "./Before";
 import { CODE, HOSTS, TITLE } from "./hosts";
 import { About, By, Cover, Frame, HostReminder, useEmbed } from "./shared";
@@ -80,7 +81,7 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
   const data = m.status === "ready" ? m.data : null;
   // Inscrito pero sin haber aceptado todavía.
   const me = data?.attendee;
-  if (me && !data.total && (me.id === "demo-pablo" || me.id === "demo-irene")) return <Consent id={me.id} />;
+  if (me && !data.total && (me.id === "demo-pablo" || me.id === "demo-irene" || guided())) return <Consent id={me.id} />;
   return (
     <section className="lu-card">
       <div className="lu-card-head lu-between"><span>{t("Con quién coincides", "Who you match with")}</span><By /></div>
