@@ -63,7 +63,16 @@ function Root() {
 }
 
 const embed = new URLSearchParams(location.search).get("embed");
-if (isHost(embed)) document.documentElement.dataset.host = embed;
+if (isHost(embed)) {
+  document.documentElement.dataset.host = embed;
+  // Al salir el teclado, la página de fuera encoge el panel: lo que se está escribiendo sigue a la vista.
+  window.addEventListener("resize", () => {
+    const el = document.activeElement;
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+    const hidden = el.getBoundingClientRect().bottom + 24 - window.innerHeight;
+    if (hidden > 0) window.scrollBy(0, hidden);
+  });
+}
 
 // En inglés, primero el diccionario de etiquetas (como mucho 1,5 s: si tarda, se pinta y llega después).
 Promise.race([loadLabels(), new Promise((ok) => setTimeout(ok, 1500))]).then(() => createRoot(document.getElementById("root")!).render(<Root />));

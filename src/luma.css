@@ -72,7 +72,9 @@ main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line
 @media (max-width: 760px) {
   .lu-page { display: block; padding-top: 16px; }
   .lu-main h1 { font-size: 26px; margin: 24px 0 18px; }
-  .lu-panel { inset: 0; width: 100%; border-radius: 0; animation-name: luUp; }
+  .lu-panel { inset: var(--vv-top, 0px) 0 auto; height: var(--vv-h, 100%); width: 100%; border-radius: 0; animation-name: luUp; }
+  .lu-panel::after { content: ""; position: fixed; z-index: -1; inset: 0 0 -50vh; background: #fff; }
+  .lu:has(.lu-panel) { visibility: hidden; transition: visibility 0s .4s; } .lu-backdrop { visibility: visible; } /* si no, la página asoma tras la barra de Safari */
   .lu-stats { gap: 12px; } .lu-stats b { font-size: 28px; }
 }
 @keyframes luUp { from { transform: translateY(100%); } }

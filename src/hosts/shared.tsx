@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import "../luma.css";
 import "./hosts.css";
 import { api, local } from "../api";
@@ -124,9 +124,24 @@ function Panel({ label, back, onClose, children }: { label: string; back: string
     window.addEventListener("message", msg);
     return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", key); window.removeEventListener("message", msg); };
   }, [onClose]);
+  // En el móvil, Safari desplaza y encoge la parte visible al escribir: el panel la sigue para no dejar ver la página.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const fit = () => {
+      if (vv.scale > 1.01) return; // con zoom manda quien mira
+      box.current?.style.setProperty("--vv-top", `${Math.max(0, vv.offsetTop)}px`);
+      box.current?.style.setProperty("--vv-h", `${vv.height}px`);
+    };
+    fit();
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); };
+  }, []);
   return (
     <div className="lu-backdrop" onClick={onClose}>
-      <div className="lu-panel" role="dialog" aria-label={label} onClick={(e) => e.stopPropagation()}>
+      <div ref={box} className="lu-panel" role="dialog" aria-label={label} onClick={(e) => e.stopPropagation()}>
         <div className="lu-panel-bar">
           <button onClick={onClose} autoFocus>{back}</button>
           <By />
