@@ -12,7 +12,7 @@ Prototype built at the **Claude Community × Nova Hackathon — Reinventing Netw
 - Jaime González Casero (team lead)
 - Sergio González
 - Ernesto Contreras Alarcón
-- Enrique
+- Enrique Cortina
 
 ## The problem
 
