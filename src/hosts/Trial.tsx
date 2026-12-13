@@ -13,11 +13,11 @@ export function TrialBlock({ error, onJoin }: { error: boolean; onJoin: () => vo
   if (error) return null;
   return (
     <section className="lu-card">
-      <div className="lu-card-head lu-between"><span>Quién más va</span><By /></div>
+      <div className="lu-card-head lu-between"><span>Who else is going</span><By /></div>
       <div className="lu-card-body lu-trial">
         {mine && mine.people.length > 0 && (
           <>
-            <h3>De las {mine.room} personas que van, empieza por estas {mine.people.length}</h3>
+            <h3>Of the {mine.room} people going, start with these {mine.people.length}</h3>
             <div className="lu-matches">
               {mine.people.map((p) => (
                 <button key={p.id} onClick={onJoin}>
@@ -26,7 +26,7 @@ export function TrialBlock({ error, onJoin }: { error: boolean; onJoin: () => vo
                 </button>
               ))}
             </div>
-            {mine.known.length > 0 && <p>También va {new Intl.ListFormat("es").format(mine.known)}, de tus contactos.</p>}
+            {mine.known.length > 0 && <p>Also going from your contacts: {new Intl.ListFormat("en").format(mine.known)}.</p>}
           </>
         )}
         <button className="lu-btn" onClick={onJoin}>Inscribirme</button>

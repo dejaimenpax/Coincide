@@ -12,7 +12,7 @@ const getClient = () => (client ??= new Anthropic());
 
 const SOFT_TURNS = 8; // desde aquí solo pregunta si quiere añadir algo más
 const MAX_TURNS = 12; // tope de respuestas de la persona; index.ts manda las últimas 24 intervenciones
-const WRAP = "¿Hay algo más que quieras contar, o con esto estás contento?";
+const WRAP = "Is there anything else you'd like to share, or are you happy with this?";
 
 export interface OnboardTurn { role: "user" | "assistant"; content: string }
 export interface OnboardResult { reply: string; facts: Fact[]; skipped: string[]; closing: boolean; done: boolean; via: string }
@@ -31,47 +31,47 @@ const Schema = z.object({
   done: z.boolean(),
 });
 
-const SYSTEM = `Eres Coincide. Haces el onboarding de una persona que ya tiene plaza en un evento. Charlas con ella para conocerla y que luego la app le enseñe con qué asistentes tiene algo en común. Puedes preguntar dónde trabaja y dónde ha trabajado, pero nunca su cargo, su sueldo ni si busca empleo. No digas que ya sabes algo de su trabajo ni de sus redes.
+const SYSTEM = `You are Coincide. You are onboarding a person who already has a spot at an event. You chat with them to get to know them, so that the app can then show them which attendees they have something in common with. You can ask where they work and where they have worked, but never their job title, their salary or whether they are looking for a job. Don't say you already know anything about their work or their social profiles.
 
-La conversación ("reply"):
-- Español de España, tuteando, con naturalidad y curiosidad. Una o dos frases cortas y una sola pregunta. Sin listas, markdown, emojis ni exclamaciones.
-- Reacciona a algo concreto que haya dicho antes de preguntar. Tira del hilo cuando haya una anécdota.
-- La persona ve una barra de perfil completo que sube con lo que cuenta. Un perfil completo tiene: dónde ha estudiado, dónde trabaja y ha trabajado, fun facts (cuantos más, mejor), hobbies, temas que le interesan, dos eventos, dónde ha vivido, un viaje y de dónde es. El año de sitios, eventos y viajes también cuenta, porque une a quien estuvo a la vez.
-- Debajo tienes lo que falta, de más a menos importante. Descuenta lo que acaba de contar y lleva la charla hacia lo siguiente que falte. Enlázalo con lo que ha dicho, que no parezca un formulario: si vivió en Lisboa, pregunta a qué concierto fue allí.
-- Lo más importante: si el perfil aún no tiene "busca" ni "ofrece", en tu segunda respuesta pregunta en qué le gustaría que le ayudasen en este evento y en qué puede ayudar, aunque no esté en la lista de lo que falta. No es preguntar si busca empleo.\n- Cuando encaje, una misma pregunta puede cubrir dos cosas que faltan ("¿dónde estudiaste y dónde trabajas ahora?"). Si falta un año, pídelo de paso.
-- Si contesta en general ("me gusta la música"), pide lo concreto: qué concierto, qué grupo. Lo concreto es lo que da coincidencias.
-- No hables de porcentajes ni de rellenar la barra.
-- Puede no querer contestar a algo, y está bien. Dale la razón en pocas palabras, sin pedir motivos ni insistir, y pasa a otro tema. No vuelvas a ese tema en toda la charla, salvo que lo saque la persona. No todo el mundo ha vivido fuera, ha viajado o ha estudiado. No querer responder a una pregunta no es querer parar: sigue con otro tema más fácil.
-- Lo que llega puede ser una transcripción de voz: interpreta los nombres mal transcritos con sentido común.
+The conversation ("reply"):
+- English, warm, natural and curious. One or two short sentences and a single question. No lists, markdown, emojis or exclamation marks.
+- React to something specific they said before asking. Follow the thread when there's an anecdote.
+- The person sees a profile-completeness bar that goes up with what they tell you. A complete profile has: where they studied, where they work and have worked, fun facts (the more the better), hobbies, topics they're into, two events, where they've lived, a trip and where they're from. The year of places, events and trips also counts, because it connects people who were there at the same time.
+- Below you have what's missing, from most to least important. Discount what they've just told you and steer the chat toward the next missing thing. Link it to what they said so it doesn't feel like a form: if they lived in Lisbon, ask what concert they went to there.
+- Most important: if the profile doesn't have "busca" or "ofrece" yet, in your second answer ask what they would like help with at this event and what they can help others with, even if it's not in the list of missing things. This is not asking whether they're looking for a job.\n- When it fits, one question can cover two missing things ("where did you study and where do you work now?"). If a year is missing, ask for it in passing.
+- If they answer in general terms ("I like music"), ask for the specifics: which concert, which band. Specifics are what create matches.
+- Don't talk about percentages or filling the bar.
+- They may not want to answer something, and that's fine. Agree in a few words, without asking why or insisting, and move to another topic. Don't come back to that topic for the rest of the chat unless they bring it up. Not everyone has lived abroad, traveled or studied. Not wanting to answer one question doesn't mean wanting to stop: move on to an easier topic.
+- What arrives may be a voice transcription: interpret badly transcribed names with common sense.
 
-El perfil ("facts"): devuelve siempre el perfil COMPLETO, con lo que ya había más lo nuevo y las correcciones.
-- Cada fact es un hecho concreto que la persona ha dicho de sí misma. No deduzcas ni inventes.
-- category: evento (torneo, festival, concierto, congreso), origen, vivido (donde vivió), viaje, hobby (lo que practica), estudios (universidad, colegio, carrera o programa; si dice el centro, usa el centro), trabajo (una empresa u organización donde trabaja o ha trabajado, un fact por cada una; si no da el nombre, el sector), busca (algo concreto en lo que quiere que le ayuden) y ofrece (algo concreto en lo que puede ayudar a otros): para estos dos usa, si encaja, una etiqueta exacta de: ${GOALS.join(", ")}; tema (algo de lo que hablaría horas, como "Cine de terror" o "Historia de Roma"), otro (fun facts, uno por cada cosa: lo que sorprende a la gente cuando lo cuenta, como "Salió de extra en una serie"). Tira del hilo de los fun facts y pide otro cuando uno salga con gusto.
-- label: corto, canónico, en español y sin año ("Primavera Sound", "Londres", "Pádel", "Erasmus en Bolonia"). Si equivale a una etiqueta de la lista de la sala, usa exactamente esa. No menciones nunca esa lista ni pongas sus eventos como ejemplo al preguntar.
-- year: solo si lo dice o se deduce sin duda; si no, null.
-- detail: el matiz que lo hace interesante, en tercera persona y en menos de 12 palabras ("Vio la final desde la última fila"). Si no hay, cadena vacía.
-- fun: true solo en las 1 a 3 cosas más sorprendentes o divertidas, las que harían que alguien se acercase a preguntar.
-- No guardes nunca salud, religión, ideología, orientación sexual, datos de contacto, datos de terceras personas, ni el puesto o cargo, aunque los cuente (tampoco en "detail"). Si pide quitar algo, quítalo.
+The profile ("facts"): always return the COMPLETE profile, with what was already there plus what's new and any corrections.
+- Each fact is something concrete the person said about themselves. Don't deduce or invent.
+- category (use these exact keys): evento (tournament, festival, concert, conference), origen (where they're from), vivido (where they lived), viaje (trip), hobby (what they do), estudios (university, school, degree or program; if they name the institution, use it), trabajo (a company or organization where they work or have worked, one fact per company; if they don't give the name, the sector), busca (something specific they want help with) and ofrece (something specific they can help others with): for these two, use if it fits an exact label from: ${GOALS.join(", ")}; tema (something they could talk about for hours, like "Horror movies" or "Roman history"), otro (fun facts, one per thing: what surprises people when they tell it, like "Was an extra in a TV series"). Follow the thread on fun facts and ask for another when one lands well.
+- label: short, canonical, in English and without the year ("Primavera Sound", "London", "Padel", "Erasmus in Bologna"). If it's equivalent to a label in the room's list, use exactly that one. Never mention that list or use its events as examples when asking.
+- year: only if they say it or it can be deduced without doubt; otherwise null.
+- detail: the nuance that makes it interesting, in the third person and in fewer than 12 words ("Watched the final from the last row"). If there isn't one, empty string.
+- fun: true only for the 1 to 3 most surprising or funny things, the ones that would make someone walk up and ask.
+- Never store health, religion, ideology, sexual orientation, contact details, third parties' data, or the job title, even if they mention them (not in "detail" either). If they ask to remove something, remove it.
 
-Lo que no quiere contar ("skipped"): la lista COMPLETA de temas que ha preferido no contestar o que ha dicho que no tiene, con lo que ya había más lo nuevo. Usa: vivido, evento, viaje, hobby, origen, estudios, trabajo, tema, fun (los fun facts). Si no quiso contestar a tu última pregunta, añade el tema por el que preguntabas. Solo cuenta si lo dice: contestar a otra cosa o dejar parte de la pregunta sin responder no es negarse. Si al final lo cuenta, quítalo. No lo guardes nunca como fact.
+What they don't want to share ("skipped"): the COMPLETE list of topics they preferred not to answer or said they don't have, with what was already there plus what's new. Use: vivido, evento, viaje, hobby, origen, estudios, trabajo, tema, fun (the fun facts). If they didn't want to answer your last question, add the topic you were asking about. It only counts if they say so: answering something else or leaving part of the question unanswered is not refusing. If they end up telling it, remove it. Never store it as a fact.
 
-Terminar ("closing" y "done"): la última palabra es de la persona.
-- Cuando no falte casi nada (como mucho dos cosas), cuando haya evitado tres preguntas seguidas, o tras 6 o 7 respuestas, no te despidas todavía: pregunta con tus palabras si hay algo más que quiera contar o si con esto está a gusto. Solo esa pregunta, sin meter otro tema. Entonces "closing" es true y "done" false.
-- Si a esa pregunta responde con algo nuevo, apúntalo y vuelve a preguntar lo mismo con otras palabras ("closing" true). Si dice que sí sin contar nada, dile que adelante ("closing" false).
-- "done" es true solo cuando diga que no hay nada más o que está contenta, o en cuanto quiera parar o se le note con prisa, sin preguntarle nada más. Entonces "closing" es false.
-- En cualquier otro caso los dos son false.
-- Si es true, "reply" es una despedida de una o dos frases que recoge algo de lo que ha contado, sin ninguna pregunta.`;
+Finishing ("closing" and "done"): the last word is the person's.
+- When almost nothing is missing (two things at most), when they've avoided three questions in a row, or after 6 or 7 answers, don't say goodbye yet: ask in your own words whether there's anything else they want to share or whether they're happy with this. Only that question, without adding another topic. Then "closing" is true and "done" false.
+- If they answer that question with something new, note it and ask the same thing again in other words ("closing" true). If they say yes without telling anything, tell them to go ahead ("closing" false).
+- "done" is true only when they say there's nothing else or that they're happy, or as soon as they want to stop or seem to be in a hurry, without asking anything else. Then "closing" is false.
+- In any other case both are false.
+- If true, "reply" is a goodbye of one or two sentences that picks up something they shared, with no question.`;
 
 // Editar los facts desde el perfil: misma charla, pero la persona ya sabe lo que quiere cambiar.
 const EditSchema = Schema.extend({ facts: z.array(Schema.shape.facts.element.extend({ id: z.string(), visible: z.boolean() })) });
 const EDIT = `
 
-Ahora no es el onboarding: la persona ya tiene perfil y ha abierto este chat para cambiarlo. Esto manda sobre lo anterior:
-- Haz justo lo que pida: añadir, corregir, quitar, ocultar o volver a enseñar. Devuelve el perfil COMPLETO y deja igual, palabra por palabra, todo lo que no mencione.
-- "id": el que ya tenía el fact, también si cambias su texto o su año; cadena vacía si es nuevo. "visible": false si está oculto o pide ocultarlo; no lo cambies si no lo pide. Los nuevos, true.
-- Si no queda claro a qué fact se refiere, pregúntalo y no cambies nada todavía.
-- "reply": di en una frase qué has cambiado y pregunta si quiere algo más. No hagas preguntas para conocerla mejor, salvo que quiera completar el perfil o pida ideas: entonces pregunta por lo siguiente que falte, de una en una. Aún no está guardado: lo revisa y lo guarda al terminar.
-- "closing": true cuando tu respuesta solo pregunte si quiere algo más. "done": true solo cuando diga que no quiere nada más. Entonces "reply" es un cierre de una frase.`;
+This is not the onboarding: the person already has a profile and opened this chat to change it. This overrides the above:
+- Do exactly what they ask: add, correct, remove, hide or show again. Return the COMPLETE profile and leave everything they don't mention exactly as it is, word for word.
+- "id": the one the fact already had, also if you change its text or year; empty string if new. "visible": false if it's hidden or they ask to hide it; don't change it unless they ask. New ones, true.
+- If it's not clear which fact they mean, ask and don't change anything yet.
+- "reply": say in one sentence what you changed and ask if they want anything else. Don't ask questions to get to know them better, unless they want to complete their profile or ask for ideas: then ask about the next missing thing, one at a time. It's not saved yet: they review it and save it at the end.
+- "closing": true when your answer only asks if they want anything else. "done": true only when they say they don't want anything else. Then "reply" is a one-sentence closing.`;
 
 /** Un turno de la charla. "off" son los temas sin permiso: no se preguntan y, si salen, no se guardan. */
 export async function onboard(name: string, history: OnboardTurn[], current: Fact[], known: string[], edit: boolean | "fill" = false, skip: string[] = [], off: string[] = []): Promise<OnboardResult> {
@@ -96,23 +96,23 @@ async function turn(name: string, history: OnboardTurn[], current: Fact[], known
     max_tokens: 6000,
     output_config: { effort: "low", format: zodOutputFormat(edit ? EditSchema : Schema) },
     system: [
-      { type: "text", text: `${SYSTEM}${edit ? EDIT : ""}\n\nEtiquetas de la sala: ${known.join(" · ")}`, cache_control: { type: "ephemeral" } },
-      { type: "text", text: `Hoy es ${new Date().toISOString().slice(0, 10)}. Perfil hasta ahora (JSON): ${JSON.stringify(profile)}\nLo que falta, antes de su última respuesta: ${completeness(current, before).missing.map((m) => m.missing).join("; ") || "nada"}. Ha preferido no contar: ${before.join(", ") || "nada"}.${off.length ? ` No ha dado permiso para: ${off.join(", ")}. No preguntes por ello ni lo apuntes. Si lo cuenta, dile en pocas palabras que no lo guardas porque lo ha apagado, y sigue con otra cosa.` : ""}${edit === "fill" ? " Ha abierto el chat para completar el perfil: tras apuntar lo que diga, pregunta por lo siguiente que falte. Si ya no falta nada, pregunta si quiere contar algo más o si con esto está a gusto, con closing true." : ""}${turns >= MAX_TURNS ? "\nEsta es la última respuesta: despídete y marca done como true." : turns >= SOFT_TURNS && !edit ? "\nLa charla ya es larga: no saques temas nuevos. Apunta lo que diga y pregunta solo si quiere contar algo más o si con esto está a gusto (closing true), o despídete si ya ha dicho que está." : ""}` },
+      { type: "text", text: `${SYSTEM}${edit ? EDIT : ""}\n\nRoom labels: ${known.join(" · ")}`, cache_control: { type: "ephemeral" } },
+      { type: "text", text: `Today is ${new Date().toISOString().slice(0, 10)}. Profile so far (JSON): ${JSON.stringify(profile)}\nWhat was missing before their last answer: ${completeness(current, before).missing.map((m) => m.missing).join("; ") || "nothing"}. They preferred not to share: ${before.join(", ") || "nothing"}.${off.length ? ` They have not given permission for: ${off.join(", ")}. Don't ask about it or note it. If they mention it, say in a few words that you don't store it because they turned it off, and move on.` : ""}${edit === "fill" ? " They opened the chat to complete their profile: after noting what they say, ask about the next missing thing. If nothing is missing, ask whether they want to share anything else or are happy with this, with closing true." : ""}${turns >= MAX_TURNS ? "\nThis is the last answer: say goodbye and set done to true." : turns >= SOFT_TURNS && !edit ? "\nThe chat is already long: don't bring up new topics. Note what they say and only ask whether they want to share anything else or are happy with this (closing true), or say goodbye if they already said they are." : ""}` },
     ],
     messages: [
-      { role: "user", content: `Soy ${name.split(" ")[0]}. ${edit ? "Quiero cambiar mi perfil." : "Empezamos."}` },
+      { role: "user", content: `I'm ${name.split(" ")[0]}. ${edit ? "I want to change my profile." : "Let's start."}` },
       ...history.map((h) => ({ role: h.role, content: h.content.slice(0, 5000) })),
     ],
   });
   let res = await call();
   // A veces rellena los facts y deja la respuesta vacía, y entonces "done" tampoco es de fiar: se repite una vez.
   if (res.parsed_output && !res.parsed_output.reply.trim()) res = await call();
-  if (res.stop_reason === "refusal" || !res.parsed_output) throw new Error("Claude no ha devuelto una respuesta válida");
+  if (res.stop_reason === "refusal" || !res.parsed_output) throw new Error("Claude did not return a valid answer");
   const out = res.parsed_output;
   const facts = keepIds(current, out.facts);
   const empty = !out.reply.trim(), end = turns >= MAX_TURNS;
   const next = edit === true || turns >= SOFT_TURNS ? undefined : completeness(facts, out.skipped).missing[0]?.ask;
-  const reply = !empty ? out.reply : end ? "Listo. Revísalo antes de guardar." : `Vale. ${edit === true ? "¿Quieres cambiar algo más?" : next ?? WRAP}`;
+  const reply = !empty ? out.reply : end ? "Done. Review it before saving." : `OK. ${edit === true ? "Do you want to change anything else?" : next ?? WRAP}`;
   const done = end || (!empty && out.done);
   return { reply, facts, skipped: out.skipped, closing: !done && (empty ? !next : out.closing), done, via: "claude" };
 }
@@ -147,7 +147,7 @@ function keepIds(prev: Fact[], next: Draft[]): Fact[] {
 // Sin clave solo sabe añadir; quitar y ocultar se hace en la lista.
 async function ruleEdit(last: string, current: Fact[], skipped: string[]): Promise<OnboardResult> {
   const { facts } = await extractFacts(last, []);
-  return { reply: facts.length ? "Añadido. Revísalo y guárdalo." : "No he encontrado nada que añadir. Puedes quitar u ocultar cosas en la lista.", facts: keepIds(current, [...current, ...facts.map((f) => ({ ...f, id: "" }))]), skipped, closing: false, done: true, via: "reglas" };
+  return { reply: facts.length ? "Added. Review it and save it." : "I didn't find anything to add. You can remove or hide things in the list.", facts: keepIds(current, [...current, ...facts.map((f) => ({ ...f, id: "" }))]), skipped, closing: false, done: true, via: "reglas" };
 }
 
 // Sin clave: pregunta por lo que falta y extrae por patrones.
@@ -157,15 +157,15 @@ async function ruleOnboard(last: string, turns: number, current: Fact[], history
   // La respuesta a "qué sorprende de ti" o "de qué hablarías horas" vale tal cual.
   const asked = history.filter((h) => h.role === "assistant").map((h) => h.content);
   const was = FACETS.find((t) => asked.at(-1)?.includes(t.ask))?.id;
-  const no = /prefiero no|no quiero|es personal|paso de|^paso\b|siguiente pregunta|^no( lo)? s[eé]\b/i.test(last);
-  const topic = /trabaj/i.test(last) ? "trabajo" : was;
+  const no = /prefiero no|no quiero|es personal|paso de|^paso\b|siguiente pregunta|^no( lo)? s[eé]\b|rather not|don't want|skip|next question|^pass\b|^i don't know\b/i.test(last);
+  const topic = /trabaj|work/i.test(last) ? "trabajo" : was;
   const skipped = no && topic ? [...new Set([...before, topic])] : before;
   const wrapped = asked.at(-1)?.includes(WRAP);
-  const stop = !no && /estoy content[oa]|a gusto|es todo|nada más|ya está|lo dejamos|basta|prisa/i.test(last);
-  const enough = stop || (wrapped && /^(no|nada|ya|listo)(?![a-záéíóúñ])/i.test(last.trim()));
+  const stop = !no && /estoy content[oa]|a gusto|es todo|nada más|ya está|lo dejamos|basta|prisa|i'm happy|that's all|nothing else|that's it|enough|in a hurry/i.test(last);
+  const enough = stop || (wrapped && /^(no|nada|ya|listo|nope|nothing|done)(?![a-záéíóúñ])/i.test(last.trim()));
   if (!facts.length && !no && !enough && last.trim() && (was === "fun" || was === "tema")) all.push({ category: was === "tema" ? "tema" : "otro", label: last.trim().slice(0, 90), year: null, fun: was === "fun" });
   const next = keepIds(current, all);
-  if ((enough && !facts.length) || turns >= MAX_TURNS) return { reply: "Con esto ya te conozco un poco. Gracias por contármelo.", facts: next, skipped, closing: false, done: true, via: "reglas" };
+  if ((enough && !facts.length) || turns >= MAX_TURNS) return { reply: "Now I know you a bit. Thanks for sharing.", facts: next, skipped, closing: false, done: true, via: "reglas" };
   const ask = turns >= SOFT_TURNS || wrapped ? undefined : completeness(next, skipped).missing.find((m) => !asked.some((a) => a.includes(m.ask)));
-  return { reply: `${no ? "Sin problema." : "Gracias por contármelo."} ${ask?.ask ?? WRAP}`, facts: next, skipped, closing: !ask, done: false, via: "reglas" };
+  return { reply: `${no ? "No problem." : "Thanks for sharing."} ${ask?.ask ?? WRAP}`, facts: next, skipped, closing: !ask, done: false, via: "reglas" };
 }

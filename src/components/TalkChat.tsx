@@ -6,7 +6,7 @@ export interface TalkMsg { role: "user" | "assistant"; content: string; voice?: 
 type Turn = { role: "user" | "assistant"; content: string };
 
 /** Chat con la IA por texto o voz que termina ella. Lo usan el onboarding y la charla después de hablar con alguien. */
-export function TalkChat<R extends { reply: string; done: boolean; closing?: boolean }>({ msgs, setMsgs, ask: request, onReply, onFinish, canFinish, endLabel, left, right, notice, top, canSkip, addedLabel = "Apuntado" }: {
+export function TalkChat<R extends { reply: string; done: boolean; closing?: boolean }>({ msgs, setMsgs, ask: request, onReply, onFinish, canFinish, endLabel, left, right, notice, top, canSkip, addedLabel = "Noted" }: {
   msgs: TalkMsg[];
   setMsgs: (f: (m: TalkMsg[]) => TalkMsg[]) => void;
   ask: (history: Turn[]) => Promise<R>;
@@ -72,8 +72,8 @@ export function TalkChat<R extends { reply: string; done: boolean; closing?: boo
   const locked = busy || waiting;
   const last = msgs.at(-1);
   const chip = locked || ending || mic.listening || last?.role !== "assistant" ? null
-    : last.closing ? <button className="pop" onClick={onFinish}>Con esto estoy contento</button>
-    : canSkip && last.content.includes("?") ? <button className="pop" onClick={() => send("Prefiero no contestar a eso.")}>Prefiero no contestar</button> : null;
+    : last.closing ? <button className="pop" onClick={onFinish}>I'm happy with this</button>
+    : canSkip && last.content.includes("?") ? <button className="pop" onClick={() => send("I'd rather not answer that.")}>I'd rather not answer</button> : null;
   const mmss = `${Math.floor(mic.seconds / 60)}:${String(mic.seconds % 60).padStart(2, "0")}`;
 
   return (
@@ -82,7 +82,7 @@ export function TalkChat<R extends { reply: string; done: boolean; closing?: boo
         {left}
         <div>
           {right}
-          {canFinish && !ending && <button onClick={onFinish}>Terminar ya</button>}
+          {canFinish && !ending && <button onClick={onFinish}>Finish now</button>}
         </div>
       </div>
 
@@ -90,16 +90,16 @@ export function TalkChat<R extends { reply: string; done: boolean; closing?: boo
       <div className="ob-scroll" ref={scroller} aria-live="polite">
         {notice && <p className="ob-notice">{notice}</p>}
         {msgs.map((m, i) => m.role === "user" ? (
-          <div key={i} className="msg-user">{m.voice && <span className="ob-voice"><MicIcon size={14} /> Nota de voz</span>}{m.content}</div>
+          <div key={i} className="msg-user">{m.voice && <span className="ob-voice"><MicIcon size={14} /> Voice note</span>}{m.content}</div>
         ) : (
           <div key={i} className="msg-ai">
             {m.added && m.added.length > 0 && <div className="ob-added">{addedLabel}: {m.added.join(", ")}</div>}
             <p><Typewriter text={m.content} animate={!!m.fresh} onDone={toBottom} /></p>
           </div>
         ))}
-        {busy && <div className="dots" role="status" aria-label="Escribiendo"><i /><i /><i /></div>}
+        {busy && <div className="dots" role="status" aria-label="Typing"><i /><i /><i /></div>}
         {mic.listening && mic.text && <div className="msg-user ob-live">{mic.text}</div>}
-        {!busy && waiting && <div className="ob-error">{error || "Falta la respuesta a tu último mensaje."} <button onClick={() => ask(msgs)}>Reintentar</button></div>}
+        {!busy && waiting && <div className="ob-error">{error || "Your last message has no answer yet."} <button onClick={() => ask(msgs)}>Retry</button></div>}
       </div>
 
       {mic.error && <div className="ob-error ob-mic-error" role="alert">{mic.error}</div>}
@@ -109,17 +109,17 @@ export function TalkChat<R extends { reply: string; done: boolean; closing?: boo
         <div className="ob-end pop"><button className="btn" onClick={onFinish}>{endLabel}</button></div>
       ) : mic.listening ? (
         <div className="ob-rec">
-          <button className="ob-cancel" onClick={mic.cancel}>Cancelar</button>
+          <button className="ob-cancel" onClick={mic.cancel}>Cancel</button>
           <span><i /> {mmss}</span>
-          <button className="ask-send on" onClick={mic.send} aria-label="Enviar nota de voz"><SendIcon /></button>
+          <button className="ask-send on" onClick={mic.send} aria-label="Send voice note"><SendIcon /></button>
         </div>
       ) : (
         <form className="ask-input" onSubmit={(e) => { e.preventDefault(); send(input); }}>
-          <textarea ref={box} rows={1} value={input} aria-label="Tu respuesta" placeholder="Escribe o pulsa el micro" onChange={(e) => setInput(e.target.value)}
+          <textarea ref={box} rows={1} value={input} aria-label="Your answer" placeholder="Type or tap the mic" onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(input); } }} />
           {input.trim()
-            ? <button type="submit" className="ask-send on" disabled={locked} aria-label="Enviar"><SendIcon /></button>
-            : <button type="button" className="ask-send on" disabled={locked} onClick={mic.start} aria-label="Grabar una nota de voz"><MicIcon size={19} /></button>}
+            ? <button type="submit" className="ask-send on" disabled={locked} aria-label="Send"><SendIcon /></button>
+            : <button type="button" className="ask-send on" disabled={locked} onClick={mic.start} aria-label="Record a voice note"><MicIcon size={19} /></button>}
         </form>
       )}
     </main>

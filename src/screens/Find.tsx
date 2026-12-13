@@ -56,8 +56,8 @@ export function Find({ code, otherId }: { code: string; otherId: string }) {
   }, [on, me, code, otherId, points]);
 
   if (!me || !ready) return <div style={{ display: "grid", placeItems: "center", height: "60vh" }}><span className="spinner" /></div>;
-  const back = <a className="nav-btn" href={home} style={{ textDecoration: "none" }}><Chevron /> La sala</a>;
-  if (!other) return <><Nav left={back} /><p className="subtitle center" style={{ marginTop: 80 }}>No encuentro a esa persona en este evento.</p></>;
+  const back = <a className="nav-btn" href={home} style={{ textDecoration: "none" }}><Chevron /> The room</a>;
+  if (!other) return <><Nav left={back} /><p className="subtitle center" style={{ marginTop: 80 }}>I can't find that person at this event.</p></>;
   const first = other.name.split(" ")[0];
 
   const run = async (go: () => Promise<Finding[]>, then?: () => void) => {
@@ -73,56 +73,56 @@ export function Find({ code, otherId }: { code: string; otherId: string }) {
       <Nav left={back} title={other.name} />
       <div className="find-who">
         <div className={f?.status === "waiting" && f.sent ? "find-pulse" : ""}><Avatar src={other.photo} name={other.name} size={on ? 112 : 148} /></div>
-        <h1>{!f ? other.name : together ? `Estás con ${first}` : on ? `Busca a ${first}` : f.status === "expired" ? `${first} no ha contestado` : f.sent ? `Esperando a ${first}` : `${first} quiere conocerte`}</h1>
+        <h1>{!f ? other.name : together ? `You're with ${first}` : on ? `Find ${first}` : f.status === "expired" ? `${first} hasn't answered` : f.sent ? `Waiting for ${first}` : `${first} wants to meet you`}</h1>
         {f?.common && <p>{f.common}</p>}
       </div>
 
       {(!f || f.status === "expired") && (
         <div className="find-act">
-          <p>{f ? "Puede que esté en una charla. Prueba otra vez o busca a otra persona." : `Le llega un aviso. Si acepta, os decís dónde estáis.`}</p>
-          <button className="btn" disabled={busy} onClick={search}>{f ? "Avisar otra vez" : `Buscar a ${first}`}</button>
-          <a className="btn plain" href={home}>Buscar a otra persona</a>
+          <p>{f ? "They may be in a talk. Try again or look for someone else." : `They get a ping. If they accept, you tell each other where you are.`}</p>
+          <button className="btn" disabled={busy} onClick={search}>{f ? "Ping again" : `Look for ${first}`}</button>
+          <a className="btn plain" href={home}>Look for someone else</a>
         </div>
       )}
 
       {f?.status === "waiting" && (f.sent ? (
         <div className="find-act">
-          <p role="status">Le hemos avisado. En cuanto acepte, os decís dónde estáis.</p>
-          <button className="btn secondary" disabled={busy} onClick={stop}>Dejar de buscar</button>
+          <p role="status">We've pinged them. As soon as they accept, you tell each other where you are.</p>
+          <button className="btn secondary" disabled={busy} onClick={stop}>Stop looking</button>
         </div>
       ) : (
         <div className="find-act">
-          <p>Si aceptas, os decís dónde estáis para encontraros. Si no, {first} no sabrá que has dicho que no.</p>
-          <button className="btn" disabled={busy} onClick={() => run(() => api.findAnswer(code, me.id, otherId, true))}>Aceptar</button>
-          <button className="btn plain" disabled={busy} onClick={() => run(() => api.findAnswer(code, me.id, otherId, false), () => { location.hash = `/e/${code}`; })}>Ahora no</button>
+          <p>If you accept, you tell each other where you are to meet up. If not, {first} won't know you said no.</p>
+          <button className="btn" disabled={busy} onClick={() => run(() => api.findAnswer(code, me.id, otherId, true))}>Accept</button>
+          <button className="btn plain" disabled={busy} onClick={() => run(() => api.findAnswer(code, me.id, otherId, false), () => { location.hash = `/e/${code}`; })}>Not now</button>
         </div>
       ))}
 
       {together && (
         <div className="find-act">
-          <p>Ya tenéis de qué hablar. Cuando acabéis, confirmadlo con el código para sumar los puntos.</p>
-          <button className="btn" onClick={() => setMeeting(true)}>Ya hemos hablado</button>
-          <button className="btn plain" disabled={busy} onClick={() => run(() => api.findTogether(code, me.id, otherId, false))}>Aún no nos hemos encontrado</button>
+          <p>You already have something to talk about. When you're done, confirm it with the code to get the points.</p>
+          <button className="btn" onClick={() => setMeeting(true)}>We've talked</button>
+          <button className="btn plain" disabled={busy} onClick={() => run(() => api.findTogether(code, me.id, otherId, false))}>We haven't found each other yet</button>
         </div>
       )}
 
       {on && !together && (
         <>
-          {!said.length && <div className="find-act"><p>Decíos dónde estáis para encontraros.</p></div>}
+          {!said.length && <div className="find-act"><p>Tell each other where you are to meet up.</p></div>}
           <div className="find-msgs" aria-live="polite">
-            {said.map((m) => <div key={m.at} className={m.mine ? "msg-user" : "find-them"}>{m.text}{m.simulated && <small>Respuesta simulada</small>}</div>)}
-            {f.typing && <div className="find-them find-typing" role="status">{first} está escribiendo…</div>}
+            {said.map((m) => <div key={m.at} className={m.mine ? "msg-user" : "find-them"}>{m.text}{m.simulated && <small>Simulated reply</small>}</div>)}
+            {f.typing && <div className="find-them find-typing" role="status">{first} is typing…</div>}
             <div ref={end} />
           </div>
           <form className="find-say" onSubmit={(e) => { e.preventDefault(); const t = text.trim(); if (t) run(() => api.findSay(code, me.id, otherId, t), () => setText("")); }}>
-            <input aria-label={`Mensaje para ${first}`} placeholder="Estoy en la barra del café…" maxLength={300} value={text} onChange={(e) => setText(e.target.value)} />
-            <button className="ask-send on" type="submit" disabled={busy || !text.trim()} aria-label="Enviar">
+            <input aria-label={`Message for ${first}`} placeholder="I'm at the coffee bar…" maxLength={300} value={text} onChange={(e) => setText(e.target.value)} />
+            <button className="ask-send on" type="submit" disabled={busy || !text.trim()} aria-label="Send">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
             </button>
           </form>
           <div className="find-act">
-            <button className="btn" disabled={busy} onClick={() => run(() => api.findTogether(code, me.id, otherId, true))}>Ya estamos juntos</button>
-            <button className="btn plain" disabled={busy} onClick={stop}>Dejar de buscar</button>
+            <button className="btn" disabled={busy} onClick={() => run(() => api.findTogether(code, me.id, otherId, true))}>We're together</button>
+            <button className="btn plain" disabled={busy} onClick={stop}>Stop looking</button>
           </div>
         </>
       )}

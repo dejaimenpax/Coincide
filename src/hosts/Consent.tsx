@@ -30,13 +30,13 @@ export function Consent({ id }: { id: string }) {
   };
   return (
     <section className="lu-card">
-      <div className="lu-card-head lu-between"><span>Antes de enseñarte con quién coincides</span><By /></div>
+      <div className="lu-card-head lu-between"><span>Before we show you who you have in common with</span><By /></div>
       <div className="lu-card-body lu-consent">
-        {state === "error" && <p role="alert">No he podido leer tu inscripción. Recarga la página.</p>}
-        {!facts ? state !== "error" && <p aria-busy="true">Leyendo tu inscripción…</p> : (
+        {state === "error" && <p role="alert">I couldn't read your registration. Reload the page.</p>}
+        {!facts ? state !== "error" && <p aria-busy="true">Reading your registration…</p> : (
           <>
-            <h3>Esto es lo que sabemos de ti</h3>
-            <p>{facts.length} datos de tu inscripción: estudios, trabajo, sitios, gustos y en qué puedes ayudar o quieres ayuda. Tu cargo no se enseña nunca.</p>
+            <h3>This is what we know about you</h3>
+            <p>{facts.length} items from your registration: studies, work, places, interests and what you can help with or want help with. Your job title is never shown.</p>
             {custom && <div className="lu-chips">
               {facts.map((f) => (
                 <button key={f.id} aria-pressed={!off.includes(f.id)} title={CATEGORIES[f.category].title} onClick={() => setOff(off.includes(f.id) ? off.filter((x) => x !== f.id) : [...off, f.id])}>
@@ -44,10 +44,10 @@ export function Consent({ id }: { id: string }) {
                 </button>
               ))}
             </div>}
-            <label className="lu-opt"><input type="checkbox" checked={linkedin} onChange={(e) => setLinkedin(e.target.checked)} /><span>Compartir mi LinkedIn con quien yo hable</span></label>
-            <button className="lu-btn" disabled={state === "saving"} onClick={share}>Aceptar y ver coincidencias</button>
-            <button className="lu-btn ghost" aria-expanded={custom} onClick={() => setCustom(!custom)}>{custom ? "Ocultar mis datos" : "Personalizar"}</button>
-            <button className="lu-talk" onClick={talk}>Prefiero contarlo charlando</button>
+            <label className="lu-opt"><input type="checkbox" checked={linkedin} onChange={(e) => setLinkedin(e.target.checked)} /><span>Share my LinkedIn with people I talk to</span></label>
+            <button className="lu-btn" disabled={state === "saving"} onClick={share}>Accept and see matches</button>
+            <button className="lu-btn ghost" aria-expanded={custom} onClick={() => setCustom(!custom)}>{custom ? "Hide my items" : "Customize"}</button>
+            <button className="lu-talk" onClick={talk}>I'd rather tell it in a chat</button>
           </>
         )}
       </div>

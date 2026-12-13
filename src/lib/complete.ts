@@ -6,15 +6,15 @@ interface Facet { id: string; points: number; label: string; more?: string; ask:
 const cat = (c: Category) => (f: Fact) => f.category === c;
 
 export const FACETS: Facet[] = [
-  { id: "estudios", points: 15, want: 1, is: cat("estudios"), label: "dónde has estudiado", ask: "¿Dónde has estudiado? También cuentan un Erasmus o un intercambio." },
-  { id: "trabajo", points: 15, want: 2, is: cat("trabajo"), label: "dónde trabajas y has trabajado", more: "en qué otros sitios has trabajado", ask: "¿Dónde trabajas, y en qué sitios has trabajado antes?" },
-  { id: "fun", points: 15, want: 3, is: cat("otro"), label: "fun facts sobre ti", more: "más fun facts sobre ti", ask: "¿Qué cosa tuya sorprende a la gente cuando la cuentas?" },
-  { id: "hobby", points: 15, want: 2, is: cat("hobby"), label: "tus hobbies", more: "algún otro hobby", ask: "¿Qué haces en tu tiempo libre? Hobbies, deportes, lo que sea." },
-  { id: "tema", points: 10, want: 1, is: cat("tema"), label: "qué temas te interesan", ask: "¿Qué tema te interesa tanto que podrías hablar horas de él?" },
-  { id: "evento", points: 10, want: 2, year: true, is: cat("evento"), label: "un concierto o un festival que recuerdes", more: "otro evento que recuerdes", ask: "¿Qué concierto, torneo o festival recuerdas bien? Si te acuerdas del año, mejor." },
-  { id: "vivido", points: 10, want: 1, year: true, is: cat("vivido"), label: "en qué ciudades has vivido", ask: "¿En qué sitios has vivido, y en qué años?" },
-  { id: "viaje", points: 5, want: 1, year: true, is: cat("viaje"), label: "un viaje que repetirías", ask: "¿Qué viaje volverías a hacer mañana, y cuándo fue?" },
-  { id: "origen", points: 5, want: 1, is: cat("origen"), label: "de dónde eres", ask: "¿De dónde eres?" },
+  { id: "estudios", points: 15, want: 1, is: cat("estudios"), label: "where you studied", ask: "Where did you study? An Erasmus or an exchange counts too." },
+  { id: "trabajo", points: 15, want: 2, is: cat("trabajo"), label: "where you work and have worked", more: "other places you've worked", ask: "Where do you work, and where have you worked before?" },
+  { id: "fun", points: 15, want: 3, is: cat("otro"), label: "fun facts about you", more: "more fun facts about you", ask: "What about you surprises people when you tell them?" },
+  { id: "hobby", points: 15, want: 2, is: cat("hobby"), label: "your hobbies", more: "another hobby", ask: "What do you do in your free time? Hobbies, sports, anything." },
+  { id: "tema", points: 10, want: 1, is: cat("tema"), label: "topics you're into", ask: "What topic are you so into that you could talk about it for hours?" },
+  { id: "evento", points: 10, want: 2, year: true, is: cat("evento"), label: "a concert or festival you remember", more: "another event you remember", ask: "Which concert, tournament or festival do you remember well? Even better if you remember the year." },
+  { id: "vivido", points: 10, want: 1, year: true, is: cat("vivido"), label: "cities you've lived in", ask: "Where have you lived, and in which years?" },
+  { id: "viaje", points: 5, want: 1, year: true, is: cat("viaje"), label: "a trip you'd do again", ask: "Which trip would you do again tomorrow, and when was it?" },
+  { id: "origen", points: 5, want: 1, is: cat("origen"), label: "where you're from", ask: "Where are you from?" },
 ];
 
 /** Cuánto lleva cada faceta (0 a 1) y qué le falta. Lo que la persona prefiere no contar ("skipped") no se le vuelve a pedir. Los facts ocultos también cuentan: ocultar no penaliza. */
@@ -27,7 +27,7 @@ export function completeness(facts: Fact[], skipped: string[] = []) {
     const worth = mine.map((f) => (t.year && !f.year && !home.has(normalize(f.label)) ? 2 / 3 : 1)).sort((a, b) => b - a).slice(0, t.want);
     const ratio = worth.reduce((a, b) => a + b, 0) / t.want;
     const noYear = t.year && mine.length >= t.want ? mine.find((f) => !f.year && !home.has(normalize(f.label))) : undefined;
-    return { ...t, ratio, missing: ratio >= 1 ? "" : noYear ? `en qué año fue lo de ${noYear.label}` : mine.length && t.more ? t.more : t.label };
+    return { ...t, ratio, missing: ratio >= 1 ? "" : noYear ? `what year ${noYear.label} was` : mine.length && t.more ? t.more : t.label };
   });
   return {
     percent: Math.round(parts.reduce((n, p) => n + p.points * p.ratio, 0)),

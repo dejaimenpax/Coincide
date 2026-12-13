@@ -4,6 +4,11 @@ import type { Attendee, Category, Fact } from "./types";
 const ALIASES: Record<string, string> = {
   "madrid open": "mutua madrid open",
   "open de madrid": "mutua madrid open",
+  "bologna": "bolonia",
+  "erasmus in bologna": "erasmus en bolonia",
+  "madrid marathon": "maraton de madrid",
+  "valencia marathon": "maraton de valencia",
+  "road cycling": "ciclismo de carretera",
   "mutua madrid open de tenis": "mutua madrid open",
   "torneo de tenis de madrid": "mutua madrid open",
   "mwc": "mobile world congress",
@@ -42,19 +47,14 @@ export function normalize(label: string): string {
     .replace(/[̀-ͯ]/g, "")
     .replace(/\b(19|20)\d{2}\b/g, "")
     .replace(/[^a-z0-9ñ ]+/g, " ")
-    .replace(/^(el|la|los|las|en|un|una)\s+/, "")
+    .replace(/^(el|la|los|las|en|un|una|the|a|an|in)\s+/, "")
     .replace(/\s+/g, " ")
     .trim();
   return ALIASES[s] ?? s;
 }
 
 function art(label: string, prep: "en" | "a"): string {
-  const n = normalize(label);
-  const fem = /^(final|behobia|feria|semana|noche|copa|vuelta|carrera|bienal|cumbre|conferencia|gala|fiesta)/.test(n);
-  const plural = /^(sanfermines|juegos|fallas|mundiales|premios)/.test(n) || /s$/.test(n.split(" ")[0]) && n.split(" ").length === 1;
-  const a = plural ? "los" : fem ? "la" : "el";
-  if (prep === "a" && a === "el") return `al ${label}`;
-  return `${prep} ${a} ${label}`;
+  return `${prep === "en" ? "at" : "to"} ${label}`;
 }
 
 const PLACE: Category[] = ["origen", "vivido", "viaje"];
@@ -71,16 +71,16 @@ function placeText(a: Fact, b: Fact, name: string): string {
   const x = b.label;
   const k = `${a.category}/${b.category}`;
   switch (k) {
-    case "origen/origen": return `Los dos sois de ${x}`;
-    case "vivido/vivido": return `Los dos habéis vivido en ${x}`;
-    case "viaje/viaje": return `Los dos habéis viajado a ${x}`;
-    case "origen/vivido": return `Tú eres de ${x} y ${name} vivió allí`;
-    case "vivido/origen": return `${name} es de ${x}, donde tú viviste`;
-    case "origen/viaje": return `${name} ha estado en ${x}, tu tierra`;
-    case "viaje/origen": return `${name} es de ${x}, donde estuviste de viaje`;
-    case "vivido/viaje": return `${name} viajó a ${x}, donde tú viviste`;
-    case "viaje/vivido": return `${name} vivió en ${x}, donde tú estuviste de viaje`;
-    default: return `Conexión con ${x}`;
+    case "origen/origen": return `You're both from ${x}`;
+    case "vivido/vivido": return `You've both lived in ${x}`;
+    case "viaje/viaje": return `You've both been to ${x}`;
+    case "origen/vivido": return `You're from ${x} and ${name} lived there`;
+    case "vivido/origen": return `${name} is from ${x}, where you lived`;
+    case "origen/viaje": return `${name} has been to ${x}, your hometown`;
+    case "viaje/origen": return `${name} is from ${x}, where you traveled`;
+    case "vivido/viaje": return `${name} traveled to ${x}, where you lived`;
+    case "viaje/vivido": return `${name} lived in ${x}, where you traveled`;
+    default: return `Connection with ${x}`;
   }
 }
 
@@ -106,7 +106,7 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
       let strong = false;
       if (goal) {
         const what = b.label.charAt(0).toLowerCase() + b.label.slice(1);
-        text = a.category === "busca" ? `${name} puede ayudarte con ${what}` : `Puedes ayudar a ${name} con ${what}`;
+        text = a.category === "busca" ? `${name} can help you with ${what}` : `You can help ${name} with ${what}`;
         score = 6; // por encima de cualquier pasado común
         strong = true;
       } else if (bothPlace) {
@@ -114,44 +114,44 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
         text = placeText(a, b, name);
         if (a.category === b.category && a.year && a.year === b.year && a.category !== "origen") {
           text = a.category === "vivido"
-            ? `Los dos vivisteis en ${b.label} en ${b.year}`
+            ? `You both lived in ${b.label} in ${b.year}`
             : /^camino/i.test(b.label)
-              ? `Los dos hicisteis el ${b.label} en ${b.year}`
-              : `Los dos estuvisteis en ${b.label} en ${b.year}`;
+              ? `You both did the ${b.label} in ${b.year}`
+              : `You were both in ${b.label} in ${b.year}`;
           score = 3;
           strong = true;
         }
       } else if (talk) {
-        text = a.category === b.category ? `Los dos hablaríais horas de ${b.label.toLowerCase()}` : `Podéis hablar de ${b.label.toLowerCase()}`;
+        text = a.category === b.category ? `You could both talk for hours about ${b.label.toLowerCase()}` : `You can talk about ${b.label.toLowerCase()}`;
         score = 2;
       } else if (a.category === "evento") {
         if (a.year && b.year && a.year === b.year) {
-          text = `Los dos estuvisteis ${art(b.label, "en")} ${b.year}`;
+          text = `You were both ${art(b.label, "en")} ${b.year}`;
           score = 3;
           strong = true;
         } else if (a.year && b.year) {
-          text = `Los dos habéis ido ${art(b.label, "a")} (tú en ${a.year}, ${name} en ${b.year})`;
+          text = `You've both been ${art(b.label, "a")} (you in ${a.year}, ${name} in ${b.year})`;
           score = 2;
         } else {
-          text = `Los dos habéis ido ${art(b.label, "a")}`;
+          text = `You've both been ${art(b.label, "a")}`;
           score = 2;
         }
       } else if (a.category === "hobby") {
-        text = `Compartís afición: ${b.label.toLowerCase()}`;
+        text = `You share a hobby: ${b.label.toLowerCase()}`;
         score = 1.5;
       } else if (a.category === "estudios") {
-        text = a.year && a.year === b.year ? `Los dos hicisteis ${b.label} en ${b.year}` : `Los dos hicisteis ${b.label}`;
+        text = a.year && a.year === b.year ? `You both did ${b.label} in ${b.year}` : `You both did ${b.label}`;
         score = a.year && a.year === b.year ? 3 : 2.5;
         strong = true;
       } else if (a.category === "trabajo") {
         const now = new Date().getFullYear();
         const from = Math.max(a.year ?? 0, b.year ?? 0), to = Math.min(a.until ?? now, b.until ?? now);
         const together = !!a.year && !!b.year && from <= to;
-        text = together ? `Coincidisteis en ${b.label} (${from === to ? from : `${from}–${to}`})` : `Los dos habéis trabajado en ${b.label}`;
+        text = together ? `You overlapped at ${b.label} (${from === to ? from : `${from}–${to}`})` : `You've both worked at ${b.label}`;
         score = together ? 3.5 : 2.5;
         strong = true;
       } else {
-        text = `Los dos: ${b.label}`;
+        text = `Both of you: ${b.label}`;
       }
       used.add(b.id);
       out.push({ mine: a, theirs: b, score, text, strong });

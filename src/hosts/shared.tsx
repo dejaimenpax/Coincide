@@ -13,7 +13,7 @@ import { useMatches, type Matches } from "./useMatches";
 
 type View = "onboarding" | "guest" | "host" | "signup";
 const PATH: Record<View, string> = { onboarding: "/onboarding", guest: "", host: "/organizador", signup: "/inscripcion" };
-const VIEWS: [View, string][] = [["guest", "Asistente"], ["host", "Organizador"]];
+const VIEWS: [View, string][] = [["guest", "Attendee"], ["host", "Organizer"]];
 
 /** Cabecera de la página: los logotipos cambian de plataforma y los enlaces, de vista. Toma los colores de cada web. */
 export function Frame({ host, view, children }: { host: Host; view: View; children: ReactNode }) {
@@ -21,12 +21,12 @@ export function Frame({ host, view, children }: { host: Host; view: View; childr
   return (
     <div className={`lu lu-${view} h-${host.id}`} data-host={view === "onboarding" ? host.id : undefined}>
       <header className="top">
-        <nav aria-label="Plataforma">
+        <nav aria-label="Platform">
           {HOST_IDS.map((id) => <a key={id} href={`#/${id}${before ? "/antes" : view === "signup" ? "" : PATH[view]}`} aria-label={HOSTS[id].name} aria-current={id === host.id || undefined}><HostLogo id={id} on={id === host.id} /></a>)}
         </nav>
-        <nav aria-label="Vista">
+        <nav aria-label="View">
           {VIEWS.map(([v, label]) => <a key={v} href={`#/${host.id}${PATH[v]}`} className={v === view ? "on" : ""} aria-current={v === view || undefined}>{label}</a>)}
-          <a href="#/demo">Escenarios</a>
+          <a href="#/demo">Scenarios</a>
           {host.id === "luma" && <LumaUser />}
         </nav>
       </header>
@@ -41,8 +41,8 @@ function LumaUser() {
   const id = local.inside() ?? local.getAs();
   useEffect(() => { api.event(CODE).then((r) => setU(r.attendees.find((a) => a.id === id) ?? null)).catch(() => {}); }, [id]);
   const photo = u && <Avatar src={u.photo} name={u.name} size={30} />;
-  if (u && id !== "demo-pablo") return <span role="img" aria-label={`Sesión iniciada: ${u.name}`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}>{photo}</span>;
-  return u && <a href="#/luma/inscripcion" aria-label={`Ver la inscripción de ${u.name}`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}>{photo}</a>;
+  if (u && id !== "demo-pablo") return <span role="img" aria-label={`Signed in: ${u.name}`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}>{photo}</span>;
+  return u && <a href="#/luma/inscripcion" aria-label={`See ${u.name}'s registration`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}>{photo}</a>;
 }
 
 /** Lo común a las tres páginas de evento: coincidencias, permisos del organizador y panel de Coincide. */
@@ -60,7 +60,7 @@ export function useEmbed(host: Host) {
     open: (id = "") => setOpen(id),
     panel: <>
       {show && m.status === "ready" && <Incoming code={CODE} meId={m.data.attendee.id} list={m.finding} onList={setFinding} onAccept={(id) => { setTurn((n) => n + 1); setOpen(`buscar/${id}`); }} />}
-      {open !== null && <Panel onClose={close} label="Coincide" back="Volver al evento">
+      {open !== null && <Panel onClose={close} label="Coincide" back="Back to the event">
         <iframe key={turn} title="Coincide" src={`/?embed=${host.id}#/e/${CODE}${open ? `/${open}` : ""}`} />
       </Panel>}
     </>,
@@ -71,7 +71,7 @@ export function Cover({ className = "" }: { className?: string }) {
   const [broken, setBroken] = useState(false);
   return broken
     ? <div className={`lu-cover lu-cover-fallback ${className}`}>Reinventing Networking</div>
-    : <img className={`lu-cover ${className}`} src={COVER} alt="Portada del evento" onError={() => setBroken(true)} />;
+    : <img className={`lu-cover ${className}`} src={COVER} alt="Event cover" onError={() => setBroken(true)} />;
 }
 
 /** El recordatorio de Coincide dentro del bloque de cada plataforma. */
@@ -84,14 +84,14 @@ export function HostReminder({ m, open }: { m: Matches; open: (id?: string) => v
     <button className="host-reminder" onClick={() => open(`buscar/${f.person.id}`)}>
       <Avatar src={f.person.photo} name={f.person.name} size={40} />
       <span style={{ flex: 1 }}><b>{line.title}</b><small>{line.sub}</small></span>
-      <em>Ver</em>
+      <em>View</em>
     </button>
   );
   if (!r.length) return null;
   return (
     <button className="host-reminder" onClick={() => open("perfil")}>
-      <span><b>{stepText(r[0], r[0].name)}</b><small>{reminderWhen(r[0])}{r.length > 1 ? `. Tienes ${r.length - 1} más` : ""}</small></span>
-      <em>Ver</em>
+      <span><b>{stepText(r[0], r[0].name)}</b><small>{reminderWhen(r[0])}{r.length > 1 ? `. You have ${r.length - 1} more` : ""}</small></span>
+      <em>View</em>
     </button>
   );
 }
@@ -100,14 +100,14 @@ export const By = () => <span className="lu-by"><Logo size={20} /> Coincide</spa
 
 export const About = () => (
   <section className="lu-about">
-    <div className="lu-label">Acerca del evento</div>
-    <h2>Un fin de semana para reinventar cómo nos conocemos</h2>
+    <div className="lu-label">About the event</div>
+    <h2>A weekend to reinvent how we meet</h2>
     <p>{DESCRIPTION}</p>
     <h2>Agenda</h2>
     <ul>
-      <li><b>Viernes 11.</b> Puertas a las 18:00, presentación del reto y formación de equipos.</li>
-      <li><b>Sábado 12.</b> Día de trabajo con mentores.</li>
-      <li><b>Domingo 13.</b> Demos a las 15:30 y cierre a las 17:00.</li>
+      <li><b>Friday 11.</b> Doors at 6:00 PM, challenge kickoff and team formation.</li>
+      <li><b>Saturday 12.</b> Work day with mentors.</li>
+      <li><b>Sunday 13.</b> Demos at 3:30 PM and closing at 5:00 PM.</li>
     </ul>
   </section>
 );

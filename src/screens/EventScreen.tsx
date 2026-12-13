@@ -76,7 +76,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
   // Pocas y buenas: el resto, solo si lo pide o si busca por nombre.
   const list = tab === "match" && !more && !q ? found.slice(0, TOP) : found;
 
-  if (error) return <p className="subtitle center" style={{ marginTop: 80 }}>{error}. <a href="#/">Volver</a></p>;
+  if (error) return <p className="subtitle center" style={{ marginTop: 80 }}>{error}. <a href="#/">Back</a></p>;
   if (!event) return <div style={{ display: "grid", placeItems: "center", height: "60vh", color: "var(--label2)" }}><span className="spinner" /></div>;
 
   if (!me)
@@ -96,7 +96,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       <Nav
         left={embedded ? null : <a className="brand" href="#/" style={{ textDecoration: "none", color: "inherit" }}><Logo size={30} /></a>}
         title={event.name}
-        right={<div className="head-links"><a className="inbox-link" href={`#/e/${code}/mensajes`} aria-label={replies ? `Mensajes, ${replies} sin contestar` : "Mensajes"}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden><path d="M4 5h16v11H9l-5 4z" /></svg>{replies > 0 && <i>{replies}</i>}</a><a className="me-link" href={`#/e/${code}/perfil`} aria-label="Tu perfil">{people && <span><Points id={`${code}/${me.id}`} value={people.points} hold={!!open} /> puntos</span>}<Avatar src={me.photo} name={me.name} size={34} /></a></div>}
+        right={<div className="head-links"><a className="inbox-link" href={`#/e/${code}/mensajes`} aria-label={replies ? `Messages, ${replies} unanswered` : "Messages"}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden><path d="M4 5h16v11H9l-5 4z" /></svg>{replies > 0 && <i>{replies}</i>}</a><a className="me-link" href={`#/e/${code}/perfil`} aria-label="Your profile">{people && <span><Points id={`${code}/${me.id}`} value={people.points} hold={!!open} /> points</span>}<Avatar src={me.photo} name={me.name} size={34} /></a></div>}
       />
       <div className="eyebrow">{[event.date, event.venue].filter(Boolean).join(" · ")}</div>
       <div className="large-title">{event.name}</div>
@@ -106,22 +106,22 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       <FindNotices code={code} list={finding} />
       <div className="hero-card pop">
         <Venn />
-        <div className="tag">Hola, {me.name.split(" ")[0]}</div>
-        <h2>{!withMatch.length ? "Aún nadie coincide contigo" : withMatch.length === 1 ? "Tienes que conocer a 1 persona" : `Tus ${Math.min(TOP, withMatch.length)} para conocer hoy`}</h2>
+        <div className="tag">Hi, {me.name.split(" ")[0]}</div>
+        <h2>{!withMatch.length ? "Nobody has anything in common with you yet" : withMatch.length === 1 ? "There's 1 person you should meet" : `Your ${Math.min(TOP, withMatch.length)} to meet today`}</h2>
         <p>
           {withMatch.length
-            ? "Ordenadas por lo que podéis hacer el uno por el otro y por lo que poca gente más comparte."
-            : "Añade más facts o vuelve en un rato: la sala se va llenando."}
+            ? "Sorted by what you can do for each other and by what few other people share."
+            : "Add more facts or come back in a while: the room is filling up."}
         </p>
       </div>
 
       <div className="segmented">
-        <button className={tab === "match" ? "on" : ""} onClick={() => setTab("match")}>Coincidís ({withMatch.length})</button>
+        <button className={tab === "match" ? "on" : ""} onClick={() => setTab("match")}>In common ({withMatch.length})</button>
         <button className={tab === "all" ? "on" : ""} onClick={() => setTab("all")}>Todos ({others.length})</button>
       </div>
       <div className="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-        <input placeholder="Buscar por nombre" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input placeholder="Search by name" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
 
       <div className="people">
@@ -131,7 +131,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
             <div style={{ flex: 1, minWidth: 0 }}>
               <div className="person-name">
                 {a.name}
-                {talked(a.id) ? <span className="person-count">HABLADO</span> : matches.length > 0 && <span className="person-count">{matches.length} EN COMÚN</span>}
+                {talked(a.id) ? <span className="person-count">TALKED</span> : matches.length > 0 && <span className="person-count">{matches.length} IN COMMON</span>}
               </div>
               {matches.slice(0, 3).map((m) => (
                 <div key={m.theirs.id} className={`match-line ${m.strong ? "strong" : ""}`}>
@@ -141,18 +141,18 @@ export function EventScreen({ code, person }: { code: string; person?: string })
               {matches.length === 0 && (
                 <div className="muted-facts">{a.facts.slice(0, 3).map((f) => f.label).join(" · ")}</div>
               )}
-              {matches.length > 3 && <div className="muted-facts">y {matches.length - 3} más</div>}
+              {matches.length > 3 && <div className="muted-facts">and {matches.length - 3} more</div>}
             </div>
           </button>
         ))}
-        {list.length < found.length && <button className="btn plain" onClick={() => setMore(true)}>Ver {found.length - list.length} más</button>}
-        {list.length === 0 && <p className="subtitle center">Nadie por aquí todavía.</p>}
+        {list.length < found.length && <button className="btn plain" onClick={() => setMore(true)}>See {found.length - list.length} more</button>}
+        {list.length === 0 && <p className="subtitle center">Nobody here yet.</p>}
       </div>
 
       <div style={{ height: 90 }} />
       {chatOn() && !askOpen && !open && (
         <button className="fab" onClick={() => setAskOpen(true)}>
-          <Logo size={24} stroke="#fff" accent="#fff" /> Pregúntale a Coincide
+          <Logo size={24} stroke="#fff" accent="#fff" /> Ask Coincide
         </button>
       )}
       {askOpen && (
@@ -220,23 +220,23 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
           <Avatar src={a.photo} name={a.name} size={128} />
         </div>
         <div className="sheet-name">{a.name}</div>
-        <div className="row-sub">{talked ? `Hablasteis ${dayName(dayOf(talked.at)).replace(/^(\d)/, "el $1")}` : "Busca su cara en la sala"}</div>
+        <div className="row-sub">{talked ? `You talked ${dayName(dayOf(talked.at)).replace(/^(\w{3} \d)/, "on $1")}` : "Look for their face in the room"}</div>
       </div>
 
       {talked ? (
-        <div className="sheet-note"><TalkNote code={code} meId={me.id} p={talked} onChange={onPeople} /><Useful code={code} meId={me.id} p={talked} onChange={onPeople} /><a className="btn" style={{ textDecoration: "none" }} href={`#/e/${code}/mensajes/${a.id}`}>Escribir a {first}</a></div>
+        <div className="sheet-note"><TalkNote code={code} meId={me.id} p={talked} onChange={onPeople} /><Useful code={code} meId={me.id} p={talked} onChange={onPeople} /><a className="btn" style={{ textDecoration: "none" }} href={`#/e/${code}/mensajes/${a.id}`}>Write to {first}</a></div>
       ) : (
         <div className="find-cta">
-          {finding && finding.status !== "expired" ? <a className="btn" href={`#/e/${code}/buscar/${a.id}`}>{finding.status === "accepted" ? `Encontrar a ${first}` : finding.sent ? `Esperando a ${first}` : `${first} te está buscando`}</a>
-            : matches.length > 0 && !a.noFind && <><button className="btn" disabled={loading} onClick={search}>Buscar a {first}</button><p>Le llega un aviso. Si acepta, os decís dónde estáis.</p></>}
-          {a.noFind && <p>{first} prefiere que no le busquen. Si os cruzáis, salúdale.</p>}
-          <button className="btn secondary" onClick={() => setAsking(true)}>Ya hemos hablado</button>
+          {finding && finding.status !== "expired" ? <a className="btn" href={`#/e/${code}/buscar/${a.id}`}>{finding.status === "accepted" ? `Find ${first}` : finding.sent ? `Waiting for ${first}` : `${first} is looking for you`}</a>
+            : matches.length > 0 && !a.noFind && <><button className="btn" disabled={loading} onClick={search}>Look for {first}</button><p>They get a ping. If they accept, you tell each other where you are.</p></>}
+          {a.noFind && <p>{first} prefers not to be found. If you run into each other, say hello.</p>}
+          <button className="btn secondary" onClick={() => setAsking(true)}>We've talked</button>
         </div>
       )}
 
       {matches.length > 0 && (
         <>
-          <div className="section-header">Lo que compartís</div>
+          <div className="section-header">What you share</div>
           <div className="group">
             {matches.map((m) => (
               <div className="row" key={m.theirs.id}>
@@ -245,7 +245,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
               </div>
             ))}
           </div>
-          <div className="section-header">Para romper el hielo</div>
+          <div className="section-header">To break the ice</div>
           {opener ? (
             <>
               {why && <p className="subtitle center">{why}</p>}
@@ -254,7 +254,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
           ) : (
             <div style={{ padding: "0 20px" }}>
               <button className="btn secondary" onClick={getOpener} disabled={loading}>
-                {loading ? <span className="spinner" /> : `¿Cómo saludo a ${first}?`}
+                {loading ? <span className="spinner" /> : `How do I say hello to ${first}?`}
               </button>
             </div>
           )}
@@ -263,7 +263,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
 
       <FactsList facts={a.facts} exclude={new Set(matches.map((m) => m.theirs.id))} />
       <div style={{ padding: "18px 20px 0" }}>
-        <button className="btn plain" onClick={onClose}>Cerrar</button>
+        <button className="btn plain" onClick={onClose}>Close</button>
       </div>
       {toast}
     </Sheet>

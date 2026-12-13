@@ -33,29 +33,29 @@ export function Scout() {
 
   if (!res) return (
     <section className="lu-section">
-      <h2>Perfiles recomendados</h2>
-      {error ? <><p role="alert">{error}</p><button className="or-btn" onClick={load}>Reintentar</button></> : <p role="status">Buscando perfiles para tu evento…</p>}
+      <h2>Recommended profiles</h2>
+      {error ? <><p role="alert">{error}</p><button className="or-btn" onClick={load}>Retry</button></> : <p role="status">Looking for profiles for your event…</p>}
     </section>
   );
 
   const c = res.criteria;
   const filters = [
-    c.onlyAreas.length && `solo ${c.onlyAreas.join(", ")}`, c.onlyCities.length && `solo de ${c.onlyCities.join(", ")}`,
-    c.noAreas.length && `sin ${c.noAreas.join(", ")}`, c.noCities.length && `nadie de ${c.noCities.join(", ")}`,
-    c.removed.length && `${c.removed.length} ${c.removed.length === 1 ? "quitada" : "quitadas"} a mano`,
+    c.onlyAreas.length && `only ${c.onlyAreas.join(", ")}`, c.onlyCities.length && `only from ${c.onlyCities.join(", ")}`,
+    c.noAreas.length && `without ${c.noAreas.join(", ")}`, c.noCities.length && `nobody from ${c.noCities.join(", ")}`,
+    c.removed.length && `${c.removed.length} removed by hand`,
   ].filter(Boolean).join(" · ");
 
   return (
     <section className="sc">
       <div className="sc-head">
-        <h2>{res.total === 1 ? "La persona que mejor encaja" : `Los ${res.people.length} que mejor encajan`}</h2>
-        <p>Elegidos entre {res.pool} perfiles según la descripción de tu evento: eventos parecidos a los que han ido y sector afín.{filters && ` Filtros: ${filters}.`}</p>
+        <h2>{res.total === 1 ? "The best-fitting person" : `The ${res.people.length} best fits`}</h2>
+        <p>Chosen from {res.pool} profiles based on your event description: similar events they've been to and a related sector.{filters && ` Filters: ${filters}.`}</p>
         <div className="sc-chat" aria-live="polite">
           {chat.map((l, i) => <p key={i} className={l.mine ? "mine" : ""}>{l.text}</p>)}
         </div>
         <form className="lu-link" onSubmit={ask}>
-          <input aria-label="Pide cambios en la lista" maxLength={500} placeholder="Solo gente de Madrid, más perfiles de finanzas, quita a…" value={text} onChange={(e) => setText(e.target.value)} />
-          <button disabled={busy || !text.trim()}>{busy ? "Ajustando…" : "Enviar"}</button>
+          <input aria-label="Ask for changes to the list" maxLength={500} placeholder="Only people from Madrid, more finance profiles, remove…" value={text} onChange={(e) => setText(e.target.value)} />
+          <button disabled={busy || !text.trim()}>{busy ? "Adjusting…" : "Send"}</button>
         </form>
         {error && <p role="alert">{error}</p>}
       </div>
@@ -65,15 +65,15 @@ export function Scout() {
             <div className="sc-who">
               <Avatar src={p.photo} name={p.name} size={52} />
               <div><b>{p.name}</b><span>{p.area} · {p.city}</span></div>
-              <em aria-label={`Puesto ${i + 1}`}>{i + 1}</em>
+              <em aria-label={`Rank ${i + 1}`}>{i + 1}</em>
             </div>
-            <p>{p.hits.length === 1 ? "1 evento parecido" : `${p.hits.length} eventos parecidos`}{c.areas.includes(p.area) && <i>Sector afín</i>}</p>
+            <p>{p.hits.length === 1 ? "1 similar event" : `${p.hits.length} similar events`}{c.areas.includes(p.area) && <i>Related sector</i>}</p>
             <div className="sc-tags">{p.hits.map((h) => <span key={h.label + h.year}>{h.label} · {h.year}</span>)}</div>
-            <button className="or-btn" disabled={invited.includes(p.id)} onClick={() => setInvited([...invited, p.id])}>{invited.includes(p.id) ? "✓ Invitado" : "Invitar"}</button>
+            <button className="or-btn" disabled={invited.includes(p.id)} onClick={() => setInvited([...invited, p.id])}>{invited.includes(p.id) ? "✓ Invited" : "Invite"}</button>
           </li>
         ))}
       </ul>
-      {invited.length > 0 && <p className="lu-note" role="status">{invited.length === 1 ? "1 invitación marcada" : `${invited.length} invitaciones marcadas`}. En la demo no se envían.</p>}
+      {invited.length > 0 && <p className="lu-note" role="status">{invited.length === 1 ? "1 invitation marked" : `${invited.length} invitations marked`}. They aren't sent in the demo.</p>}
     </section>
   );
 }

@@ -7,7 +7,7 @@ import { completeness } from "../lib/complete";
 import type { Fact } from "../lib/types";
 
 interface State { step: "chat" | "lista"; msgs: TalkMsg[]; facts: Fact[]; skipped: string[] }
-const MORE = "Dime, ¿qué más cambio?";
+const MORE = "Go ahead, what else should I change?";
 const same = (a: Fact, b: Fact) => a.visible === b.visible && tag(a) === tag(b) && (a.detail ?? "") === (b.detail ?? "");
 
 /** Qué ha cambiado en un turno, para enseñarlo en el chat. */
@@ -16,9 +16,9 @@ const changes = (prev: Fact[], next: Fact[]) => {
   return [
     ...next.filter((f) => !old.has(f.id) || !same(old.get(f.id)!, f)).map((f) => {
       const was = old.get(f.id);
-      return was && was.visible !== f.visible ? `${tag(f)} (${f.visible ? "visible" : "oculto"})` : tag(f);
+      return was && was.visible !== f.visible ? `${tag(f)} (${f.visible ? "visible" : "hidden"})` : tag(f);
     }),
-    ...prev.filter((f) => !now.has(f.id)).map((f) => `${tag(f)} (quitado)`),
+    ...prev.filter((f) => !now.has(f.id)).map((f) => `${tag(f)} (removed)`),
   ];
 };
 
@@ -35,7 +35,7 @@ export function FactsChat({ code, fill }: { code: string; fill?: boolean }) {
     } catch { /* empieza de cero */ }
     const skipped = local.getSkipped(code);
     const ask = fill && completeness(me.facts, skipped).missing[0];
-    return { step: "chat", skipped, facts: me.facts, msgs: [{ role: "assistant", fresh: true, content: ask ? `Vamos a completar tu perfil. ${ask.ask}` : "¿Qué quieres cambiar de tus facts? Puedo añadir, corregir, quitar u ocultar lo que me digas." }] };
+    return { step: "chat", skipped, facts: me.facts, msgs: [{ role: "assistant", fresh: true, content: ask ? `Let's complete your profile. ${ask.ask}` : "What do you want to change in your facts? I can add, correct, remove or hide whatever you tell me." }] };
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -55,27 +55,27 @@ export function FactsChat({ code, fill }: { code: string; fill?: boolean }) {
   }
 
   if (s.step === "chat") return (
-    <TalkChat msgs={s.msgs} setMsgs={(f) => setS((c) => c && { ...c, msgs: f(c.msgs) })} canFinish canSkip={fill} endLabel="Revisar y guardar" addedLabel="Cambios"
+    <TalkChat msgs={s.msgs} setMsgs={(f) => setS((c) => c && { ...c, msgs: f(c.msgs) })} canFinish canSkip={fill} endLabel="Review and save" addedLabel="Changes"
       ask={(history) => api.onboard(code, { name: me.name, history, facts: s.facts, skipped: s.skipped, edit: fill ? "fill" : true })}
       onReply={(r) => { patch({ facts: r.facts, skipped: r.skipped }); return changes(s.facts, r.facts); }}
       top={<Completeness id={code} facts={s.facts} skipped={s.skipped} />}
-      left={<button className="text-link" onClick={leave}>Cancelar</button>}
-      notice="Claude, de Anthropic, lee lo que escribas para cambiar tus facts. Nadie ve los cambios hasta que los guardes."
+      left={<button className="text-link" onClick={leave}>Cancel</button>}
+      notice="Claude, by Anthropic, reads what you write to change your facts. Nobody sees the changes until you save them."
       onFinish={() => patch({ step: "lista" })} />
   );
 
   return (
     <main className="ob ob-summary pop">
-      <h1>Así quedan tus facts</h1>
-      <p>Los asistentes solo ven los que dejes marcados.</p>
+      <h1>This is how your facts look</h1>
+      <p>Attendees only see the ones you leave checked.</p>
       <Completeness id={code} facts={s.facts} skipped={s.skipped} />
       <FactTags facts={s.facts} onToggle={(id) => patch({ facts: s.facts.map((x) => (x.id === id ? { ...x, visible: !x.visible } : x)) })} onRemove={(id) => patch({ facts: s.facts.filter((x) => x.id !== id) })} />
-      {!s.facts.length && <p>No queda ninguno. Cuéntame algo para poder encontrar coincidencias.</p>}
+      {!s.facts.length && <p>There are none left. Tell me something so I can find matches.</p>}
       {error && <div className="ob-error" role="alert">{error}</div>}
       <div className="ob-actions">
-        <button className="btn" disabled={saving || !s.facts.length} onClick={save}>{saving ? <span className="spinner" /> : "Guardar"}</button>
-        <button className="btn secondary" onClick={() => patch({ step: "chat", msgs: s.msgs.at(-1)?.content === MORE ? s.msgs : [...s.msgs, { role: "assistant", content: MORE, fresh: true }] })}>Cambiar algo más</button>
-        <button className="btn plain" onClick={leave}>Cancelar</button>
+        <button className="btn" disabled={saving || !s.facts.length} onClick={save}>{saving ? <span className="spinner" /> : "Save"}</button>
+        <button className="btn secondary" onClick={() => patch({ step: "chat", msgs: s.msgs.at(-1)?.content === MORE ? s.msgs : [...s.msgs, { role: "assistant", content: MORE, fresh: true }] })}>Change something else</button>
+        <button className="btn plain" onClick={leave}>Cancel</button>
       </div>
     </main>
   );

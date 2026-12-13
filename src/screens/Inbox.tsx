@@ -20,7 +20,7 @@ export function Inbox({ code, otherId }: { code: string; otherId?: string }) {
   useEffect(() => { load(); const t = setInterval(load, 5000); return () => clearInterval(t); }, [load]);
 
   const p = data?.people.find((x) => x.id === otherId);
-  const back = <a className="nav-btn" href={otherId ? `#/e/${code}/mensajes` : `#/e/${code}`} style={{ textDecoration: "none" }}><Chevron /> {otherId ? "Mensajes" : "La sala"}</a>;
+  const back = <a className="nav-btn" href={otherId ? `#/e/${code}/mensajes` : `#/e/${code}`} style={{ textDecoration: "none" }}><Chevron /> {otherId ? "Messages" : "The room"}</a>;
   if (!me || !data) return <><Nav left={back} /><p className="subtitle center" style={{ marginTop: 80 }}>{error || <span className="spinner" style={{ display: "inline-block" }} />}</p></>;
 
   const later = () => { const d = new Date(`${today()}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 2); setDemoDay(d.toISOString().slice(0, 10)); setDay(demoDay()); };
@@ -38,14 +38,14 @@ export function Inbox({ code, otherId }: { code: string; otherId?: string }) {
   return (
     <>
       <Nav left={back} />
-      <h1 className="me-h2">Mensajes</h1>
-      {!data.people.length && <p className="subtitle">Cuando hables con alguien y confirmes su código, podrás escribirle desde aquí.</p>}
+      <h1 className="me-h2">Messages</h1>
+      {!data.people.length && <p className="subtitle">When you talk to someone and confirm their code, you'll be able to message them from here.</p>}
       <div className="people">
         {[...data.people].sort((a, b) => rank(b) - rank(a)).map((x) => (
           <a key={x.id} className="met-row inbox-row" href={`#/e/${code}/mensajes/${x.id}`}>
             <Avatar src={x.photo} name={x.name} size={48} />
-            <span><b>{x.name}</b><small>{x.messages.at(-1)?.text ?? "Aún no le has escrito"}</small></span>
-            {x.messages.length > 0 && <em className={rank(x) === 2 ? "hot" : ""}>{rank(x) === 2 ? "Te ha respondido" : "Sin respuesta"}</em>}
+            <span><b>{x.name}</b><small>{x.messages.at(-1)?.text ?? "You haven't written yet"}</small></span>
+            {x.messages.length > 0 && <em className={rank(x) === 2 ? "hot" : ""}>{rank(x) === 2 ? "Replied" : "No reply"}</em>}
           </a>
         ))}
       </div>

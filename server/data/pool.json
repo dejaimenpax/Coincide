@@ -3,7 +3,7 @@
     "id": "R001",
     "name": "Marisol T.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/49.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Sevilla",
     "events": [
       {
@@ -16,7 +16,7 @@
     "id": "R002",
     "name": "Amparo N.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/48.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Sevilla",
     "events": [
       {
@@ -33,7 +33,7 @@
     "id": "R003",
     "name": "Paula M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/88.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Sevilla",
     "events": [
       {
@@ -46,7 +46,7 @@
     "id": "R006",
     "name": "Rubén L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/90.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Madrid",
     "events": [
       {
@@ -63,11 +63,11 @@
     "id": "R007",
     "name": "Iryna D.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/47.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2025
       }
     ]
@@ -76,7 +76,7 @@
     "id": "R009",
     "name": "Andrea S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/1.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Valencia",
     "events": [
       {
@@ -97,11 +97,11 @@
     "id": "R011",
     "name": "Toni E.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/2.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Valencia",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       }
     ]
@@ -110,7 +110,7 @@
     "id": "R013",
     "name": "Florencia R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/74.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Málaga",
     "events": [
       {
@@ -122,7 +122,7 @@
         "year": 2024
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       }
     ]
@@ -131,7 +131,7 @@
     "id": "R015",
     "name": "Elisa H.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/86.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Zaragoza",
     "events": [
       {
@@ -144,11 +144,11 @@
     "id": "R016",
     "name": "Graham H.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/32.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2023
       },
       {
@@ -165,7 +165,7 @@
     "id": "R017",
     "name": "Natalia V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/71.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Barcelona",
     "events": [
       {
@@ -178,7 +178,7 @@
     "id": "R018",
     "name": "Mireia S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/36.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "Barcelona",
     "events": [
       {
@@ -191,7 +191,7 @@
     "id": "R024",
     "name": "Ainhoa Z.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/78.jpg",
-    "area": "Educación",
+    "area": "Education",
     "city": "Bilbao",
     "events": [
       {
@@ -204,11 +204,11 @@
     "id": "R025",
     "name": "Asier B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/99.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Bilbao",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2025
       }
     ]
@@ -217,11 +217,11 @@
     "id": "R028",
     "name": "Sergio M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/28.jpg",
-    "area": "Derecho y consultoría",
+    "area": "Law and consulting",
     "city": "Madrid",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2023
       },
       {
@@ -234,7 +234,7 @@
     "id": "R029",
     "name": "Claudia R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/25.jpg",
-    "area": "Derecho y consultoría",
+    "area": "Law and consulting",
     "city": "Madrid",
     "events": [
       {
@@ -251,7 +251,7 @@
     "id": "R030",
     "name": "Daniel S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/9.jpg",
-    "area": "Derecho y consultoría",
+    "area": "Law and consulting",
     "city": "Madrid",
     "events": [
       {
@@ -268,11 +268,11 @@
     "id": "R032",
     "name": "Laia F.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/99.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2024
       }
     ]
@@ -281,7 +281,7 @@
     "id": "R033",
     "name": "Marc B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/9.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Barcelona",
     "events": [
       {
@@ -289,7 +289,7 @@
         "year": 2024
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
@@ -302,7 +302,7 @@
     "id": "R034",
     "name": "Inma L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/68.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Bilbao",
     "events": [
       {
@@ -315,7 +315,7 @@
     "id": "R035",
     "name": "Jon A.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/93.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Bilbao",
     "events": [
       {
@@ -332,7 +332,7 @@
     "id": "R038",
     "name": "Rubén H.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/78.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Madrid",
     "events": [
       {
@@ -349,7 +349,7 @@
     "id": "R040",
     "name": "Vicente S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/80.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Valencia",
     "events": [
       {
@@ -370,7 +370,7 @@
     "id": "R041",
     "name": "Rocío M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/38.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Sevilla",
     "events": [
       {
@@ -378,7 +378,7 @@
         "year": 2024
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2023
       }
     ]
@@ -387,7 +387,7 @@
     "id": "R042",
     "name": "Manuel C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/90.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Sevilla",
     "events": [
       {
@@ -404,7 +404,7 @@
     "id": "R043",
     "name": "Paola R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/85.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Murcia",
     "events": [
       {
@@ -417,7 +417,7 @@
     "id": "R044",
     "name": "Hugo S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/93.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Murcia",
     "events": [
       {
@@ -434,7 +434,7 @@
     "id": "R045",
     "name": "Fuensanta L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/25.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Murcia",
     "events": [
       {
@@ -451,7 +451,7 @@
     "id": "R046",
     "name": "Celia G.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/27.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Madrid",
     "events": [
       {
@@ -468,7 +468,7 @@
     "id": "R048",
     "name": "Sara L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/74.jpg",
-    "area": "Derecho y consultoría",
+    "area": "Law and consulting",
     "city": "Zaragoza",
     "events": [
       {
@@ -485,7 +485,7 @@
     "id": "R049",
     "name": "Fernando G.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/90.jpg",
-    "area": "Derecho y consultoría",
+    "area": "Law and consulting",
     "city": "Zaragoza",
     "events": [
       {
@@ -502,11 +502,11 @@
     "id": "R050",
     "name": "Raúl B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/39.jpg",
-    "area": "Derecho y consultoría",
+    "area": "Law and consulting",
     "city": "Zaragoza",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       },
       {
@@ -519,11 +519,11 @@
     "id": "R052",
     "name": "Mercedes A.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/89.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "Madrid",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       },
       {
@@ -536,15 +536,15 @@
     "id": "R053",
     "name": "Iker S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/42.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "Madrid",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       },
       {
@@ -557,7 +557,7 @@
     "id": "R054",
     "name": "Daniela P.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/74.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "Valencia",
     "events": [
       {
@@ -574,11 +574,11 @@
     "id": "R055",
     "name": "Rebeca F.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/27.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "Valencia",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2025
       },
       {
@@ -591,11 +591,11 @@
     "id": "R058",
     "name": "Valeria T.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/29.jpg",
-    "area": "Ciencia e investigación",
+    "area": "Science and research",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2024
       }
     ]
@@ -604,7 +604,7 @@
     "id": "R059",
     "name": "Samira E.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/71.jpg",
-    "area": "Ciencia e investigación",
+    "area": "Science and research",
     "city": "Granada",
     "events": [
       {
@@ -621,11 +621,11 @@
     "id": "R060",
     "name": "Inés O.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/85.jpg",
-    "area": "Agroalimentación",
+    "area": "Agrifood",
     "city": "Granada",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2024
       }
     ]
@@ -634,7 +634,7 @@
     "id": "R061",
     "name": "Rocío A.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/86.jpg",
-    "area": "Educación",
+    "area": "Education",
     "city": "Sevilla",
     "events": [
       {
@@ -651,11 +651,11 @@
     "id": "R062",
     "name": "Nerea R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/71.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Sevilla",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2025
       }
     ]
@@ -664,19 +664,19 @@
     "id": "R063",
     "name": "Fernando C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/28.jpg",
-    "area": "Educación",
+    "area": "Education",
     "city": "Sevilla",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2024
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2025
       }
     ]
@@ -685,7 +685,7 @@
     "id": "R064",
     "name": "Tomás H.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/54.jpg",
-    "area": "Educación",
+    "area": "Education",
     "city": "Salamanca",
     "events": [
       {
@@ -693,7 +693,7 @@
         "year": 2023
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2023
       }
     ]
@@ -702,7 +702,7 @@
     "id": "R065",
     "name": "Óscar N.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/75.jpg",
-    "area": "Ciencia e investigación",
+    "area": "Science and research",
     "city": "Salamanca",
     "events": [
       {
@@ -710,7 +710,7 @@
         "year": 2023
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       }
     ]
@@ -719,7 +719,7 @@
     "id": "R066",
     "name": "Ignacio R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/32.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "Madrid",
     "events": [
       {
@@ -727,7 +727,7 @@
         "year": 2024
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2025
       },
       {
@@ -740,7 +740,7 @@
     "id": "R067",
     "name": "Noelia C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/68.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "Madrid",
     "events": [
       {
@@ -757,11 +757,11 @@
     "id": "R068",
     "name": "Brais T.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/9.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "A Coruña",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       }
     ]
@@ -770,15 +770,15 @@
     "id": "R069",
     "name": "Uxía M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/38.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "A Coruña",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2024
       }
     ]
@@ -787,7 +787,7 @@
     "id": "R070",
     "name": "Álvaro V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/35.jpg",
-    "area": "Sector público y tercer sector",
+    "area": "Public sector and nonprofits",
     "city": "Valladolid",
     "events": [
       {
@@ -800,7 +800,7 @@
     "id": "R071",
     "name": "Yolanda S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/59.jpg",
-    "area": "Sector público y tercer sector",
+    "area": "Public sector and nonprofits",
     "city": "Valladolid",
     "events": [
       {
@@ -813,11 +813,11 @@
     "id": "R072",
     "name": "Hugo M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/93.jpg",
-    "area": "Sector público y tercer sector",
+    "area": "Public sector and nonprofits",
     "city": "Valladolid",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2025
       },
       {
@@ -834,7 +834,7 @@
     "id": "R073",
     "name": "Héctor B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/78.jpg",
-    "area": "Ciencia e investigación",
+    "area": "Science and research",
     "city": "Valencia",
     "events": [
       {
@@ -842,7 +842,7 @@
         "year": 2024
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2024
       },
       {
@@ -855,7 +855,7 @@
     "id": "R075",
     "name": "Elisa C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/77.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "Valencia",
     "events": [
       {
@@ -863,11 +863,11 @@
         "year": 2024
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       }
     ]
@@ -876,7 +876,7 @@
     "id": "R076",
     "name": "Sergio T.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/75.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Madrid",
     "events": [
       {
@@ -889,15 +889,15 @@
     "id": "R078",
     "name": "Marcos P.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/62.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Madrid",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       }
     ]
@@ -906,7 +906,7 @@
     "id": "R079",
     "name": "Enric S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/9.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Barcelona",
     "events": [
       {
@@ -914,7 +914,7 @@
         "year": 2023
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2025
       }
     ]
@@ -923,7 +923,7 @@
     "id": "R080",
     "name": "Mireia F.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/2.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Barcelona",
     "events": [
       {
@@ -935,7 +935,7 @@
         "year": 2023
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       }
     ]
@@ -944,7 +944,7 @@
     "id": "R082",
     "name": "Lucía V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/74.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Madrid",
     "events": [
       {
@@ -957,7 +957,7 @@
     "id": "R084",
     "name": "Adam N.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/35.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Valencia",
     "events": [
       {
@@ -974,15 +974,15 @@
     "id": "R085",
     "name": "Vicente R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/93.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Valencia",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2025
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2023
       },
       {
@@ -995,7 +995,7 @@
     "id": "R086",
     "name": "Juliana R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/56.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Bilbao",
     "events": [
       {
@@ -1003,7 +1003,7 @@
         "year": 2025
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       }
     ]
@@ -1012,7 +1012,7 @@
     "id": "R087",
     "name": "Óscar L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/28.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Bilbao",
     "events": [
       {
@@ -1020,7 +1020,7 @@
         "year": 2024
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2025
       }
     ]
@@ -1029,7 +1029,7 @@
     "id": "R088",
     "name": "Macarena M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/74.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Sevilla",
     "events": [
       {
@@ -1042,11 +1042,11 @@
     "id": "R089",
     "name": "Hugo N.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/96.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Sevilla",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       }
     ]
@@ -1055,7 +1055,7 @@
     "id": "R090",
     "name": "Pilar D.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/2.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Sevilla",
     "events": [
       {
@@ -1072,7 +1072,7 @@
     "id": "R091",
     "name": "Glòria P.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/71.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Barcelona",
     "events": [
       {
@@ -1080,7 +1080,7 @@
         "year": 2023
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2024
       },
       {
@@ -1093,11 +1093,11 @@
     "id": "R092",
     "name": "Matías F.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/24.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
@@ -1110,7 +1110,7 @@
     "id": "R093",
     "name": "Tomeu R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/39.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Palma",
     "events": [
       {
@@ -1118,7 +1118,7 @@
         "year": 2025
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2024
       },
       {
@@ -1131,7 +1131,7 @@
     "id": "R094",
     "name": "Valeria C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/25.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Palma",
     "events": [
       {
@@ -1144,7 +1144,7 @@
     "id": "R095",
     "name": "Adrián L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/60.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Madrid",
     "events": [
       {
@@ -1152,11 +1152,11 @@
         "year": 2024
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2024
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       }
     ]
@@ -1165,7 +1165,7 @@
     "id": "R096",
     "name": "Xavi M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/96.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Barcelona",
     "events": [
       {
@@ -1173,7 +1173,7 @@
         "year": 2025
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2023
       }
     ]
@@ -1182,11 +1182,11 @@
     "id": "R097",
     "name": "Claudia G.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/68.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Madrid",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
@@ -1199,7 +1199,7 @@
     "id": "R098",
     "name": "Noelia M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/40.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Granada",
     "events": [
       {
@@ -1216,7 +1216,7 @@
     "id": "R099",
     "name": "Salma B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/86.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Granada",
     "events": [
       {
@@ -1224,7 +1224,7 @@
         "year": 2024
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2025
       }
     ]
@@ -1233,7 +1233,7 @@
     "id": "R100",
     "name": "Richard K.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/90.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Granada",
     "events": [
       {
@@ -1254,7 +1254,7 @@
     "id": "R101",
     "name": "Koldo E.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/28.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "San Sebastián",
     "events": [
       {
@@ -1262,7 +1262,7 @@
         "year": 2025
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       }
     ]
@@ -1271,11 +1271,11 @@
     "id": "R102",
     "name": "Andrés P.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/96.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "San Sebastián",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2024
       },
       {
@@ -1288,11 +1288,11 @@
     "id": "R103",
     "name": "Luciana R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/25.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "San Sebastián",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2025
       },
       {
@@ -1309,11 +1309,11 @@
     "id": "R104",
     "name": "Arantxa L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/27.jpg",
-    "area": "Agroalimentación",
+    "area": "Agrifood",
     "city": "Logroño",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       },
       {
@@ -1326,7 +1326,7 @@
     "id": "R105",
     "name": "Rafael M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/46.jpg",
-    "area": "Agroalimentación",
+    "area": "Agrifood",
     "city": "Logroño",
     "events": [
       {
@@ -1334,7 +1334,7 @@
         "year": 2023
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       }
     ]
@@ -1343,7 +1343,7 @@
     "id": "R107",
     "name": "Daniela C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/85.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Palma",
     "events": [
       {
@@ -1364,7 +1364,7 @@
     "id": "R108",
     "name": "Ingrid W.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/85.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Las Palmas de Gran Canaria",
     "events": [
       {
@@ -1376,7 +1376,7 @@
         "year": 2023
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       }
     ]
@@ -1385,11 +1385,11 @@
     "id": "R109",
     "name": "Néstor V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/90.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Las Palmas de Gran Canaria",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2025
       }
     ]
@@ -1398,7 +1398,7 @@
     "id": "R110",
     "name": "Carmen D.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/11.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Las Palmas de Gran Canaria",
     "events": [
       {
@@ -1419,7 +1419,7 @@
     "id": "R111",
     "name": "Noa B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/78.jpg",
-    "area": "Retail y moda",
+    "area": "Retail and fashion",
     "city": "A Coruña",
     "events": [
       {
@@ -1440,7 +1440,7 @@
     "id": "R112",
     "name": "Brais O.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/62.jpg",
-    "area": "Retail y moda",
+    "area": "Retail and fashion",
     "city": "A Coruña",
     "events": [
       {
@@ -1448,7 +1448,7 @@
         "year": 2025
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2025
       },
       {
@@ -1461,7 +1461,7 @@
     "id": "R113",
     "name": "Marisa Q.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/68.jpg",
-    "area": "Retail y moda",
+    "area": "Retail and fashion",
     "city": "A Coruña",
     "events": [
       {
@@ -1478,15 +1478,15 @@
     "id": "R114",
     "name": "Silvia N.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/29.jpg",
-    "area": "Retail y moda",
+    "area": "Retail and fashion",
     "city": "Madrid",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2023
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       }
     ]
@@ -1495,7 +1495,7 @@
     "id": "R116",
     "name": "Julián O.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/48.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Valencia",
     "events": [
       {
@@ -1512,7 +1512,7 @@
     "id": "R117",
     "name": "Irene P.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/78.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Valencia",
     "events": [
       {
@@ -1525,7 +1525,7 @@
     "id": "R118",
     "name": "Ernesto G.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/24.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Barcelona",
     "events": [
       {
@@ -1542,11 +1542,11 @@
     "id": "R119",
     "name": "Mercè R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/70.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       },
       {
@@ -1559,11 +1559,11 @@
     "id": "R120",
     "name": "Elena V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/86.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Málaga",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2024
       },
       {
@@ -1571,7 +1571,7 @@
         "year": 2023
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2025
       }
     ]
@@ -1580,11 +1580,11 @@
     "id": "R121",
     "name": "Thiago S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/48.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Málaga",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       }
     ]
@@ -1593,7 +1593,7 @@
     "id": "R122",
     "name": "Óscar M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/4.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Málaga",
     "events": [
       {
@@ -1614,7 +1614,7 @@
     "id": "R123",
     "name": "Macarena A.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/27.jpg",
-    "area": "Agroalimentación",
+    "area": "Agrifood",
     "city": "Almería",
     "events": [
       {
@@ -1631,15 +1631,15 @@
     "id": "R124",
     "name": "Pablo J.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/2.jpg",
-    "area": "Agroalimentación",
+    "area": "Agrifood",
     "city": "Almería",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2023
       },
       {
@@ -1652,7 +1652,7 @@
     "id": "R125",
     "name": "Rogelio B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/14.jpg",
-    "area": "Agroalimentación",
+    "area": "Agrifood",
     "city": "Almería",
     "events": [
       {
@@ -1665,7 +1665,7 @@
     "id": "R126",
     "name": "Claudia P.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/68.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Vigo",
     "events": [
       {
@@ -1686,7 +1686,7 @@
     "id": "R127",
     "name": "Xosé Manuel R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/41.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Vigo",
     "events": [
       {
@@ -1703,7 +1703,7 @@
     "id": "R128",
     "name": "Iago F.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/48.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Vigo",
     "events": [
       {
@@ -1716,19 +1716,19 @@
     "id": "R129",
     "name": "Marcela A.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/48.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Zaragoza",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       }
     ]
@@ -1737,7 +1737,7 @@
     "id": "R130",
     "name": "Fernando L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/35.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Zaragoza",
     "events": [
       {
@@ -1754,7 +1754,7 @@
     "id": "R134",
     "name": "Sergio C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/14.jpg",
-    "area": "Logística",
+    "area": "Logistics",
     "city": "Valencia",
     "events": [
       {
@@ -1771,7 +1771,7 @@
     "id": "R135",
     "name": "Remedios T.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/11.jpg",
-    "area": "Logística",
+    "area": "Logistics",
     "city": "Valencia",
     "events": [
       {
@@ -1792,7 +1792,7 @@
     "id": "R136",
     "name": "Ainhoa L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/38.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Pamplona",
     "events": [
       {
@@ -1800,7 +1800,7 @@
         "year": 2025
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       }
     ]
@@ -1809,7 +1809,7 @@
     "id": "R137",
     "name": "Matías R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/90.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Pamplona",
     "events": [
       {
@@ -1822,7 +1822,7 @@
     "id": "R138",
     "name": "Daniel O.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/32.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Sevilla",
     "events": [
       {
@@ -1839,7 +1839,7 @@
     "id": "R139",
     "name": "Rocío B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/29.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Sevilla",
     "events": [
       {
@@ -1856,11 +1856,11 @@
     "id": "R140",
     "name": "Tom H.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/24.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Sevilla",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
@@ -1873,7 +1873,7 @@
     "id": "R141",
     "name": "Montse V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/47.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Tarragona",
     "events": [
       {
@@ -1886,7 +1886,7 @@
     "id": "R142",
     "name": "Ernesto C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/32.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Tarragona",
     "events": [
       {
@@ -1894,7 +1894,7 @@
         "year": 2025
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2024
       },
       {
@@ -1907,7 +1907,7 @@
     "id": "R144",
     "name": "Valeria S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/85.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Málaga",
     "events": [
       {
@@ -1924,7 +1924,7 @@
     "id": "R145",
     "name": "Carmen I.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/68.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Cádiz",
     "events": [
       {
@@ -1941,7 +1941,7 @@
     "id": "R146",
     "name": "Ramón C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/40.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Cádiz",
     "events": [
       {
@@ -1962,11 +1962,11 @@
     "id": "R147",
     "name": "Óscar D.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/35.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Cádiz",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       },
       {
@@ -1974,7 +1974,7 @@
         "year": 2025
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2024
       }
     ]
@@ -1983,11 +1983,11 @@
     "id": "R148",
     "name": "Arantza E.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/54.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Bilbao",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       },
       {
@@ -2000,7 +2000,7 @@
     "id": "R149",
     "name": "Leire Z.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/2.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Bilbao",
     "events": [
       {
@@ -2017,11 +2017,11 @@
     "id": "R150",
     "name": "Nerea O.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/25.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Bilbao",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2025
       }
     ]
@@ -2030,11 +2030,11 @@
     "id": "R154",
     "name": "Valeria O.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/78.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       }
     ]
@@ -2043,11 +2043,11 @@
     "id": "R155",
     "name": "Marc T.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/13.jpg",
-    "area": "Finanzas y seguros",
+    "area": "Finance and insurance",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       }
     ]
@@ -2056,11 +2056,11 @@
     "id": "R156",
     "name": "Iryna L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/70.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Valencia",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2024
       }
     ]
@@ -2069,7 +2069,7 @@
     "id": "R157",
     "name": "Pablo R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/41.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Valencia",
     "events": [
       {
@@ -2090,11 +2090,11 @@
     "id": "R158",
     "name": "Rebecca H.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/49.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Marbella",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       }
     ]
@@ -2103,11 +2103,11 @@
     "id": "R159",
     "name": "Camila M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/48.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Málaga",
     "events": [
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       },
       {
@@ -2115,7 +2115,7 @@
         "year": 2025
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2025
       }
     ]
@@ -2124,7 +2124,7 @@
     "id": "R160",
     "name": "Jaime L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/62.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Málaga",
     "events": [
       {
@@ -2141,7 +2141,7 @@
     "id": "R161",
     "name": "Marcos N.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/24.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Sevilla",
     "events": [
       {
@@ -2149,7 +2149,7 @@
         "year": 2023
       },
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2024
       },
       {
@@ -2162,7 +2162,7 @@
     "id": "R162",
     "name": "Irene G.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/40.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Sevilla",
     "events": [
       {
@@ -2179,11 +2179,11 @@
     "id": "R163",
     "name": "Iñaki A.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/75.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Bilbao",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2025
       }
     ]
@@ -2192,7 +2192,7 @@
     "id": "R164",
     "name": "Ane L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/36.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Bilbao",
     "events": [
       {
@@ -2213,7 +2213,7 @@
     "id": "R165",
     "name": "Unai G.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/40.jpg",
-    "area": "Industria y energía",
+    "area": "Industry and energy",
     "city": "Bilbao",
     "events": [
       {
@@ -2221,7 +2221,7 @@
         "year": 2023
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       }
     ]
@@ -2230,7 +2230,7 @@
     "id": "R166",
     "name": "Encarna P.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/74.jpg",
-    "area": "Sector público y tercer sector",
+    "area": "Public sector and nonprofits",
     "city": "Murcia",
     "events": [
       {
@@ -2243,7 +2243,7 @@
     "id": "R167",
     "name": "Florencia D.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/48.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Murcia",
     "events": [
       {
@@ -2260,7 +2260,7 @@
     "id": "R168",
     "name": "Ona F.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/89.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
@@ -2281,7 +2281,7 @@
     "id": "R169",
     "name": "Jordi R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/24.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
@@ -2294,11 +2294,11 @@
     "id": "R170",
     "name": "Julián V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/16.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Madrid",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2025
       }
     ]
@@ -2307,11 +2307,11 @@
     "id": "R173",
     "name": "Jaume R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/48.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2025
       },
       {
@@ -2324,11 +2324,11 @@
     "id": "R174",
     "name": "Bart D.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/99.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2024
       },
       {
@@ -2341,7 +2341,7 @@
     "id": "R175",
     "name": "Montse L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/36.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
@@ -2358,11 +2358,11 @@
     "id": "R176",
     "name": "Raúl M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/41.jpg",
-    "area": "Sector público y tercer sector",
+    "area": "Public sector and nonprofits",
     "city": "Valencia",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2024
       }
     ]
@@ -2371,11 +2371,11 @@
     "id": "R177",
     "name": "Agustina R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/48.jpg",
-    "area": "Sector público y tercer sector",
+    "area": "Public sector and nonprofits",
     "city": "Valencia",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2023
       }
     ]
@@ -2384,15 +2384,15 @@
     "id": "R178",
     "name": "Mariela T.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/27.jpg",
-    "area": "Sector público y tercer sector",
+    "area": "Public sector and nonprofits",
     "city": "Valencia",
     "events": [
       {
-        "label": "Final de la Champions en Madrid",
+        "label": "Champions League Final in Madrid",
         "year": 2023
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2025
       }
     ]
@@ -2401,7 +2401,7 @@
     "id": "R181",
     "name": "Hannah B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/36.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
@@ -2418,11 +2418,11 @@
     "id": "R182",
     "name": "Rohan K.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/48.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
@@ -2439,7 +2439,7 @@
     "id": "R184",
     "name": "Lorena F.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/88.jpg",
-    "area": "Construcción e inmobiliaria",
+    "area": "Construction and real estate",
     "city": "Oviedo",
     "events": [
       {
@@ -2456,11 +2456,11 @@
     "id": "R186",
     "name": "Agustina S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/38.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Santa Cruz de Tenerife",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
@@ -2473,7 +2473,7 @@
     "id": "R187",
     "name": "Andrés C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/24.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Santa Cruz de Tenerife",
     "events": [
       {
@@ -2490,7 +2490,7 @@
     "id": "R188",
     "name": "Adrián C.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/62.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Granada",
     "events": [
       {
@@ -2511,11 +2511,11 @@
     "id": "R189",
     "name": "Irene V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/27.jpg",
-    "area": "Ciencia e investigación",
+    "area": "Science and research",
     "city": "Granada",
     "events": [
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2025
       },
       {
@@ -2528,7 +2528,7 @@
     "id": "R190",
     "name": "Álvaro N.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/39.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Granada",
     "events": [
       {
@@ -2549,7 +2549,7 @@
     "id": "R191",
     "name": "Marcos G.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/96.jpg",
-    "area": "Salud",
+    "area": "Health",
     "city": "León",
     "events": [
       {
@@ -2562,7 +2562,7 @@
     "id": "R192",
     "name": "Nerea B.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/47.jpg",
-    "area": "Sector público y tercer sector",
+    "area": "Public sector and nonprofits",
     "city": "Teruel",
     "events": [
       {
@@ -2575,7 +2575,7 @@
     "id": "R193",
     "name": "Inmaculada M.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/54.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Cáceres",
     "events": [
       {
@@ -2592,11 +2592,11 @@
     "id": "R194",
     "name": "Joaquín E.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/35.jpg",
-    "area": "Hostelería, turismo y ocio",
+    "area": "Hospitality, tourism and leisure",
     "city": "Huesca",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2024
       },
       {
@@ -2613,7 +2613,7 @@
     "id": "R195",
     "name": "Uxía L.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/47.jpg",
-    "area": "Agroalimentación",
+    "area": "Agrifood",
     "city": "Lugo",
     "events": [
       {
@@ -2625,7 +2625,7 @@
         "year": 2024
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       }
     ]
@@ -2634,7 +2634,7 @@
     "id": "R196",
     "name": "Begoña R.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/56.jpg",
-    "area": "Retail y moda",
+    "area": "Retail and fashion",
     "city": "Madrid",
     "events": [
       {
@@ -2651,7 +2651,7 @@
     "id": "R197",
     "name": "Iván O.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/4.jpg",
-    "area": "Tecnología",
+    "area": "Technology",
     "city": "Barcelona",
     "events": [
       {
@@ -2668,11 +2668,11 @@
     "id": "R198",
     "name": "Beatriz V.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/59.jpg",
-    "area": "Marketing y RR. HH.",
+    "area": "Marketing and HR",
     "city": "Madrid",
     "events": [
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2025
       },
       {
@@ -2689,7 +2689,7 @@
     "id": "R199",
     "name": "Amparo S.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/female/77.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Valencia",
     "events": [
       {
@@ -2697,11 +2697,11 @@
         "year": 2024
       },
       {
-        "label": "Web Summit Lisboa",
+        "label": "Web Summit Lisbon",
         "year": 2024
       },
       {
-        "label": "Maratón de Valencia",
+        "label": "Valencia Marathon",
         "year": 2023
       }
     ]
@@ -2710,7 +2710,7 @@
     "id": "R200",
     "name": "Jorge T.",
     "photo": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/78.jpg",
-    "area": "Cultura, medios y diseño",
+    "area": "Culture, media and design",
     "city": "Alicante",
     "events": [
       {
@@ -2722,7 +2722,7 @@
         "year": 2023
       },
       {
-        "label": "Maratón de Madrid",
+        "label": "Madrid Marathon",
         "year": 2023
       }
     ]

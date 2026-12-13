@@ -16,7 +16,7 @@ export function FactTags({ facts, onToggle, onRemove }: { facts: Fact[]; onToggl
           <h3><CatIcon cat={c} size={14} /> {CATEGORIES[c].title}</h3>
           <div>
             {facts.filter((f) => f.category === c).map((f) => (
-              <button type="button" key={f.id} title={f.detail} aria-pressed={erasing ? undefined : f.visible} aria-label={erasing ? `Borrar ${tag(f)}` : undefined}
+              <button type="button" key={f.id} title={f.detail} aria-pressed={erasing ? undefined : f.visible} aria-label={erasing ? `Delete ${tag(f)}` : undefined}
                 onClick={() => (erasing ? onRemove(f.id) : onToggle(f.id))}>
                 {tag(f)}{erasing && " ×"}
               </button>
@@ -24,7 +24,7 @@ export function FactTags({ facts, onToggle, onRemove }: { facts: Fact[]; onToggl
           </div>
         </section>
       ))}
-      <p>{erasing ? "Toca un dato para borrarlo." : "Toca un dato para ocultarlo."} <button type="button" onClick={() => setErasing(!erasing)}>{erasing ? "Listo" : "Borrar datos"}</button></p>
+      <p>{erasing ? "Tap an item to delete it." : "Tap an item to hide it."} <button type="button" onClick={() => setErasing(!erasing)}>{erasing ? "Done" : "Delete items"}</button></p>
     </div>
   );
 }

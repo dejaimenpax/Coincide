@@ -8,12 +8,12 @@ export const EMPTY: Criteria = { events: [], areas: [], onlyAreas: [], noAreas: 
 
 // Sin Claude: palabras de la descripción -> eventos y sectores de ese estilo.
 const RULES: [RegExp, Partial<Criteria>][] = [
-  [/hack|program|desarroll|software|\bia\b|inteligencia|agentes|datos|tech|tecnolog/i, { events: ["HackUPC", "JOTB Málaga", "Codemotion Madrid"], areas: ["Tecnología"] }],
-  [/startup|emprend|inversi|fundador|negocio/i, { events: ["South Summit", "4YFN", "Web Summit Lisboa"], areas: ["Finanzas y seguros"] }],
-  [/m[oó]vil|telco|conectividad/i, { events: ["Mobile World Congress", "4YFN"], areas: ["Tecnología"] }],
-  [/producto|dise[ñn]o/i, { events: ["Product Fest", "Web Summit Lisboa"], areas: ["Cultura, medios y diseño"] }],
-  [/correr|running|deporte|marat/i, { events: ["Maratón de Madrid", "Maratón de Valencia"], areas: [] }],
-  [/m[uú]sica|festival|concierto/i, { events: ["Primavera Sound"], areas: ["Cultura, medios y diseño"] }],
+  [/hack|program|desarroll|develop|software|\bia\b|\bai\b|inteligencia|intelligence|agentes|agents|datos|data|tech|tecnolog/i, { events: ["HackUPC", "JOTB Málaga", "Codemotion Madrid"], areas: ["Technology"] }],
+  [/startup|emprend|entrepreneur|inversi|invest|fundador|founder|negocio|business/i, { events: ["South Summit", "4YFN", "Web Summit Lisbon"], areas: ["Finance and insurance"] }],
+  [/m[oó]vil|mobile|telco|conectividad|connectivity/i, { events: ["Mobile World Congress", "4YFN"], areas: ["Technology"] }],
+  [/producto|product|dise[ñn]o|design/i, { events: ["Product Fest", "Web Summit Lisbon"], areas: ["Culture, media and design"] }],
+  [/correr|running|deporte|sport|marat/i, { events: ["Madrid Marathon", "Valencia Marathon"], areas: [] }],
+  [/m[uú]sica|music|festival|concierto|concert/i, { events: ["Primavera Sound"], areas: ["Culture, media and design"] }],
 ];
 
 export function ruleCriteria(text: string): Pick<Criteria, "events" | "areas"> {
@@ -41,11 +41,11 @@ export function ruleEdit(message: string, c: Criteria, lists: { events: string[]
   const found = (list: string[]) => list.filter((x) => m.includes(norm(x).split(/[ ,]/)[0]));
   const events = found(lists.events), areas = found(lists.areas), cities = found(lists.cities);
   const add = (a: string[], b: string[]) => [...new Set([...a, ...b])];
-  if (/\b(quita|quitame|sin|fuera|no)\b/.test(m)) {
+  if (/\b(quita|quitame|sin|fuera|no|remove|without|exclude|drop)\b/.test(m)) {
     const people = shown.filter((p) => m.includes(norm(p.name))).map((p) => p.id);
     return { ...c, events: c.events.filter((e) => !events.includes(e)), noAreas: add(c.noAreas, areas), noCities: add(c.noCities, cities), removed: add(c.removed, people) };
   }
-  if (/\bsolo\b/.test(m)) return { ...c, events: events.length ? events : c.events, onlyAreas: areas, onlyCities: cities };
+  if (/\b(solo|only)\b/.test(m)) return { ...c, events: events.length ? events : c.events, onlyAreas: areas, onlyCities: cities };
   return { ...c, events: add(c.events, events), areas: add(c.areas, areas) };
 }
 
@@ -80,9 +80,9 @@ export function scoutRoutes() {
       criteria = ai ? clean(ai) : ruleEdit(message, current, lists, before.slice(0, TOP));
       if (ai) via = "claude";
       const n = rank(all, criteria).length;
-      reply = ai?.reply || (JSON.stringify(criteria) === JSON.stringify(current) ? "No te he entendido. Prueba con «solo de Madrid», «quita Finanzas» o «añade HackUPC»." : (n ? "Hecho." : "Con esos filtros no queda nadie."));
+      reply = ai?.reply || (JSON.stringify(criteria) === JSON.stringify(current) ? "I didn't get that. Try \"only from Madrid\", \"remove Finance\" or \"add HackUPC\"." : (n ? "Done." : "Nobody is left with those filters."));
     } else {
-      if (!description) return res.status(400).json({ error: "Falta la descripción del evento" });
+      if (!description) return res.status(400).json({ error: "The event description is missing" });
       let start = first.get(description);
       if (!start) {
         const ai = await pickForEvent(description, lists.events, lists.areas).catch((e) => { console.error(e); return null; });

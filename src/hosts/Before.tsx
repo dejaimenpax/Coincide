@@ -5,7 +5,7 @@ import type { Preview, PreviewKind } from "../lib/types";
 import { CODE, type Host } from "./hosts";
 import { By } from "./shared";
 
-const TITLES: Record<PreviewKind, string> = { area: "Trabajan en", gusto: "Les gusta", vivido: "Han vivido en", evento: "Han estado en", viaje: "Han viajado a" };
+const TITLES: Record<PreviewKind, string> = { area: "Work in", gusto: "Like", vivido: "Have lived in", evento: "Have been to", viaje: "Have traveled to" };
 const SKIN = { luma: ["lu-card", "lu-btn"], eventbrite: ["eb-block", "eb-btn"], meetup: ["mu-block", "mu-btn"] } as const;
 
 /** Alguien mira el evento sin haberse apuntado (#/{plataforma}/antes). Null en el resto de vistas. */
@@ -43,15 +43,15 @@ export function Before({ host, v }: { host: Host; v: VisitState }) {
   const body = (
     <>
       <div className="before-sum" aria-live="polite">
-        <h3>{lit ? `Al menos ${lit} de las ${room.people} personas que van tienen algo en común contigo` : `${room.people} personas ya van. ¿Qué tienes en común con ellas?`}</h3>
-        {lit > 0 && hit.twice > 0 && <p>Y al menos {hit.twice} coinciden contigo en dos cosas o más.</p>}
-        {!lit && <p>Marca lo que también va contigo y mira cuánta gente lo comparte.</p>}
+        <h3>{lit ? `At least ${lit} of the ${room.people} people going have something in common with you` : `${room.people} people are already going. What do you have in common with them?`}</h3>
+        {lit > 0 && hit.twice > 0 && <p>And at least {hit.twice} share two or more things with you.</p>}
+        {!lit && <p>Tap what applies to you too and see how many people share it.</p>}
       </div>
       <div className="before-dots" aria-hidden>{Array.from({ length: room.people }, (_, i) => <i key={i} className={i < lit ? "on" : ""} style={{ transitionDelay: `${(i % 20) * 12}ms` }} />)}</div>
       {joined ? (
         <div className="before-end">
-          <p>{kept.length ? `Lo que has marcado (${joinList(kept)}) ya irá en tu perfil. ` : ""}Cuéntanos un poco más y te enseñamos quiénes son. Tú decides qué compartes.</p>
-          <a className={btn} href={`#/${host.id}/onboarding`}>Ver quiénes son</a>
+          <p>{kept.length ? `What you tapped (${joinList(kept)}) will go in your profile. ` : ""}Tell us a bit more and we'll show you who they are. You decide what you share.</p>
+          <a className={btn} href={`#/${host.id}/onboarding`}>See who they are</a>
         </div>
       ) : (
         <>
@@ -60,19 +60,19 @@ export function Before({ host, v }: { host: Host; v: VisitState }) {
             return rows.length > 0 && (
               <div key={k} className="before-row" role="group" aria-label={TITLES[k]}>
                 <b>{TITLES[k]}</b>
-                <div>{rows.map((t) => { const on = picks.some((p) => p.key === t.key); return <button key={t.key} aria-pressed={on} aria-label={`${t.label}, ${t.n} personas`} onClick={() => toggle(t)}>{t.label}<em>{t.n}</em></button>; })}</div>
+                <div>{rows.map((t) => { const on = picks.some((p) => p.key === t.key); return <button key={t.key} aria-pressed={on} aria-label={`${t.label}, ${t.n} people`} onClick={() => toggle(t)}>{t.label}<em>{t.n}</em></button>; })}</div>
               </div>
             );
           })}
           <div className="before-end">
-            <button className={btn} onClick={v.join}>{lit ? "Apuntarme y ver quiénes son" : "Apuntarme"}</button>
-            <small>Aquí solo hay recuentos, sin nombres ni cargos. Lo que marcas se queda en tu navegador hasta que te apuntes.</small>
+            <button className={btn} onClick={v.join}>{lit ? "Register and see who they are" : "Register"}</button>
+            <small>Only counts here, no names or job titles. What you tap stays in your browser until you register.</small>
           </div>
         </>
       )}
     </>
   );
   return host.id === "luma"
-    ? <section className={`${card} before`}><div className="lu-card-head lu-between"><span>Quién va</span><By /></div><div className="lu-card-body">{body}</div></section>
-    : <section className={`${card} before`}><div className="lu-between"><h2>Quién va</h2><By /></div>{body}</section>;
+    ? <section className={`${card} before`}><div className="lu-card-head lu-between"><span>Who's going</span><By /></div><div className="lu-card-body">{body}</div></section>
+    : <section className={`${card} before`}><div className="lu-between"><h2>Who's going</h2><By /></div>{body}</section>;
 }

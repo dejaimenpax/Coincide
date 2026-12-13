@@ -10,9 +10,9 @@ export const today = () => demoDay() ?? real();
 /** "hoy", "mañana", "ayer" o "14 dic". */
 export function dayName(day: string) {
   const n = Math.round((Date.parse(day) - Date.parse(today())) / 864e5);
-  if (n === 0) return "hoy";
-  if (n === 1) return "mañana";
-  if (n === -1) return "ayer";
-  return new Date(`${day}T12:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+  if (n === 0) return "today";
+  if (n === 1) return "tomorrow";
+  if (n === -1) return "yesterday";
+  return new Date(`${day}T12:00:00`).toLocaleDateString("en-US", { day: "numeric", month: "short" });
 }
 export const dayOf = (at: string) => iso(new Date(at));

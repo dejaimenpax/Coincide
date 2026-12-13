@@ -38,23 +38,23 @@ export function Contact({ code, meId, p, onChange, onLater, start }: { code: str
     <div className="chat">
       {p.messages.map((m, i) => <p key={i} className={m.mine ? "mine" : ""}>{m.text}</p>)}
       <form onSubmit={send}>
-        <textarea className="note-text" rows={p.messages.length ? 2 : 5} maxLength={1000} aria-label={`Mensaje para ${first}`} placeholder={busy === "draft" ? "Claude está escribiendo un borrador…" : `Escribe a ${first}`} value={text} onChange={(e) => setText(e.target.value)} />
-        <button className="btn" disabled={!!busy || !text.trim()}>{busy === "send" ? "Enviando…" : "Enviar por Coincide"}</button>
+        <textarea className="note-text" rows={p.messages.length ? 2 : 5} maxLength={1000} aria-label={`Message for ${first}`} placeholder={busy === "draft" ? "Claude is writing a draft…" : `Write to ${first}`} value={text} onChange={(e) => setText(e.target.value)} />
+        <button className="btn" disabled={!!busy || !text.trim()}>{busy === "send" ? "Sending…" : "Send via Coincide"}</button>
       </form>
       {error && <p role="alert">{error}</p>}
-      {waiting && !silent && <p className="row-sub">Enviado. Si en {WAIT} días no responde, te ofrezco {unanswered === 1 ? "recordárselo" : "LinkedIn"}.</p>}
+      {waiting && !silent && <p className="row-sub">Sent. If there's no answer in {WAIT} days, I'll offer you {unanswered === 1 ? "a reminder" : "LinkedIn"}.</p>}
       {remind && <>
-        <p className="row-sub">{first} no ha respondido. Un recordatorio suele funcionar.</p>
-        <button className="btn secondary" disabled={!!busy} onClick={() => post(`${first}, te lo recuerdo por si se te pasó: ¿te apetece que sigamos la charla?`)}>Enviar recordatorio</button>
+        <p className="row-sub">{first} hasn't answered. A reminder usually works.</p>
+        <button className="btn secondary" disabled={!!busy} onClick={() => post(`${first}, just a reminder in case it slipped by: shall we continue our chat?`)}>Send reminder</button>
       </>}
       {change && (p.linkedin ? <>
-        <p className="row-sub">{first} tampoco ha respondido al recordatorio. Puedes probar por LinkedIn con tu primer mensaje.</p>
+        <p className="row-sub">{first} hasn't answered the reminder either. You can try LinkedIn with your first message.</p>
         <a className="btn secondary" style={{ textDecoration: "none" }} href="https://www.linkedin.com/messaging/" target="_blank" rel="noreferrer"
-          onClick={() => navigator.clipboard.writeText(p.messages[p.messages.length - unanswered].text).then(() => setCopied(true)).catch(() => {})}>{copied ? "Copiado" : "Copiar y abrir LinkedIn"}</a>
-      </> : <p className="row-sub">{first} no ha respondido y no comparte su LinkedIn.</p>)}
+          onClick={() => navigator.clipboard.writeText(p.messages[p.messages.length - unanswered].text).then(() => setCopied(true)).catch(() => {})}>{copied ? "Copied" : "Copy and open LinkedIn"}</a>
+      </> : <p className="row-sub">{first} hasn't answered and doesn't share their LinkedIn.</p>)}
       {waiting && onLater && <p className="chat-mock">
-        Maqueta: <button onClick={() => api.demoReply(code, meId, p.id).then(onChange).catch(fail)}>responde {first}</button>
-        {!silent && <> · <button onClick={onLater}>pasan {WAIT} días</button></>}
+        Mockup: <button onClick={() => api.demoReply(code, meId, p.id).then(onChange).catch(fail)}>{first} replies</button>
+        {!silent && <> · <button onClick={onLater}>{WAIT} days pass</button></>}
       </p>}
     </div>
   );
@@ -66,10 +66,10 @@ export function Useful({ code, meId, p, onChange }: { code: string; meId: string
   const answer = (yes: boolean) => api.useful(code, meId, p.id, yes).then(onChange).catch((e) => setError(e.message));
   return (
     <div className="useful">
-      <span>¿Te ha sido útil?</span>
-      <button aria-pressed={p.useful === true} onClick={() => answer(true)}>Sí</button>
-      <button aria-pressed={p.useful === false} onClick={() => answer(false)}>No mucho</button>
-      <small>Solo lo ves tú; quien organiza recibe el recuento.</small>
+      <span>Was it useful?</span>
+      <button aria-pressed={p.useful === true} onClick={() => answer(true)}>Yes</button>
+      <button aria-pressed={p.useful === false} onClick={() => answer(false)}>Not really</button>
+      <small>Only you see this; the organizer gets the count.</small>
       {error && <p role="alert">{error}</p>}
     </div>
   );
