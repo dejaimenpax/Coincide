@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "../luma.css";
-import { api, local } from "../api";
+import { api } from "../api";
 import { t } from "../lib/i18n";
 import type { Registration } from "../lib/types";
 import { NOT_USED } from "../lib/registration";
@@ -50,17 +50,12 @@ function itemsOf(reg: Registration): Item[] {
   return out;
 }
 
-const TRIAL_Q: Partial<Record<string, string>> = { vivido: t("Una ciudad donde has vivido", "A city you've lived in"), hobby: t("Una afición", "A hobby"), estudios: t("Dónde estudiaste", "Where you studied"), evento: t("Un evento al que fuiste", "An event you went to") };
-
 export function LumaSignup() {
   const [reg, setReg] = useState<{ name: string; photo: string; registration: Registration } | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => { api.registration(CODE, "demo-pablo").then(setReg).catch(() => setError(true)); }, []);
 
-  // Lo que marcó en la prueba de la página del evento (sin apuntarse) va con la inscripción.
-  const items = reg ? [...itemsOf(reg.registration), ...local.trial().map((f): Item => ({
-    section: t("Tu prueba en la página del evento", "Your trial on the event page"), label: TRIAL_Q[f.category] ?? f.category, value: f.label, use: "si",
-  }))] : [];
+  const items = reg ? itemsOf(reg.registration) : [];
   const sections = [...new Set(items.map((i) => i.section))];
 
   return (

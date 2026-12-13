@@ -171,7 +171,6 @@ textarea.big:focus, .group:focus-within { border-color: var(--line2); }
 .opener { margin: 0 24px; padding: 4px 0 4px 18px; border-left: 2px solid var(--accent); font-family: var(--display); font-size: 20px; font-weight: 500; letter-spacing: -0.4px; line-height: 1.35; }
 .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink2); }
 .center { text-align: center; }
-.spacer { height: 20px; }
 .toast { position: fixed; left: 50%; bottom: 120px; transform: translateX(-50%); background: var(--ink); color: var(--on-ink); padding: 11px 18px; border-radius: 999px; font-size: 14px; z-index: 80; animation: pop .3s var(--ease); white-space: nowrap; }
 .spinner { width: 18px; height: 18px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

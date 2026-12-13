@@ -11,7 +11,7 @@ const age = (iso: string) => Date.now() - Date.parse(iso);
 const now = () => new Date().toISOString();
 
 /**
- * Encontrar a alguien en el evento (idea de la rama ernesto2604): una persona busca, la otra recibe un aviso
+ * Encontrar a alguien en el evento: una persona busca, la otra recibe un aviso
  * y, solo si acepta, se dicen dónde están. Un "ahora no" nunca se le cuenta a quien buscaba.
  */
 export function findRoutes(getDb: () => PeopleDb, save: () => void) {
@@ -90,8 +90,8 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
     const me = find(code, meId), other = find(code, otherId);
     if (!me || !other || me === other) return res.status(404).json({ error: t("No encuentro a esa persona en este evento", "I can't find that person in this event") });
     const first = other.name.split(" ")[0];
-    if (other.noFind) return res.status(403).json({ error: `${first} prefiere que no le busquen.` });
-    if (!common(me, other).length) return res.status(403).json({ error: `Solo puedes buscar a quien coincide contigo.` });
+    if (other.noFind) return res.status(403).json({ error: t(`${first} prefiere que no le busquen.`, `${first} prefers not to be looked for.`) });
+    if (!common(me, other).length) return res.status(403).json({ error: t("Solo puedes buscar a quien coincide contigo.", "You can only look for people you have something in common with.") });
     const s = between(code, meId, otherId);
     if (s && s.to === meId && s.status !== "accepted") s.status = "accepted";
     else if (s) { if (s.status !== "accepted" && age(s.at) > WAIT) s.at = now(); } // quien dijo "ahora no" no vuelve a recibir el aviso

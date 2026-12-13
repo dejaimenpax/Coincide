@@ -6,12 +6,11 @@ import { CODE } from "./hosts";
 import { By } from "./shared";
 
 /** Sin apuntarse: Luma ya da tus datos, así que enseña pocas personas y por qué. */
-export function TrialBlock({ error, onJoin }: { error: boolean; onJoin: () => void }) {
+export function TrialBlock({ onJoin }: { onJoin: () => void }) {
   const [mine, setMine] = useState<Awaited<ReturnType<typeof api.before>> | null>(null);
   useEffect(() => {
     api.before(CODE, local.getAs()).then(setMine).catch(() => {});
   }, []);
-  if (error) return null;
   return (
     <section className="lu-card">
       <div className="lu-card-head lu-between"><span>{t("Quién más va", "Who else is going")}</span><By /></div>

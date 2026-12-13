@@ -1,9 +1,7 @@
 import { Router } from "express";
 import fs from "node:fs";
-import { normalize } from "../src/lib/match.ts";
+import { normalize, rankAttendees } from "../src/lib/match.ts";
 import { CATEGORIES, type Attendee, type Category, type Fact, type Preview, type PreviewKind } from "../src/lib/types.ts";
-import { matchFacts, rankAttendees } from "../src/lib/match.ts";
-import { matchToRoom } from "./claude.ts";
 import { draftFromRegistration } from "./registration.ts";
 import type { PeopleDb } from "./people.ts";
 import { t } from "./i18n.ts";
@@ -20,7 +18,6 @@ const cleanFacts = (raw: unknown[]): Fact[] => raw.slice(0, 60).flatMap((f, i) =
 const MIN = 3; // un tema con menos gente señalaría a alguien
 const TOP = 5;
 const KNOWN = JSON.parse(fs.readFileSync(new URL("./data/known.json", import.meta.url), "utf8")) as [string, string][];
-const TRIAL: Category[] = ["vivido", "hobby", "estudios", "evento"];
 const STEPS = [3, 5, 8, 10, 15, 20, 25, 30, 40, 50, 75, 100];
 /** Cifra en tramos y hacia abajo: marcar y desmarcar cosas no sirve para señalar a nadie. */
 const atLeast = (n: number) => STEPS.filter((s) => s <= n).at(-1) ?? 0;
@@ -40,7 +37,7 @@ function traits(a: Attendee) {
   return out;
 }
 
-/** Antes de apuntarse (idea de la rama ernesto2604): qué tiene la sala en común contigo, sin nombres ni fotos. */
+/** Antes de apuntarse: qué tiene la sala en común contigo, sin nombres ni fotos. */
 export function previewRoutes(getDb: () => PeopleDb, save: () => void) {
   const r = Router();
   const read = (code: string) => {
@@ -64,7 +61,8 @@ export function previewRoutes(getDb: () => PeopleDb, save: () => void) {
     const hits = room.map((t) => keys.filter((k) => t.has(k)).length);
     res.json({ atLeast: atLeast(hits.filter((n) => n > 0).length), twice: atLeast(hits.filter((n) => n > 1).length) });
   });
-  // Página de Luma sin apuntarse (de la versión de Sergio): prueba con texto libre.
+
+  // Página de Luma sin apuntarse: lo que se sabe de la sala y de la inscripción.
   const listed = (code: string) => getDb().attendees.filter((a) => a.eventCode === code && !a.demoMe && a.facts.some((f) => f.visible));
   const visible = (a: Attendee) => ({ ...a, facts: a.facts.filter((f) => f.visible) });
   const groups = (code: string) => {
@@ -76,26 +74,6 @@ export function previewRoutes(getDb: () => PeopleDb, save: () => void) {
       }
     return [...map.values()].filter((t) => t.n >= MIN).sort((a, b) => b.n - a.n);
   };
-
-  // shortcut: límite en memoria por IP para la llamada a Claude en un endpoint público; con varios servidores, uno compartido.
-  const hits = new Map<string, number[]>();
-  const aiAllowed = (ip: string) => {
-    const now = Date.now(), recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
-    hits.set(ip, [...recent, now]);
-    return recent.length < 20;
-  };
-  r.post("/:code/trial", async (req, res) => {
-    const raw: unknown = req.body?.facts;
-    if (!Array.isArray(raw) || raw.length > 4 || raw.some((f) => !TRIAL.includes(f?.category) || typeof f.label !== "string" || !f.label.trim()))
-      return res.status(400).json({ error: t("Marca hasta 4 cosas", "Pick up to 4 things") });
-    let facts: Fact[] = raw.map((f, i) => ({ id: `prueba-${i}`, category: f.category, label: f.label.trim().slice(0, 80), year: null, visible: true }));
-    if (aiAllowed(req.ip ?? "")) {
-      const labels = await matchToRoom(facts, groups(req.params.code));
-      facts = facts.map((f, i) => ({ ...f, label: labels[i] ?? f.label }));
-    }
-    // Solo vuelve la cifra, en tramos: nunca qué tema ha encajado.
-    res.json({ atLeast: atLeast(listed(req.params.code).filter((a) => matchFacts(facts, visible(a)).length > 0).length) });
-  });
 
   /** Perfil que sale de la inscripción: el borrador más empresas con años (LinkedIn) y lo que busca y ofrece (formulario). */
   const profile = async (me: Attendee, code: string): Promise<Fact[]> => {
@@ -128,7 +106,7 @@ export function previewRoutes(getDb: () => PeopleDb, save: () => void) {
       me.facts = edited ?? (await profile(me, req.params.code)).map((f) => ({ ...f, visible: !off.includes(f.id) }));
       me.shareLinkedin = req.body?.linkedin === true;
       save();
-      const { registration: _r, work: _w, pin: _p, shareLinkedin: _s, ...pub } = me;
+      const { registration: _r, work: _w, pin: _p, consent: _c, shareLinkedin: _s, ...pub } = me;
       res.json({ ...pub, facts: pub.facts.filter((f) => f.visible) });
     } catch (e) {
       console.error(e);
@@ -168,19 +146,12 @@ export function previewRoutes(getDb: () => PeopleDb, save: () => void) {
     res.json({ name: a.name, photo: a.photo, registration: a.registration });
   });
 
-  // "Esto es lo que usaremos": lo que dio al inscribirse (y lo de la prueba) como borrador. No guarda nada.
+  // "Esto es lo que usaremos": lo que dio al inscribirse como borrador. No guarda nada.
   r.post("/:code/demo/:id/draft", async (req, res) => {
     const a = getDb().attendees.find((x) => x.id === req.params.id && x.eventCode === req.params.code && x.registration);
     if (!a) return res.status(404).json({ error: t("Ese perfil de demo no tiene inscripción", "That demo profile has no registration") });
     try {
-      const draft = await draftFromRegistration(a.registration!, groups(req.params.code).map((t) => `${t.label} (${t.category})`));
-      const trial: unknown[] = Array.isArray(req.body?.trial) ? req.body.trial.slice(0, 4) : [];
-      for (const f of trial as Fact[]) {
-        if (!TRIAL.includes(f?.category) || typeof f.label !== "string" || !f.label.trim()) continue;
-        if (draft.some((x) => x.category === f.category && normalize(x.label) === normalize(f.label))) continue;
-        draft.push({ id: `prueba-${f.category}`, category: f.category, label: f.label.trim().slice(0, 80), year: null, visible: false, from: "prueba" });
-      }
-      res.json(draft);
+      res.json(await draftFromRegistration(a.registration!, groups(req.params.code).map((t) => `${t.label} (${t.category})`)));
     } catch (e) {
       console.error(e);
       res.status(500).json({ error: t("No he podido leer tu inscripción", "I couldn't read your registration") });

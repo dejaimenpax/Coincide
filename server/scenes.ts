@@ -12,7 +12,7 @@ export interface SceneDb extends PeopleDb { saved?: Record<string, Saved> }
 // Personas de la sala de demo que salen en los escenarios.
 const LAURA = "R183", GERARDO = "R081", CLARA = "R056";
 
-/** Escenarios para enseñar la demo (idea de la rama de Jaime). Solo tocan al perfil de demo. */
+/** Escenarios para enseñar la demo. Solo tocan al perfil de demo. */
 export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (code: string) => Attendee | undefined, pub: (a: Attendee) => Attendee) {
   const r = Router();
 
@@ -53,7 +53,7 @@ export function sceneRoutes(getDb: () => SceneDb, save: () => void, seedMe: (cod
       summary: t("Hablasteis de Singularu y de la campaña en redes que estáis preparando.", "You talked about Singularu and the social media campaign you're preparing."), topics: ["Singularu", "Marketing"],
       steps: [
         step({ text: t("Mandarle ideas para la campaña", "Send her ideas for the campaign"), owner: "me", due: today }),
-        step({ text: t("Pasarte su calendario de contenidos", "She sends you her content calendar"), owner: "other", due: today, theirs: t("Pasarle a Sergio tu calendario de contenidos", "Send Sergio your content calendar") }),
+        step({ text: t("Pasarte su calendario de contenidos", "Send you her content calendar"), owner: "other", due: today, theirs: t("Pasarle a Sergio tu calendario de contenidos", "Send Sergio your content calendar") }),
       ],
     });
     const search = (from: string, to: string, status: Search["status"], messages: Search["messages"] = []): Search => ({ eventCode: code, from, to, at: now, status, messages });

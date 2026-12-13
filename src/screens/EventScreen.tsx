@@ -100,7 +100,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
         title={event.name}
         right={<div className="head-links"><a className="inbox-link" href={`#/e/${code}/mensajes`} aria-label={replies ? t(`Mensajes, ${replies} sin contestar`, `Messages, ${replies} unanswered`) : t("Mensajes", "Messages")}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden><path d="M4 5h16v11H9l-5 4z" /></svg>{replies > 0 && <i>{replies}</i>}</a><a className="me-link" href={`#/e/${code}/perfil`} aria-label={t("Tu perfil", "Your profile")}>{people && <span><Points id={`${code}/${me.id}`} value={people.points} hold={!!open} /> {t("puntos", "points")}</span>}<Avatar src={me.photo} name={me.name} size={34} /></a></div>}
       />
-      <div className="eyebrow">{[event.date, event.venue].filter(Boolean).join(" · ")}</div>
+      <div className="eyebrow">{[event.date, event.venue].filter(Boolean).map(tl).join(" · ")}</div>
       <div className="large-title">{event.name}</div>
       <div style={{ height: 14 }} />
 

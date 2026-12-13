@@ -12,10 +12,10 @@ Stack: React 19 + Vite, Express 5 con `tsx`, TypeScript estricto, Zod y `@anthro
 
 ```bash
 npm install
-npm run dev                             # API en :8787 y web en :5173
-npx tsc --noEmit                        # tipos
-npm run build                           # compila la web en dist/
-npx tsx --test server/scout.test.ts     # los únicos tests que hay
+npm run dev          # API en :8787 y web en :5173
+npm run typecheck    # tipos
+npm run build        # compila la web en dist/
+npm test             # tests del buscador de candidatos
 ```
 
 - `.env` es opcional (ver `.env.example`). Sin `ANTHROPIC_API_KEY` casi todo funciona con reglas simples.
@@ -66,6 +66,6 @@ El servidor importa de `src/lib`. Lo que use de ahí tiene que funcionar sin nav
 
 ## Antes de terminar un cambio
 
-1. `npx tsc --noEmit` y `npm run build` sin errores.
+1. `npm run typecheck`, `npm test` y `npm run build` sin errores.
 2. Prueba en el navegador lo que has tocado, en tamaño móvil y en los dos idiomas.
 3. Si has tocado la API, comprueba que no devuelve ningún campo de la regla 2.

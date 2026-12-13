@@ -60,11 +60,11 @@ export function Onboarding({ host }: { host: Host }) {
   if (!me) return <Frame host={host} view="onboarding"><main className="ob" aria-busy="true" /></Frame>;
   const first = me.name.split(" ")[0];
 
-  // Inscrito en Luma: antes de charlar, se le enseña lo que ya se sabe (de la versión de Sergio).
+  // Inscrito en Luma: antes de charlar, se le enseña lo que ya se sabe.
   const start = async () => {
     if (me.id !== "demo-sergio") {
       const off = offFacets(s.share);
-      const draft = (await api.draft(CODE, me.id, local.trial()).catch(() => [])).filter((f) => !off.includes(f.category));
+      const draft = (await api.draft(CODE, me.id).catch(() => [])).filter((f) => !off.includes(f.category));
       if (draft.length) return patch({ step: "borrador", facts: draft.map((f) => ({ ...f, visible: true })), skipped: off });
     }
     chat();
@@ -188,7 +188,7 @@ function Draft({ host, me, s, patch, onMore }: { host: Host; me: Attendee; s: St
           {s.facts.filter((f) => f.category === c).map((f) => (
             <div className="ob-fact" key={f.id}>
               <CatIcon cat={f.category} size={20} />
-              <div><b>{shownTag(f)}</b><span>{[f.detail, f.from === "prueba" ? t("De tu prueba", "From your trial") : f.from && t(`De tu ${f.from === "Inscripción" ? "inscripción" : f.from}`, `From your ${f.from === "Inscripción" ? "registration" : f.from}`)].filter(Boolean).join(" · ")}</span></div>
+              <div><b>{shownTag(f)}</b><span>{[f.detail, f.from && t(`De tu ${f.from === "Inscripción" ? "inscripción" : f.from}`, `From your ${f.from === "Inscripción" ? "registration" : f.from}`)].filter(Boolean).join(" · ")}</span></div>
               <button className="del" aria-label={t(`Quitar ${f.label}`, `Remove ${tl(f.label)}`)} onClick={() => patch({ facts: s.facts.filter((x) => x.id !== f.id) })}>
                 <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg>
               </button>

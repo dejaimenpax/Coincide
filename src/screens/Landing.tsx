@@ -1,9 +1,7 @@
 import { t } from "../lib/i18n";
-import { Logo, Nav, Venn, useToast } from "../components/ui";
+import { Logo, Nav, Venn } from "../components/ui";
 
 export function Landing() {
-  const [toast] = useToast();
-
   return (
     <>
       <Nav left={<span className="brand"><Logo size={30} /> Coincide</span>} />
@@ -38,8 +36,6 @@ export function Landing() {
           </div>
         ))}
       </div>
-
-      {toast}
     </>
   );
 }

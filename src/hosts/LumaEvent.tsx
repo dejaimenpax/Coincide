@@ -58,7 +58,7 @@ export function LumaEvent() {
               <p>{t("Tu plaza está confirmada. El evento termina el 13 de diciembre a las 18:00.", "Your spot is confirmed. The event ends on 13 December at 18:00.")}</p>
             </div>}
           </section>
-          {c.show && (v ? <Before host={host} v={v} /> : visitor ? <TrialBlock error={false} onJoin={signUp} /> : <Block {...c} />)}
+          {c.show && (v ? <Before host={host} v={v} /> : visitor ? <TrialBlock onJoin={signUp} /> : <Block {...c} />)}
           <About />
         </div>
         <aside className="lu-side">

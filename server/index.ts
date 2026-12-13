@@ -46,8 +46,8 @@ const save = () => fs.writeFileSync(DB, JSON.stringify(db, null, 2));
 // Al arrancar, en segundo plano: traducir las etiquetas de la base y de la bolsa de perfiles que aún no lo estén.
 translate([...collect(db), ...collect(JSON.parse(fs.readFileSync(path.join(here, "data", "pool.json"), "utf8"))), ...GOALS]);
 
-// Nunca enviamos facts ocultos a otros asistentes.
-const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, shareLinkedin: _s, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
+// Lo que puede ver cualquiera: sin datos internos, sin facts ocultos y sin de dónde salió cada uno.
+const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, shareLinkedin: _s, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible).map(({ from: _f, ...f }) => f) });
 
 const seedMe = (code: string) => (JSON.parse(fs.readFileSync(SEED, "utf8")) as Db).attendees.find((a) => a.demoMe && a.eventCode === code);
 
@@ -89,17 +89,6 @@ app.get("/api/events/:code/matches/:id", (req, res) => {
   res.json({ event: { code: ev.code, name: ev.name }, attendee: { id: me.id, name: me.name, photo: me.photo }, total: people.length, people });
 });
 
-app.post("/api/events", (req, res) => {
-  const { name, organizer, date, venue, city } = req.body ?? {};
-  if (!name) return res.status(400).json({ error: t("Falta el nombre", "Name is missing") });
-  let code = String(name).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "evento";
-  while (db.events[code]) code += "-" + Math.floor(Math.random() * 90 + 10);
-  db.events[code] = { code, name, organizer: organizer ?? "", date: date ?? "", venue: venue ?? "", city };
-  save();
-  res.json(db.events[code]);
-});
-
 // Crear o actualizar mi perfil en un evento
 app.put("/api/events/:code/attendees{/:id}", (req, res) => {
   const ev = db.events[req.params.code];
@@ -111,7 +100,7 @@ app.put("/api/events/:code/attendees{/:id}", (req, res) => {
   const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }), ...(typeof noFind === "boolean" && { noFind }), ...(typeof shareLinkedin === "boolean" && { shareLinkedin }) };
   if (i >= 0) db.attendees[i] = me; else db.attendees.push(me);
   save();
-  res.json(me);
+  res.json({ ...publicView(me), facts: me.facts }); // a su dueño sí le vuelven los facts ocultos
 });
 
 app.post("/api/extract", async (req, res) => {

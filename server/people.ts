@@ -26,6 +26,9 @@ const findReceived = (m: Meeting | undefined, from: string, id: string) =>
   m?.notes[from]?.steps.find((s) => s.id === id && s.owner !== "me" && !s.dropped);
 
 /** Con quién has hablado: código, notas, próximos pasos y puntos. Las notas son de quien las escribe. */
+// Pasos que se cumplen al escribirle por aquí, en los dos idiomas.
+const CONTACT = /escrib|mensaje|volver a hablar|contactar|\b(write (to|him|her|them)|contact (him|her|them)|message|get in touch|reach out|talk again|follow up)\b/i;
+
 export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
   const r = Router();
   const tries = new Map<string, { n: number; until: number }>(); // frena a quien prueba códigos a ciegas
@@ -101,7 +104,7 @@ export function peopleRoutes(getDb: () => PeopleDb, save: () => void) {
     if (!text) return res.status(400).json({ error: t("El mensaje está vacío", "The message is empty") });
     (m.messages ??= []).push({ from: meId, day: day(req.body?.today), text });
     // Lo que quedaste en escribirle ya está hecho.
-    for (const s of m.notes[meId]?.steps ?? []) if (s.owner === "me" && /escrib|mensaje|volver a hablar|contactar/i.test(s.text)) s.done = true;
+    for (const s of m.notes[meId]?.steps ?? []) if (s.owner === "me" && CONTACT.test(s.text)) s.done = true;
     save();
     res.json(view(code, me, day(req.body?.today)));
   });

@@ -13,7 +13,7 @@ export interface Fact {
   /** Curiosidad que invita a acercarse; la elige Claude en el onboarding. */
   fun?: boolean;
   source?: "usuario" | "claude" | "dataset" | "sintetico";
-  /** De dónde salió un dato del borrador: "Inscripción", "LinkedIn", "GitHub" o "prueba". */
+  /** De dónde salió un dato del borrador: "Inscripción", "LinkedIn" o "GitHub". */
   from?: string;
 }
 

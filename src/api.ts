@@ -53,10 +53,9 @@ export const api = {
   enterScene: (code: string, id: string) => fetch(`/api/events/${code}/scene/${id}`, send("POST", { today: today() })).then((r) => j<{ me: Attendee; active: string | null }>(r)),
   matches: (code: string, id: string) => fetch(`/api/events/${code}/matches/${id}`).then((r) => j<MatchesResponse>(r)),
 
-  trial: (code: string, facts: Fact[]) => fetch(`/api/events/${code}/trial`, send("POST", { facts })).then((r) => j<{ atLeast: number }>(r)),
   registration: (code: string, id: string) =>
     fetch(`/api/events/${code}/demo/${id}/registration`).then((r) => j<{ name: string; photo: string; registration: Registration }>(r)),
-  draft: (code: string, id: string, trial: Fact[]) => fetch(`/api/events/${code}/demo/${id}/draft`, send("POST", { trial })).then((r) => j<Fact[]>(r)),
+  draft: (code: string, id: string) => fetch(`/api/events/${code}/demo/${id}/draft`, send("POST", {})).then((r) => j<Fact[]>(r)),
   proposal: (code: string, id: string) => fetch(`/api/events/${code}/demo/${id}/join`).then((r) => j<Fact[]>(r)),
   join: (code: string, id: string, body: { off: string[]; linkedin: boolean; facts?: Fact[] }) =>
     fetch(`/api/events/${code}/demo/${id}/join`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => j<Attendee>(r)),
@@ -64,10 +63,7 @@ export const api = {
   scout: (code: string, body: { description?: string; message?: string; criteria?: Record<string, string[]> }) => fetch(`/api/events/${code}/scout`, send("POST", body))
     .then((r) => j<{ criteria: Record<string, string[]>; via: string; reply: string; pool: number; total: number; people: { id: string; name: string; photo: string; area: string; city: string; hits: { label: string; year: number }[] }[] }>(r)),
   resetDemo: () => fetch("/api/reset-demo", { method: "POST" }).then((r) => j<{ ok: true }>(r)),
-  health: () => fetch("/api/health").then((r) => j<{ claude: boolean }>(r)),
   event: (code: string) => fetch(`/api/events/${code}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
-  createEvent: (body: Partial<EventInfo>) =>
-    fetch("/api/events", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => j<EventInfo>(r)),
   saveMe: (code: string, id: string | undefined, body: { name: string; photo: string; facts: Fact[]; noFind?: boolean; shareLinkedin?: boolean; consent?: Attendee["consent"] }) =>
     fetch(`/api/events/${code}/attendees${id ? "/" + id : ""}`, {
       method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
@@ -93,11 +89,7 @@ export const local = {
   /** Maqueta de Luma: quién está inscrito en este navegador (null: aún sin apuntar) y con qué perfil se mira. */
   inside: () => localStorage.getItem("coincide:luma-inscrito"),
   setInside: (id: string) => localStorage.setItem("coincide:luma-inscrito", id),
-  getAs: () => localStorage.getItem("coincide:as") ?? "demo-pablo",
-  setAs: (id: string) => localStorage.setItem("coincide:as", id),
-  /** Lo escrito en la prueba de Luma: solo en este navegador. */
-  trial: (): Fact[] => { try { return JSON.parse(localStorage.getItem("coincide:prueba") ?? "[]"); } catch { return []; } },
-  setTrial: (facts: Fact[]) => localStorage.setItem("coincide:prueba", JSON.stringify(facts)),
+  getAs: () => "demo-pablo",
   /** Reiniciar la demo en este navegador. */
   wipe: () => [localStorage, sessionStorage].forEach((s) => Object.keys(s).filter((k) => k.startsWith("coincide:")).forEach((k) => s.removeItem(k))),
   /** Pone al día tu copia con lo que hay en el servidor. Los facts ocultos no viajan: se conservan los de aquí. */

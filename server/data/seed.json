@@ -1,5 +1,5 @@
 {
-  "seedVersion": 18,
+  "seedVersion": 19,
   "events": {
     "nova-claude": {
       "code": "nova-claude",
@@ -165,6 +165,14 @@
           "year": null,
           "visible": true,
           "source": "dataset"
+        },
+        {
+          "id": "R056-9",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
         }
       ],
       "seed": true,
