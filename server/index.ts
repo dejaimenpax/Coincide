@@ -15,6 +15,7 @@ import { metIds, peopleRoutes } from "./people.ts";
 import { previewRoutes } from "./preview.ts";
 import { scoutRoutes } from "./scout.ts";
 import { sceneRoutes, type Saved } from "./scenes.ts";
+import { langMiddleware, t } from "./i18n.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SEED = path.join(here, "data", "seed.json");
@@ -42,17 +43,18 @@ let db = load();
 const save = () => fs.writeFileSync(DB, JSON.stringify(db, null, 2));
 
 // Nunca enviamos facts ocultos a otros asistentes.
-const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
+const publicView = ({ work: _w, consent: _c, pin: _p, registration: _r, shareLinkedin: _s, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
 
 const seedMe = (code: string) => (JSON.parse(fs.readFileSync(SEED, "utf8")) as Db).attendees.find((a) => a.demoMe && a.eventCode === code);
 
 const app = express();
 app.use(express.json({ limit: "4mb" }));
+app.use(langMiddleware);
 
 app.use("/api/events", peopleRoutes(() => db, save));
 app.use("/api/events", findRoutes(() => db, save));
 app.use("/api/events", insightRoutes(() => db));
-app.use("/api/events", previewRoutes(() => db));
+app.use("/api/events", previewRoutes(() => db, save));
 app.use("/api/events", scoutRoutes());
 app.use("/api/events", sceneRoutes(() => db, save, seedMe, publicView));
 
@@ -60,7 +62,7 @@ app.get("/api/health", (_req, res) => res.json({ ok: true, claude: claudeEnabled
 
 app.get("/api/events/:code", (req, res) => {
   const ev = db.events[req.params.code];
-  if (!ev) return res.status(404).json({ error: "Event not found" });
+  if (!ev) return res.status(404).json({ error: t("Evento no encontrado", "Event not found") });
   const attendees = db.attendees.filter((a) => a.eventCode === ev.code).map(publicView);
   res.json({ event: ev, attendees });
 });
@@ -70,7 +72,7 @@ app.get("/api/events/:code/matches/:id", (req, res) => {
   const ev = db.events[req.params.code];
   const all = db.attendees.filter((a) => a.eventCode === req.params.code);
   const me = all.find((a) => a.id === req.params.id);
-  if (!ev || !me) return res.status(404).json({ error: "I can't find you at this event" });
+  if (!ev || !me) return res.status(404).json({ error: t("No te encuentro en este evento", "I can't find you in this event") });
   const met = metIds(db, ev.code, me.id);
   const people = rankAttendees(me.facts, all.filter((a) => a.id !== me.id).map(publicView))
     .filter((r) => r.matches.length)
@@ -84,9 +86,9 @@ app.get("/api/events/:code/matches/:id", (req, res) => {
 
 app.post("/api/events", (req, res) => {
   const { name, organizer, date, venue, city } = req.body ?? {};
-  if (!name) return res.status(400).json({ error: "Name is missing" });
+  if (!name) return res.status(400).json({ error: t("Falta el nombre", "Name is missing") });
   let code = String(name).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "event";
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "evento";
   while (db.events[code]) code += "-" + Math.floor(Math.random() * 90 + 10);
   db.events[code] = { code, name, organizer: organizer ?? "", date: date ?? "", venue: venue ?? "", city };
   save();
@@ -96,12 +98,12 @@ app.post("/api/events", (req, res) => {
 // Crear o actualizar mi perfil en un evento
 app.put("/api/events/:code/attendees{/:id}", (req, res) => {
   const ev = db.events[req.params.code];
-  if (!ev) return res.status(404).json({ error: "Event not found" });
-  const { name, photo, facts, consent, noFind } = req.body as { name: string; photo: string; facts: Fact[]; noFind?: boolean; consent?: Attendee["consent"] };
-  if (!name?.trim()) return res.status(400).json({ error: "Name is missing" });
+  if (!ev) return res.status(404).json({ error: t("Evento no encontrado", "Event not found") });
+  const { name, photo, facts, consent, noFind, shareLinkedin } = req.body as { name: string; photo: string; facts: Fact[]; noFind?: boolean; shareLinkedin?: boolean; consent?: Attendee["consent"] };
+  if (!name?.trim()) return res.status(400).json({ error: t("Falta el nombre", "Name is missing") });
   const id = req.params.id ?? randomUUID();
   const i = db.attendees.findIndex((a) => a.id === id && a.eventCode === ev.code);
-  const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }), ...(typeof noFind === "boolean" && { noFind }) };
+  const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }), ...(typeof noFind === "boolean" && { noFind }), ...(typeof shareLinkedin === "boolean" && { shareLinkedin }) };
   if (i >= 0) db.attendees[i] = me; else db.attendees.push(me);
   save();
   res.json(me);
@@ -114,7 +116,7 @@ app.post("/api/extract", async (req, res) => {
     res.json(await extractFacts(text, known ?? []));
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: "Couldn't analyze the text" });
+    res.status(500).json({ error: t("No se pudo analizar el texto", "Couldn't read the text") });
   }
 });
 
@@ -123,7 +125,7 @@ app.post("/api/icebreaker", async (req, res) => {
     res.json(await icebreaker(req.body));
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: "Couldn't generate it" });
+    res.status(500).json({ error: t("No se pudo generar", "Couldn't generate it") });
   }
 });
 
@@ -131,26 +133,26 @@ app.post("/api/events/:code/ask", async (req, res) => {
   const { meId, history } = req.body as { meId: string; history: AskTurn[] };
   const all = db.attendees.filter((a) => a.eventCode === req.params.code);
   const me = all.find((a) => a.id === meId);
-  if (!me) return res.status(404).json({ error: "I can't find you at this event" });
+  if (!me) return res.status(404).json({ error: t("No te encuentro en este evento", "I can't find you in this event") });
   try {
     const out = await ask(me, all.filter((a) => a.id !== meId).map((a) => ({ ...a, facts: a.facts.filter((f) => f.visible) })), history ?? []);
     res.json(out);
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: "I couldn't search right now" });
+    res.status(500).json({ error: t("No he podido buscar ahora mismo", "I couldn't search right now") });
   }
 });
 
 // Un turno del onboarding por chat. No guarda nada: el perfil se guarda cuando la persona lo confirma.
 app.post("/api/events/:code/onboard", async (req, res) => {
   const { name, history, facts } = req.body as { name?: string; history?: OnboardTurn[]; facts?: Fact[] };
-  if (!name || history?.at(-1)?.role !== "user" || !history.at(-1)?.content.trim()) return res.status(400).json({ error: "Your answer is missing" });
+  if (!name || history?.at(-1)?.role !== "user" || !history.at(-1)?.content.trim()) return res.status(400).json({ error: t("Falta tu respuesta", "Your answer is missing") });
   const known = new Set(db.attendees.filter((a) => a.eventCode === req.params.code && !a.demoMe).flatMap((a) => a.facts.filter((f) => f.visible).map((f) => f.label)));
   try {
     res.json(await onboard(name, history.slice(-24), facts ?? [], [...known], req.body.edit === "fill" ? "fill" : req.body.edit === true, Array.isArray(req.body.skipped) ? req.body.skipped : [], Array.isArray(req.body.off) ? req.body.off : []));
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: "I couldn't answer. Please try again." });
+    res.status(500).json({ error: t("No he podido responder. Inténtalo otra vez.", "I couldn't answer. Please try again.") });
   }
 });
 
@@ -158,7 +160,7 @@ app.post("/api/events/:code/onboard", async (req, res) => {
 app.post("/api/events/:code/restore-demo-me", (req, res) => {
   const orig = seedMe(req.params.code);
   const i = db.attendees.findIndex((a) => a.id === orig?.id);
-  if (!orig || i < 0) return res.status(404).json({ error: "This event has no demo profile" });
+  if (!orig || i < 0) return res.status(404).json({ error: t("Este evento no tiene perfil de demo", "This event has no demo profile") });
   db.attendees[i] = orig;
   save();
   res.json(publicView(orig));
@@ -177,4 +179,4 @@ if (process.env.NODE_ENV === "production") {
 }
 
 const port = Number(process.env.PORT ?? 8787);
-app.listen(port, () => console.log(`Coincide API at http://localhost:${port} · Claude: ${claudeEnabled() ? "yes" : "no (rules mode)"}`));
+app.listen(port, () => console.log(`Coincide API en http://localhost:${port} · Claude: ${claudeEnabled() ? "sí" : "no (modo reglas)"}`));

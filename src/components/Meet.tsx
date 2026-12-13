@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { api } from "../api";
+import { t } from "../lib/i18n";
 import { POINTS, type Attendee, type PeopleResponse } from "../lib/types";
 import { markPoints, useCount } from "./Points";
 import { Avatar } from "./ui";
@@ -57,9 +58,9 @@ export function Meet({ code, me, other, points, onPeople, onClose, done }: {
 
       {total ? <Won code={code} other={other} name={name} total={total} onClose={onClose} /> : (
         <form onSubmit={(e) => { e.preventDefault(); confirm(pin); }}>
-          <label className="meet-title" htmlFor="pin">Ask {name} for their code</label>
+          <label className="meet-title" htmlFor="pin">{t(`Pídele a ${name} su código`, `Ask ${name} for their code`)}</label>
           {/* El error ocupa el sitio de la explicación: la ficha no salta. */}
-          <div id="pin-error" className="meet-help" role="alert">{error ? <p className="ob-error">{error}</p> : <p>It shows on this same screen and in their profile. You each get {POINTS.meet} points.</p>}</div>
+          <div id="pin-error" className="meet-help" role="alert">{error ? <p className="ob-error">{error}</p> : <p>{t(`Le sale en esta misma pantalla y en su perfil. Sumáis ${POINTS.meet} puntos cada uno.`, `It shows on this same screen and on their profile. You each get ${POINTS.meet} points.`)}</p>}</div>
           <div key={error ? "mal" : "ok"} className={`pin ${error ? "bad" : ""} ${busy ? "busy" : ""}`}>
             {[0, 1, 2, 3].map((i) => (
               <span key={i} className={`${pin[i] ? "full" : ""} ${focus && i === pin.length ? "on" : ""}`} style={{ "--i": i } as CSSProperties}>{pin[i] && <em>{pin[i]}</em>}</span>
@@ -68,9 +69,9 @@ export function Meet({ code, me, other, points, onPeople, onClose, done }: {
               onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
               onChange={(e) => { if (busy) return; const v = e.target.value.replace(/\D/g, "").slice(0, 4); setPin(v); if (v) setError(""); confirm(v); }} />
           </div>
-          {mine && <p className="meet-mine">Yours is <b>{mine}</b>, in case {name} enters it.</p>}
-          {demo && <p className="mock-note">Mockup: {name}'s code is {demo}</p>}
-          <button type="button" className="btn plain" onClick={onClose}>Cancel</button>
+          {mine && <p className="meet-mine">{t("El tuyo es", "Yours is")} <b>{mine}</b>{t(`, por si lo mete ${name}.`, `, in case ${name} enters it.`)}</p>}
+          {demo && <p className="mock-note">{t(`Maqueta: el código de ${name} es ${demo}`, `Mockup: ${name}'s code is ${demo}`)}</p>}
+          <button type="button" className="btn plain" onClick={onClose}>{t("Cancelar", "Cancel")}</button>
         </form>
       )}
     </div>
@@ -81,11 +82,11 @@ function Won({ code, other, name, total, onClose }: { code: string; other: Atten
   const n = useCount(total.from, total.to, 900, 650);
   return (
     <div className="meet-won">
-      <div className="meet-title" role="status">You and {name} have met<span className="sr"> You get {total.to - total.from} points and have {total.to}.</span></div>
-      <div className="meet-total" aria-hidden><b>{n}</b> points</div>
-      <p>{name} gets {POINTS.meet} too.</p>
-      <a className="btn" href={`#/e/${code}/hablado/${other.id}`}>Tell what we talked about</a>
-      <button className="btn plain" onClick={onClose}>Not now</button>
+      <div className="meet-title" role="status">{t(`${name} y tú ya os conocéis`, `You and ${name} have met`)}<span className="sr">{t(` Sumas ${total.to - total.from} puntos y llevas ${total.to}.`, ` You get ${total.to - total.from} points and have ${total.to}.`)}</span></div>
+      <div className="meet-total" aria-hidden><b>{n}</b> {t("puntos", "points")}</div>
+      <p>{t(`${name} también se lleva ${POINTS.meet}.`, `${name} gets ${POINTS.meet} too.`)}</p>
+      <a className="btn" href={`#/e/${code}/hablado/${other.id}`}>{t("Contar de qué hemos hablado", "Say what we talked about")}</a>
+      <button className="btn plain" onClick={onClose}>{t("Ahora no", "Not now")}</button>
     </div>
   );
 }

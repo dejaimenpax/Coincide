@@ -2,18 +2,19 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import "../luma.css";
 import "./hosts.css";
 import { api, local } from "../api";
+import { t } from "../lib/i18n";
 import { CLOSE_MSG, getPlugin } from "../lib/plugin";
 import { reminderWhen, stepText } from "../components/Talked";
 import { findLine } from "../components/Find";
 import { Incoming } from "../components/Incoming";
-import { Avatar, Logo } from "../components/ui";
+import { Avatar, LangSwitch, Logo } from "../components/ui";
 import { CODE, COVER, HOSTS, HOST_IDS, type Host, DESCRIPTION } from "./hosts";
 import { HostLogo } from "./HostLogo";
 import { useMatches, type Matches } from "./useMatches";
 
 type View = "onboarding" | "guest" | "host" | "signup";
 const PATH: Record<View, string> = { onboarding: "/onboarding", guest: "", host: "/organizador", signup: "/inscripcion" };
-const VIEWS: [View, string][] = [["onboarding", "Onboarding"], ["guest", "Attendee"], ["host", "Organizer"]];
+const VIEWS: [View, string][] = [["guest", t("Asistente", "Attendee")], ["host", t("Organizador", "Organizer")]];
 
 /** Cabecera de la página: los logotipos cambian de plataforma y los enlaces, de vista. Toma los colores de cada web. */
 export function Frame({ host, view, children }: { host: Host; view: View; children: ReactNode }) {
@@ -21,13 +22,13 @@ export function Frame({ host, view, children }: { host: Host; view: View; childr
   return (
     <div className={`lu lu-${view} h-${host.id}`} data-host={view === "onboarding" ? host.id : undefined}>
       <header className="top">
-        <nav aria-label="Platform">
+        <nav aria-label={t("Plataforma", "Platform")}>
           {HOST_IDS.map((id) => <a key={id} href={`#/${id}${before ? "/antes" : view === "signup" ? "" : PATH[view]}`} aria-label={HOSTS[id].name} aria-current={id === host.id || undefined}><HostLogo id={id} on={id === host.id} /></a>)}
         </nav>
-        <nav aria-label="View">
+        <nav aria-label={t("Vista", "View")}>
           {VIEWS.map(([v, label]) => <a key={v} href={`#/${host.id}${PATH[v]}`} className={v === view ? "on" : ""} aria-current={v === view || undefined}>{label}</a>)}
-          {host.id === "luma" && <a href="#/luma/inscripcion" className={view === "signup" ? "on" : ""}>Registration</a>}
-          <a href="#/demo">Scenarios</a>
+          <a href="#/demo">{t("Escenarios", "Scenarios")}</a>
+          <LangSwitch inline />
           {host.id === "luma" && <LumaUser />}
         </nav>
       </header>
@@ -41,7 +42,9 @@ function LumaUser() {
   const [u, setU] = useState<{ name: string; photo: string } | null>(null);
   const id = local.inside() ?? local.getAs();
   useEffect(() => { api.event(CODE).then((r) => setU(r.attendees.find((a) => a.id === id) ?? null)).catch(() => {}); }, [id]);
-  return u && <span role="img" aria-label={`Signed in: ${u.name}`} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}><Avatar src={u.photo} name={u.name} size={30} /></span>;
+  const photo = u && <Avatar src={u.photo} name={u.name} size={30} />;
+  if (u && id !== "demo-pablo") return <span role="img" aria-label={t(`Sesión iniciada: ${u.name}`, `Signed in: ${u.name}`)} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}>{photo}</span>;
+  return u && <a href="#/luma/inscripcion" aria-label={t(`Ver la inscripción de ${u.name}`, `See ${u.name}'s registration`)} title={u.name} style={{ display: "inline-flex", alignSelf: "center" }}>{photo}</a>;
 }
 
 /** Lo común a las tres páginas de evento: coincidencias, permisos del organizador y panel de Coincide. */
@@ -59,7 +62,7 @@ export function useEmbed(host: Host) {
     open: (id = "") => setOpen(id),
     panel: <>
       {show && m.status === "ready" && <Incoming code={CODE} meId={m.data.attendee.id} list={m.finding} onList={setFinding} onAccept={(id) => { setTurn((n) => n + 1); setOpen(`buscar/${id}`); }} />}
-      {open !== null && <Panel onClose={close} label="Coincide" back="Back to the event">
+      {open !== null && <Panel onClose={close} label="Coincide" back={t("Volver al evento", "Back to the event")}>
         <iframe key={turn} title="Coincide" src={`/?embed=${host.id}#/e/${CODE}${open ? `/${open}` : ""}`} />
       </Panel>}
     </>,
@@ -70,7 +73,7 @@ export function Cover({ className = "" }: { className?: string }) {
   const [broken, setBroken] = useState(false);
   return broken
     ? <div className={`lu-cover lu-cover-fallback ${className}`}>Reinventing Networking</div>
-    : <img className={`lu-cover ${className}`} src={COVER} alt="Event cover" onError={() => setBroken(true)} />;
+    : <img className={`lu-cover ${className}`} src={COVER} alt={t("Portada del evento", "Event cover")} onError={() => setBroken(true)} />;
 }
 
 /** El recordatorio de Coincide dentro del bloque de cada plataforma. */
@@ -83,14 +86,14 @@ export function HostReminder({ m, open }: { m: Matches; open: (id?: string) => v
     <button className="host-reminder" onClick={() => open(`buscar/${f.person.id}`)}>
       <Avatar src={f.person.photo} name={f.person.name} size={40} />
       <span style={{ flex: 1 }}><b>{line.title}</b><small>{line.sub}</small></span>
-      <em>View</em>
+      <em>{t("Ver", "View")}</em>
     </button>
   );
   if (!r.length) return null;
   return (
     <button className="host-reminder" onClick={() => open("perfil")}>
-      <span><b>{stepText(r[0], r[0].name)}</b><small>{reminderWhen(r[0])}{r.length > 1 ? `. You have ${r.length - 1} more` : ""}</small></span>
-      <em>View</em>
+      <span><b>{stepText(r[0], r[0].name)}</b><small>{reminderWhen(r[0])}{r.length > 1 ? t(`. Tienes ${r.length - 1} más`, `. You have ${r.length - 1} more`) : ""}</small></span>
+      <em>{t("Ver", "View")}</em>
     </button>
   );
 }
@@ -99,14 +102,14 @@ export const By = () => <span className="lu-by"><Logo size={20} /> Coincide</spa
 
 export const About = () => (
   <section className="lu-about">
-    <div className="lu-label">About the event</div>
-    <h2>A weekend to reinvent how we meet</h2>
+    <div className="lu-label">{t("Acerca del evento", "About the event")}</div>
+    <h2>{t("Un fin de semana para reinventar cómo nos conocemos", "A weekend to reinvent how we meet")}</h2>
     <p>{DESCRIPTION}</p>
-    <h2>Agenda</h2>
+    <h2>{t("Agenda", "Agenda")}</h2>
     <ul>
-      <li><b>Friday 11.</b> Doors at 6:00 PM, challenge kickoff and team formation.</li>
-      <li><b>Saturday 12.</b> Work day with mentors.</li>
-      <li><b>Sunday 13.</b> Demos at 3:00 PM and closing at 5:00 PM.</li>
+      <li><b>{t("Viernes 11.", "Friday 11.")}</b> {t("Puertas a las 18:00, presentación del reto y formación de equipos.", "Doors at 18:00, challenge kickoff and team forming.")}</li>
+      <li><b>{t("Sábado 12.", "Saturday 12.")}</b> {t("Día de trabajo con mentores.", "Working day with mentors.")}</li>
+      <li><b>{t("Domingo 13.", "Sunday 13.")}</b> {t("Demos a las 15:30 y cierre a las 18:00.", "Demos at 15:30 and close at 18:00.")}</li>
     </ul>
   </section>
 );

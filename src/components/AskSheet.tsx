@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
+import { t } from "../lib/i18n";
 import { matchFacts } from "../lib/match";
 import type { Attendee } from "../lib/types";
 import { Avatar, Logo, Sheet } from "./ui";
@@ -12,10 +13,10 @@ export interface ChatMsg {
 }
 
 const SUGGESTIONS = [
-  "I want to meet someone from the pharmaceutical industry",
-  "Who is hiring?",
-  "Someone from the finance world",
-  "Tech people I have things in common with",
+  t("Quiero conocer a alguien de la industria farmacéutica", "I want to meet someone from the pharma industry"),
+  t("¿Quién está contratando?", "Who's hiring?"),
+  t("Alguien del mundo de las finanzas", "Someone from finance"),
+  t("Gente de tecnología con la que tenga cosas en común", "Tech people I have things in common with"),
 ];
 
 /** Texto que aparece palabra a palabra. */
@@ -25,8 +26,8 @@ export function Typewriter({ text, animate, onDone }: { text: string; animate: b
   useEffect(() => {
     if (!animate) return;
     if (n >= words.length) { onDone?.(); return; }
-    const t = setTimeout(() => setN((x) => x + 1), 28);
-    return () => clearTimeout(t);
+    const tm = setTimeout(() => setN((x) => x + 1), 28);
+    return () => clearTimeout(tm);
   }, [n, animate]); // eslint-disable-line react-hooks/exhaustive-deps
   return <>{words.slice(0, n).join(" ")}</>;
 }
@@ -51,7 +52,7 @@ function AssistantMsg({ m, me, byId, onOpen, onRendered }: {
                 <div className="row-main">
                   <div className="ask-person-name">
                     {a.name}
-                    {n > 0 && <span className="person-count">{n} IN COMMON</span>}
+                    {n > 0 && <span className="person-count">{n} {t("EN COMÚN", "IN COMMON")}</span>}
                   </div>
                   <div className="row-sub">{p.reason}</div>
                 </div>
@@ -105,8 +106,8 @@ export function AskSheet({ code, me, attendees, msgs, setMsgs, onOpenPerson, onC
     <Sheet onClose={onClose}>
       <div className="ask">
         <div className="ask-head">
-          <span className="brand" style={{ fontSize: 17 }}><Logo size={26} /> Ask Coincide</span>
-          <button className="ask-close" onClick={onClose} aria-label="Close">
+          <span className="brand" style={{ fontSize: 17 }}><Logo size={26} /> {t("Pregúntale a Coincide", "Ask Coincide")}</span>
+          <button className="ask-close" onClick={onClose} aria-label={t("Cerrar", "Close")}>
             <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg>
           </button>
         </div>
@@ -114,9 +115,9 @@ export function AskSheet({ code, me, attendees, msgs, setMsgs, onOpenPerson, onC
         <div className="ask-scroll" ref={scroller}>
           {msgs.length === 0 && (
             <div className="ask-empty pop">
-              <div className="large-title" style={{ margin: "0 0 10px", fontSize: 32 }}>Who would you like to meet?</div>
+              <div className="large-title" style={{ margin: "0 0 10px", fontSize: 32 }}>{t("¿A quién te gustaría conocer?", "Who would you like to meet?")}</div>
               <p className="row-sub" style={{ fontSize: 15, margin: "0 0 22px" }}>
-                Tell me what you're looking for and I'll tell you who in the room fits and who you have the most in common with.
+                {t("Dime qué buscas y te digo quién de la sala encaja y con quién tienes más en común.", "Tell me what you're looking for and I'll tell you who in the room fits and who you have most in common with.")}
               </p>
               <div className="ask-suggestions">
                 {SUGGESTIONS.map((s, i) => (
@@ -138,11 +139,11 @@ export function AskSheet({ code, me, attendees, msgs, setMsgs, onOpenPerson, onC
             ref={inputRef}
             rows={1}
             value={input}
-            placeholder="I'm looking for someone who…"
+            placeholder={t("Busco a alguien que…", "I'm looking for someone who…")}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
           />
-          <button type="submit" className={`ask-send ${input.trim() ? "on" : ""}`} disabled={!input.trim() || thinking} aria-label="Send">
+          <button type="submit" className={`ask-send ${input.trim() ? "on" : ""}`} disabled={!input.trim() || thinking} aria-label={t("Enviar", "Send")}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
           </button>
         </form>

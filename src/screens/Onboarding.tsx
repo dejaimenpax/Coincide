@@ -1,16 +1,17 @@
 import { useMemo, useRef, useState } from "react";
 import { api } from "../api";
 import { normalize } from "../lib/match";
+import { t } from "../lib/i18n";
 import { CATEGORIES, type Attendee, type Category, type EventInfo, type Fact } from "../lib/types";
 import { Avatar, CatIcon, Chevron, Nav, Switch, useToast } from "../components/ui";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const DEFAULTS: Partial<Record<Category, string[]>> = {
-  evento: ["Mutua Madrid Open", "Mad Cool", "Mobile World Congress", "South Summit", "Web Summit Lisbon", "Madrid Marathon", "Primavera Sound", "Champions League Final in Madrid", "San Fermín"],
-  hobby: ["Padel", "Running", "Climbing", "Yoga", "Mountaineering", "Surfing", "Road cycling", "Chess", "Pottery", "Guitar"],
-  viaje: ["Japan", "Camino de Santiago", "New York", "Iceland", "Mexico", "Thailand", "Morocco"],
-  vivido: ["London", "United Kingdom", "Berlin", "Paris", "New York", "Barcelona", "Lisbon"],
+  evento: ["Mutua Madrid Open", "Mad Cool", "Mobile World Congress", "South Summit", "Web Summit Lisboa", "Maratón de Madrid", "Primavera Sound", "Final de la Champions en Madrid", "Sanfermines"],
+  hobby: ["Pádel", "Running", "Escalada", "Yoga", "Montañismo", "Surf", "Ciclismo de carretera", "Ajedrez", "Cerámica", "Guitarra"],
+  viaje: ["Japón", "Camino de Santiago", "Nueva York", "Islandia", "México", "Tailandia", "Marruecos"],
+  vivido: ["Londres", "Reino Unido", "Berlín", "París", "Nueva York", "Barcelona", "Lisboa"],
 };
 
 async function resizePhoto(file: File): Promise<string> {
@@ -31,7 +32,7 @@ function AddInput({ placeholder, onAdd }: { placeholder: string; onAdd: (v: stri
     <div className="group" style={{ marginTop: 12 }}>
       <div className="row">
         <input placeholder={placeholder} value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => e.key === "Enter" && commit()} />
-        {v.trim() && <button className="nav-btn" onClick={commit}>Add</button>}
+        {v.trim() && <button className="nav-btn" onClick={commit}>{t("Añadir", "Add")}</button>}
       </div>
     </div>
   );
@@ -90,7 +91,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
       const res = await api.extract(freeText, known);
       let added = 0;
       for (const f of res.facts) if (!has(f.category, f.label)) { added++; setFacts((fs) => [...fs, { ...f, id: uid() }]); }
-      setToast(added ? `${added} new facts${res.via === "claude" ? " with Claude" : ""}` : "I didn't find anything new");
+      setToast(added ? t(`${added} facts nuevos${res.via === "claude" ? " con Claude" : ""}`, `${added} new facts${res.via === "claude" ? " with Claude" : ""}`) : t("No he encontrado nada nuevo", "I didn't find anything new"));
       setFreeText("");
       next();
     } catch (e) {
@@ -125,10 +126,10 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
             <div className="row-emoji"><CatIcon cat={cat} /></div>
             <div className="row-main row-title">{f.label}</div>
             {withYear && (
-              <input className="year-input" inputMode="numeric" placeholder="Year" value={f.year ?? ""}
+              <input className="year-input" inputMode="numeric" placeholder={t("Año", "Year")} value={f.year ?? ""}
                 onChange={(e) => update(f.id, { year: e.target.value ? Number(e.target.value.replace(/\D/g, "").slice(0, 4)) : null })} />
             )}
-            <button className="del" aria-label="Remove" onClick={() => remove(f.id)}><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
+            <button className="del" aria-label={t("Quitar", "Remove")} onClick={() => remove(f.id)}><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
           </div>
         ))}
       </div>
@@ -145,100 +146,100 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
 
   const screens: Record<number, { title: string; sub?: string; body: React.ReactNode; cta: string; canNext?: boolean; onNext?: () => void }> = {
     0: {
-      title: "Before you go in",
-      sub: `This is ${event.name}. Your job title doesn't matter here. Tell us about yourself and we'll show you who in the room has something in common with you.`,
+      title: t("Antes de entrar", "Before you go in"),
+      sub: t(`Esto es ${event.name}. Aquí no importa tu cargo. Cuéntanos cosas tuyas y te enseñamos quién en la sala tiene algo en común contigo.`, `This is ${event.name}. Your job title doesn't matter here. Tell us about yourself and we'll show you who in the room has something in common with you.`),
       body: (
         <div className="group steps">
-          {[["01", "No job titles", "Nobody sees your position. That makes it easier to walk up."],
-            ["02", "Things you've lived", "The 2022 Mutua Madrid Open, your Erasmus, your hometown, padel."],
-            ["03", "You decide what shows", "Each fact has its own switch."]].map(([e, t, s]) => (
-            <div className="row" key={t}><div className="row-emoji">{e}</div><div className="row-main"><div className="row-title">{t}</div><div className="row-sub">{s}</div></div></div>
+          {[["01", t("Sin cargos", "No job titles"), t("Nadie ve tu puesto. Así es más fácil acercarse.", "Nobody sees your position. That makes it easier to approach.")],
+            ["02", t("Cosas que has vivido", "Things you've lived"), t("El Mutua Madrid Open de 2022, tu Erasmus, tu pueblo, el pádel.", "The 2022 Mutua Madrid Open, your Erasmus, your hometown, padel.")],
+            ["03", t("Tú decides qué se ve", "You decide what's shown"), t("Cada fact tiene su interruptor.", "Each fact has its own switch.")]].map(([e, title, s]) => (
+            <div className="row" key={title}><div className="row-emoji">{e}</div><div className="row-main"><div className="row-title">{title}</div><div className="row-sub">{s}</div></div></div>
           ))}
         </div>
       ),
-      cta: "Get started",
+      cta: t("Empezar", "Start"),
     },
     1: {
-      title: "How do people find you?",
-      sub: "Your name and a recent photo so people recognize you in the room.",
+      title: t("¿Cómo te encuentran?", "How will people find you?"),
+      sub: t("Tu nombre y una foto reciente para que te reconozcan en la sala.", "Your name and a recent photo so people recognise you in the room."),
       body: (
         <>
-          <button className="photo-pick" onClick={() => fileRef.current?.click()} aria-label="Choose photo">
+          <button className="photo-pick" onClick={() => fileRef.current?.click()} aria-label={t("Elegir foto", "Choose photo")}>
             <Avatar src={photo} name={name || "?"} size={132} />
             <span className="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg></span>
           </button>
           <input ref={fileRef} type="file" accept="image/*" capture="user" hidden
             onChange={async (e) => { const f = e.target.files?.[0]; if (f) setPhoto(await resizePhoto(f)); }} />
           <div className="group">
-            <div className="row"><input placeholder="First and last name" value={name} onChange={(e) => setName(e.target.value)} autoFocus={!existing} /></div>
+            <div className="row"><input placeholder={t("Nombre y apellido", "First and last name")} value={name} onChange={(e) => setName(e.target.value)} autoFocus={!existing} /></div>
           </div>
-          <p className="section-footer">Just your name. No job title.</p>
+          <p className="section-footer">{t("Solo tu nombre. Sin cargo.", "Just your name. No job title.")}</p>
         </>
       ),
-      cta: "Continue",
+      cta: t("Continuar", "Continue"),
       canNext: name.trim().length > 1,
     },
     2: {
-      title: "Your places",
-      sub: "Where you're from and where you've lived. It's what connects strangers the most.",
+      title: t("Tus sitios", "Your places"),
+      sub: t("De dónde eres y dónde has vivido. Es de lo que más une a desconocidos.", "Where you're from and where you've lived. It's what most connects strangers."),
       body: (
         <>
-          <div className="section-header" style={{ marginTop: 0 }}><CatIcon cat="origen" size={14} /> I'm from</div>
-          <AddInput placeholder="City or town" onAdd={(v) => add("origen", v)} />
+          <div className="section-header" style={{ marginTop: 0 }}><CatIcon cat="origen" size={14} /> {t("Soy de", "I'm from")}</div>
+          <AddInput placeholder={t("Ciudad o pueblo", "City or town")} onAdd={(v) => add("origen", v)} />
           {factRows("origen", false)}
-          <div className="section-header"><CatIcon cat="vivido" size={14} /> I've lived in</div>
+          <div className="section-header"><CatIcon cat="vivido" size={14} /> {t("He vivido en", "I've lived in")}</div>
           {chips("vivido")}
-          <AddInput placeholder="Another city or country" onAdd={(v) => add("vivido", v)} />
+          <AddInput placeholder={t("Otra ciudad o país", "Another city or country")} onAdd={(v) => add("vivido", v)} />
           {factRows("vivido", true)}
         </>
       ),
-      cta: "Continue",
+      cta: t("Continuar", "Continue"),
     },
     3: {
-      title: "Events you've been to",
-      sub: "Tournaments, festivals, conferences, races… Better with the year: that way we know if you were there at the same time.",
+      title: t("Eventos en los que estuviste", "Events you've been to"),
+      sub: t("Torneos, festivales, congresos, carreras… Con el año, mejor: así sabemos si coincidisteis.", "Tournaments, festivals, conferences, races… Better with the year: that way we know if you overlapped."),
       body: (
         <>
           {chips("evento")}
-          <AddInput placeholder="Another event" onAdd={(v) => add("evento", v)} />
+          <AddInput placeholder={t("Otro evento", "Another event")} onAdd={(v) => add("evento", v)} />
           {factRows("evento", true)}
         </>
       ),
-      cta: "Continue",
+      cta: t("Continuar", "Continue"),
     },
     4: {
-      title: "What you like",
-      sub: "Hobbies, sports and trips that left a mark.",
+      title: t("Lo que te gusta", "What you like"),
+      sub: t("Aficiones, deportes y viajes que te marcaron.", "Hobbies, sports and trips that left a mark."),
       body: (
         <>
-          <div className="section-header" style={{ marginTop: 0 }}><CatIcon cat="hobby" size={14} /> Hobbies</div>
+          <div className="section-header" style={{ marginTop: 0 }}><CatIcon cat="hobby" size={14} /> {t("Aficiones", "Hobbies")}</div>
           {chips("hobby")}
-          <AddInput placeholder="Another hobby" onAdd={(v) => add("hobby", v)} />
+          <AddInput placeholder={t("Otra afición", "Another hobby")} onAdd={(v) => add("hobby", v)} />
           {factRows("hobby", false)}
-          <div className="section-header"><CatIcon cat="viaje" size={14} /> Trips</div>
+          <div className="section-header"><CatIcon cat="viaje" size={14} /> {t("Viajes", "Trips")}</div>
           {chips("viaje")}
-          <AddInput placeholder="Another trip" onAdd={(v) => add("viaje", v)} />
+          <AddInput placeholder={t("Otro viaje", "Another trip")} onAdd={(v) => add("viaje", v)} />
           {factRows("viaje", true)}
         </>
       ),
-      cta: "Continue",
+      cta: t("Continuar", "Continue"),
     },
     5: {
-      title: "Anything else?",
-      sub: "Write it however it comes out. Claude will pull out the facts for you and you can review them afterwards.",
+      title: t("¿Algo más?", "Anything else?"),
+      sub: t("Escríbelo como te salga. Claude sacará los facts por ti y luego podrás revisarlos.", "Write it however you like. Claude will pull out the facts for you and you can review them later."),
       body: (
         <>
           <textarea className="big" value={freeText} onChange={(e) => setFreeText(e.target.value)}
-            placeholder="E.g.: I did an Erasmus in Bologna in 2015, lived in London for two years and in 2022 I was at the Mutua Madrid Open final. On Sundays I play padel." />
-          <p className="section-footer">We don't share this text with anyone: we only keep the facts you approve.</p>
+            placeholder={t("Ej.: Hice Erasmus en Bolonia en 2015, viví dos años en Londres y en 2022 estuve en la final del Mutua Madrid Open. Los domingos juego al pádel.", "E.g.: I did an Erasmus in Bologna in 2015, lived two years in London and in 2022 I was at the Mutua Madrid Open final. On Sundays I play padel.")} />
+          <p className="section-footer">{t("No compartimos este texto con nadie: solo guardamos los facts que tú apruebes.", "We don't share this text with anyone: we only keep the facts you approve.")}</p>
         </>
       ),
-      cta: freeText.trim() ? "Extract facts" : "Skip",
+      cta: freeText.trim() ? t("Sacar facts", "Extract facts") : t("Saltar", "Skip"),
       onNext: runExtract,
     },
     6: {
-      title: "Review what shows",
-      sub: "Only the facts you turn on are shown. We never show your position.",
+      title: t("Revisa lo que se ve", "Review what's shown"),
+      sub: t("Solo se enseñan los facts activados. Nunca mostramos tu puesto.", "Only facts that are switched on are shown. We never show your position."),
       body: facts.length ? (
         <>
           {(Object.keys(CATEGORIES) as Category[]).filter((c) => facts.some((f) => f.category === c)).map((c) => (
@@ -249,9 +250,9 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
                   <div className="row" key={f.id}>
                     <div className="row-main">
                       <div className="row-title" style={{ opacity: f.visible ? 1 : 0.45 }}>{f.label}{f.year ? <span className="muted"> · {f.year}</span> : null}</div>
-                      {f.source === "claude" && <div className="row-sub">Suggested by Claude</div>}
+                      {f.source === "claude" && <div className="row-sub">{t("Sugerido por Claude", "Suggested by Claude")}</div>}
                     </div>
-                    <Switch on={f.visible} onChange={(v) => update(f.id, { visible: v })} label={`Show ${f.label}`} />
+                    <Switch on={f.visible} onChange={(v) => update(f.id, { visible: v })} label={t(`Mostrar ${f.label}`, `Show ${f.label}`)} />
                   </div>
                 ))}
               </div>
@@ -259,9 +260,9 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
           ))}
         </>
       ) : (
-        <p className="subtitle center">You haven't added anything yet. Go back and add at least a couple of things to find matches.</p>
+        <p className="subtitle center">{t("Aún no has añadido nada. Vuelve atrás y añade al menos un par de cosas para encontrar coincidencias.", "You haven't added anything yet. Go back and add at least a couple of things to find matches.")}</p>
       ),
-      cta: existing ? "Save changes" : "See who I have in common with",
+      cta: existing ? t("Guardar cambios", "Save changes") : t("Ver quién coincide conmigo", "See who matches me"),
       onNext: finish,
       canNext: facts.length > 0,
     },
@@ -271,9 +272,9 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
   return (
     <>
       <Nav
-        left={step > 0 || onCancel ? <button className="nav-btn" onClick={back}><Chevron /> {step === 0 || (existing && step === 1) ? "Close" : "Back"}</button> : null}
+        left={step > 0 || onCancel ? <button className="nav-btn" onClick={back}><Chevron /> {step === 0 || (existing && step === 1) ? t("Cerrar", "Close") : t("Atrás", "Back")}</button> : null}
         title={s.title}
-        right={step >= 2 && step < 6 ? <button className="nav-btn" onClick={() => setStep(6)}>Review</button> : null}
+        right={step >= 2 && step < 6 ? <button className="nav-btn" onClick={() => setStep(6)}>{t("Revisar", "Review")}</button> : null}
       />
       <div className="progress"><span>{String(step + 1).padStart(2, "0")}</span><div className="bar"><i style={{ width: `${((step + 1) / STEPS) * 100}%` }} /></div><span>{String(STEPS).padStart(2, "0")}</span></div>
       <div key={step} className="pop">

@@ -3,6 +3,7 @@ import { Router } from "express";
 import { matchFacts, normalize, type Match } from "../src/lib/match.ts";
 import type { Attendee, Insights } from "../src/lib/types.ts";
 import type { PeopleDb } from "./people.ts";
+import { t } from "./i18n.ts";
 
 // Parejas de la sala que ya se conocían, según las relaciones del kit de Nova. Solo se usan para contar.
 const KNOWN = JSON.parse(fs.readFileSync(new URL("./data/known.json", import.meta.url), "utf8")) as [string, string][];
@@ -18,7 +19,7 @@ function fixed(s: string) {
 }
 
 interface Pair { a: string; b: string; top: Match }
-interface Talk { a: string; b: string; at: string; live: boolean; noted: boolean; steps: number; done: number }
+interface Talk { a: string; b: string; at: string; live: boolean; rated: boolean; useful: boolean; noted: boolean; steps: number; done: number }
 
 // Cuándo habla la gente en la simulación: peso por hora, en hora de Madrid.
 const HOURS: [string, number][] = [["2026-12-11T18", 3], ["2026-12-11T19", 6], ["2026-12-11T20", 8], ["2026-12-11T21", 4], ["2026-12-12T10", 2], ["2026-12-12T11", 5], ["2026-12-12T12", 3], ["2026-12-12T13", 4]];
@@ -36,7 +37,8 @@ function simulate(pairs: Pair[], demo: Set<string>, taken: Set<string>): Talk[] 
     let r = fixed(`hora:${k}`) * total;
     const hour = (HOURS.find(([, w]) => (r -= w) < 0) ?? HOURS[0])[0];
     const noted = fixed(`nota:${k}`) < 0.6, steps = noted ? (fixed(`pasos:${k}`) < 0.55 ? 1 : 2) : 0;
-    return { a, b, at: hour, live: false, noted, steps, done: Array.from({ length: steps }, (_, i) => fixed(`hecho:${i}:${k}`) < 0.4).filter(Boolean).length };
+    const rated = fixed(`valora:${k}`) < 0.6, useful = rated && fixed(`util:${k}`) < 0.7;
+    return { a, b, at: hour, live: false, rated, useful, noted, steps, done: Array.from({ length: steps }, (_, i) => fixed(`hecho:${i}:${k}`) < 0.4).filter(Boolean).length };
   });
 }
 
@@ -48,7 +50,7 @@ export function insightRoutes(getDb: () => PeopleDb) {
   r.get("/:code/insights", (req, res) => {
     const { code } = req.params, db = getDb();
     const room: Attendee[] = db.attendees.filter((a) => a.eventCode === code).map((a) => ({ ...a, facts: a.facts.filter((f) => f.visible) }));
-    if (!room.length) return res.status(404).json({ error: "Event not found" });
+    if (!room.length) return res.status(404).json({ error: t("Evento no encontrado", "Event not found") });
     const here = new Set(room.map((a) => a.id));
 
     const pairs: Pair[] = [];
@@ -66,7 +68,7 @@ export function insightRoutes(getDb: () => PeopleDb) {
 
     const live: Talk[] = (db.meetings ?? []).filter((m) => m.eventCode === code && m.ids.every((id) => here.has(id))).map((m) => {
       const notes = Object.values(m.notes), steps = notes.flatMap((n) => n.steps).filter((s) => !s.dropped);
-      return { a: m.ids[0], b: m.ids[1], at: madridHour(m.at), live: true, noted: notes.length > 0, steps: steps.length, done: steps.filter((s) => s.done).length };
+      return { a: m.ids[0], b: m.ids[1], at: madridHour(m.at), live: true, rated: m.ids.every((id) => m.useful?.[id] !== undefined), useful: m.ids.every((id) => m.useful?.[id]), noted: notes.length > 0, steps: steps.length, done: steps.filter((s) => s.done).length };
     });
     const known = KNOWN.filter(([a, b]) => here.has(a) && here.has(b));
     const knownKeys = new Set(known.map(([a, b]) => key(a, b)));
@@ -85,7 +87,7 @@ export function insightRoutes(getDb: () => PeopleDb) {
       ids.forEach((id) => left.delete(id));
       groups.push({ label: t.label, ids });
     }
-    if (left.size) groups.push({ label: "Other topics", ids: [...left] });
+    if (left.size) groups.push({ label: t("Otros temas", "Other topics"), ids: [...left] });
     const order = groups.flatMap((g, i) => g.ids.sort((x, y) => fixed(x) - fixed(y)).map((id) => ({ id, g: i })));
     const index = new Map(order.map((n, i) => [n.id, i]));
     const link = (x: { a: string; b: string }): [number, number] => [index.get(x.a)!, index.get(x.b)!];
@@ -103,6 +105,7 @@ export function insightRoutes(getDb: () => PeopleDb) {
       met: met.size,
       crossed: talks.filter((t) => groupOf.get(t.a) !== groupOf.get(t.b)).length,
       noted: talks.filter((t) => t.noted).length,
+      rated: talks.filter((t) => t.rated).length, useful: talks.filter((t) => t.useful).length,
       steps: talks.reduce((n, t) => n + t.steps, 0),
       done: talks.reduce((n, t) => n + t.done, 0),
       hours: slots.map((at) => ({ at, n: talks.filter((t) => t.at === at).length })),

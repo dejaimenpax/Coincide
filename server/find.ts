@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { matchFacts } from "../src/lib/match.ts";
 import type { Attendee, Finding, Search } from "../src/lib/types.ts";
-import { findReply, rules, SPOT } from "./findReply.ts";
+import { findReply, rules, spot } from "./findReply.ts";
 import { isGuest, metIds, type PeopleDb } from "./people.ts";
+import { t } from "./i18n.ts";
 
 const WAIT = 10 * 60_000; // lo que dura un aviso sin contestar
 const MAX_WAITING = 3;
@@ -48,7 +49,7 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
     const bot = botOf(s);
     if (!bot) return false;
     const say = (text: string) => { s.messages.push({ from: bot.id, at: now(), simulated: true, text }); return true; };
-    const hello = () => say(`Hi, ${find(s.eventCode, s.from === bot.id ? s.to : s.from)?.name.split(" ")[0]}. I'm ${SPOT}. Where are you?`);
+    const hello = () => { const name = find(s.eventCode, s.from === bot.id ? s.to : s.from)?.name.split(" ")[0]; return say(t(`Hola, ${name}. Estoy ${spot()}. ¿Dónde estás tú?`, `Hi ${name}. I'm ${spot()}. Where are you?`)); };
     if (s.status === "pending" && s.to === bot.id && age(s.at) > 4000) { s.status = "accepted"; return hello(); }
     if (s.status !== "accepted") return false;
     const his = s.messages.filter((m) => m.from === bot.id), last = s.messages.at(-1);
@@ -79,7 +80,7 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
 
   r.get("/:code/find/:meId", (req, res) => {
     const me = find(req.params.code, req.params.meId);
-    if (!me) return res.status(404).json({ error: "I can't find you at this event" });
+    if (!me) return res.status(404).json({ error: t("No te encuentro en este evento", "I can't find you in this event") });
     res.json(view(req.params.code, me));
   });
 
@@ -87,15 +88,15 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
   r.post("/:code/find/:meId/:otherId", (req, res) => {
     const { code, meId, otherId } = req.params;
     const me = find(code, meId), other = find(code, otherId);
-    if (!me || !other || me === other) return res.status(404).json({ error: "I can't find that person at this event" });
+    if (!me || !other || me === other) return res.status(404).json({ error: t("No encuentro a esa persona en este evento", "I can't find that person in this event") });
     const first = other.name.split(" ")[0];
-    if (other.noFind) return res.status(403).json({ error: `${first} prefers not to be found.` });
-    if (!common(me, other).length) return res.status(403).json({ error: `You can only look for people who have something in common with you.` });
+    if (other.noFind) return res.status(403).json({ error: `${first} prefiere que no le busquen.` });
+    if (!common(me, other).length) return res.status(403).json({ error: `Solo puedes buscar a quien coincide contigo.` });
     const s = between(code, meId, otherId);
     if (s && s.to === meId && s.status !== "accepted") s.status = "accepted";
     else if (s) { if (s.status !== "accepted" && age(s.at) > WAIT) s.at = now(); } // quien dijo "ahora no" no vuelve a recibir el aviso
     else {
-      if (all().filter((x) => x.eventCode === code && x.from === meId && x.status !== "accepted" && age(x.at) < WAIT).length >= MAX_WAITING) return res.status(429).json({ error: "You're already looking for 3 people. Wait for them to answer." });
+      if (all().filter((x) => x.eventCode === code && x.from === meId && x.status !== "accepted" && age(x.at) < WAIT).length >= MAX_WAITING) return res.status(429).json({ error: t("Ya estás buscando a 3 personas. Espera a que contesten.", "You're already looking for 3 people. Wait for them to answer.") });
       all().push({ eventCode: code, from: meId, to: otherId, at: now(), status: "pending", messages: [] });
     }
     save();
@@ -105,7 +106,7 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
   r.post("/:code/find/:meId/:otherId/answer", (req, res) => {
     const { code, meId, otherId } = req.params;
     const me = find(code, meId), s = between(code, meId, otherId);
-    if (!me || !s || s.to !== meId || s.status !== "pending" || age(s.at) > WAIT) return res.status(404).json({ error: "This request is no longer pending" });
+    if (!me || !s || s.to !== meId || s.status !== "pending" || age(s.at) > WAIT) return res.status(404).json({ error: t("Este aviso ya no está pendiente", "This request is no longer pending") });
     s.status = req.body?.accept === true ? "accepted" : "declined";
     save();
     res.json(view(code, me));
@@ -114,9 +115,9 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
   r.post("/:code/find/:meId/:otherId/messages", (req, res) => {
     const { code, meId, otherId } = req.params;
     const me = find(code, meId), s = between(code, meId, otherId);
-    if (!me || s?.status !== "accepted") return res.status(403).json({ error: "You'll be able to message each other once they accept" });
+    if (!me || s?.status !== "accepted") return res.status(403).json({ error: t("Podréis escribiros cuando acepte", "You can message each other once they accept") });
     const text = String(req.body?.text ?? "").trim().slice(0, 300);
-    if (!text) return res.status(400).json({ error: "Write something" });
+    if (!text) return res.status(400).json({ error: t("Escribe algo", "Write something") });
     s.messages.push({ from: meId, at: now(), text });
     save();
     void answerAs(s);
@@ -127,7 +128,7 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
   r.post("/:code/find/:meId/:otherId/together", (req, res) => {
     const { code, meId, otherId } = req.params;
     const me = find(code, meId), s = between(code, meId, otherId);
-    if (!me || s?.status !== "accepted") return res.status(404).json({ error: "You're no longer looking for each other" });
+    if (!me || s?.status !== "accepted") return res.status(404).json({ error: t("Ya no os estáis buscando", "You're no longer looking for each other") });
     s.together = req.body?.on === true;
     save();
     res.json(view(code, me));
@@ -137,7 +138,7 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
   r.delete("/:code/find/:meId/:otherId", (req, res) => {
     const { code, meId, otherId } = req.params;
     const me = find(code, meId), s = between(code, meId, otherId);
-    if (!me) return res.status(404).json({ error: "I can't find you at this event" });
+    if (!me) return res.status(404).json({ error: t("No te encuentro en este evento", "I can't find you in this event") });
     // Si había dicho "ahora no", se conserva para que no le lleguen más avisos.
     if (s && s.status !== "declined") { drop(s); save(); }
     else if (s) { s.at = new Date(Date.now() - WAIT).toISOString(); save(); }
@@ -148,12 +149,12 @@ export function findRoutes(getDb: () => PeopleDb, save: () => void) {
   r.post("/:code/demo-find/:meId", (req, res) => {
     const { code, meId } = req.params;
     const me = find(code, meId);
-    if (!me?.demoMe) return res.status(404).json({ error: "Only available with the demo profile" });
-    if (me.noFind) return res.status(403).json({ error: "You've turned off being found." });
+    if (!me?.demoMe) return res.status(404).json({ error: t("Solo se puede con el perfil de demo", "Only available with the demo profile") });
+    if (me.noFind) return res.status(403).json({ error: t("Tienes apagado que te busquen.", "You've turned off being found.") });
     const met = metIds(getDb(), code, meId);
     const who = getDb().attendees.filter((a) => a.eventCode === code && a.seed && !a.demoMe && !isGuest(getDb(), code, a.id) && !met.has(a.id) && !between(code, meId, a.id))
       .map((a) => ({ a, n: common(me, a).length })).sort((x, y) => y.n - x.n)[0];
-    if (!who?.n) return res.status(404).json({ error: "There's nobody left who has something in common with you" });
+    if (!who?.n) return res.status(404).json({ error: t("No queda nadie que coincida contigo", "There's no one left who has something in common with you") });
     all().push({ eventCode: code, from: who.a.id, to: meId, at: now(), status: "pending", messages: [] });
     save();
     res.json(view(code, me));

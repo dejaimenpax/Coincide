@@ -13,8 +13,8 @@ function linkedinFacts(reg: Registration): Draft[] {
   const out: Draft[] = [];
   for (const e of li.education)
     out.push(/erasmus/i.test(e.degree)
-      ? { category: "estudios", label: `Erasmus in ${e.city}`, year: e.from }
-      : { category: "estudios", label: e.school, year: e.from, detail: `${e.degree} in ${e.city}` });
+      ? { category: "estudios", label: `Erasmus en ${e.city}`, year: e.from }
+      : { category: "estudios", label: e.school, year: e.from, detail: `${e.degree} en ${e.city}` });
   const erasmus = new Set(li.education.filter((e) => /erasmus/i.test(e.degree)).map((e) => normalize(e.city)));
   for (const e of li.experience) if (!erasmus.has(normalize(e.city))) out.push({ category: "vivido", label: e.city, year: e.from });
   for (const v of li.volunteering) out.push({ category: "evento", label: v.org, year: v.year, detail: v.role });
@@ -25,19 +25,19 @@ function linkedinFacts(reg: Registration): Draft[] {
 function freeText(reg: Registration): { from: string; text: string }[] {
   const out: { from: string; text: string }[] = [];
   const answers = reg.answers.filter((x) => x.a.trim() && !SKIP.test(x.q)).map((x) => `${x.q}: ${x.a}`);
-  if (answers.length) out.push({ from: "Registration", text: answers.join("\n") });
+  if (answers.length) out.push({ from: "Inscripción", text: answers.join("\n") });
   const gh = reg.github;
-  if (gh?.repos.length) out.push({ from: "GitHub", text: `Personal projects they have on GitHub:\n${gh.repos.map((r) => `- ${r.description}`).join("\n")}` });
+  if (gh?.repos.length) out.push({ from: "GitHub", text: `Proyectos personales que tiene en GitHub:\n${gh.repos.map((r) => `- ${r.description}`).join("\n")}` });
   return out;
 }
 
 // Sin Claude: ciudad del formulario y reglas simples sobre lo que cuenta de sí.
 function ruleFree(reg: Registration): Draft[] {
   const out: Draft[] = [];
-  const city = reg.answers.find((x) => /ciudad|city/i.test(x.q))?.a;
-  if (city) out.push({ category: "vivido", label: city, year: null, from: "Registration" });
-  const free = reg.answers.filter((x) => /algo de ti|construir|hackathon|about you|build/i.test(x.q)).map((x) => x.a).join(". ");
-  for (const f of ruleExtract(free)) out.push({ ...f, from: "Registration" });
+  const city = reg.answers.find((x) => /ciudad/i.test(x.q))?.a;
+  if (city) out.push({ category: "vivido", label: city, year: null, from: "Inscripción" });
+  const free = reg.answers.filter((x) => /algo de ti|construir|hackathon/i.test(x.q)).map((x) => x.a).join(". ");
+  for (const f of ruleExtract(free)) out.push({ ...f, from: "Inscripción" });
   return out;
 }
 
@@ -45,7 +45,21 @@ function ruleFree(reg: Registration): Draft[] {
  * Borrador a partir de lo que la persona ya dio al inscribirse (formulario, LinkedIn, GitHub).
  * Se hace al aceptar Coincide: antes no se procesa nada.
  */
+const cache = new Map<string, Promise<Fact[]>>(); // en memoria: se vacía al reiniciar
+
 export async function draftFromRegistration(reg: Registration, known: string[]): Promise<Fact[]> {
+  const key = JSON.stringify([reg, known]);
+  let hit = cache.get(key);
+  if (!hit) {
+    let failed = false;
+    hit = build(reg, known, () => { failed = true; }).then((facts) => { if (failed) cache.delete(key); return facts; });
+    cache.set(key, hit);
+    hit.catch(() => cache.delete(key));
+  }
+  return structuredClone(await hit); // quien lo recibe añade cosas
+}
+
+async function build(reg: Registration, known: string[], onError: () => void): Promise<Fact[]> {
   let free: Draft[] = [];
   if (claudeEnabled()) {
     // Una fuente tras otra: lo ya sacado se pasa como conocido para que no salga dos veces con otro nombre.
@@ -55,6 +69,7 @@ export async function draftFromRegistration(reg: Registration, known: string[]):
         free.push(...r.facts.map((f) => ({ ...f, from: src.from })));
       } catch (e) {
         console.error(e);
+        onError(); // no guardar un borrador a medias
       }
     }
   }

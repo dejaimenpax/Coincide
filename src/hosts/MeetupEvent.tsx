@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { Avatar } from "../components/ui";
 import { Before, useVisit } from "./Before";
 import { HOSTS, TITLE } from "./hosts";
@@ -14,13 +15,13 @@ export function MeetupEvent() {
       <main className="mu-page">
         <div className="mu-title">
           <h1>{TITLE}</h1>
-          <div className="mu-org"><Avatar name="Geoffrey Rolin" size={40} /><span>Hosted by <b>Geoffrey R.</b><br /><b>Claude Community Events</b></span></div>
+          <div className="mu-org"><Avatar name="Geoffrey Rolin" size={40} /><span>{t("Organizado por", "Hosted by")} <b>Geoffrey R.</b><br /><b>Claude Community Events</b></span></div>
         </div>
         <aside className="mu-side">
           <Cover />
           <div className="mu-info">
-            <div><CalIcon /><span><b>Fri, Dec 11, 2026 · 6:00 PM</b><br />to Sun, Dec 13 · 6:00 PM CET</span></div>
-            <div><PinIcon /><span><b>Nova office</b><br />C/ de Aranjuez, 2, Madrid</span></div>
+            <div><CalIcon /><span><b>{t("vie, 11 dic 2026 · 18:00", "Fri, 11 Dec 2026 · 18:00")}</b><br />{t("hasta el dom, 13 dic · 18:00 CET", "until Sun, 13 Dec · 18:00 CET")}</span></div>
+            <div><PinIcon /><span><b>{t("Oficina de Nova", "Nova office")}</b><br />C/ de Aranjuez, 2, Madrid</span></div>
           </div>
         </aside>
         <div className="mu-main">
@@ -28,7 +29,7 @@ export function MeetupEvent() {
           <About />
         </div>
       </main>
-      <div className="mu-bar"><div><b>{v && !v.joined ? "Free" : "You're going"}</b><span>Fri, Dec 11 · 6:00 PM</span></div>{v && !v.joined ? <button className="mu-btn" onClick={v.join}>Attend</button> : <i>Free</i>}</div>
+      <div className="mu-bar"><div><b>{v && !v.joined ? t("Gratis", "Free") : t("Vas a ir", "You're going")}</b><span>{t("vie, 11 dic · 18:00", "Fri, 11 Dec · 18:00")}</span></div>{v && !v.joined ? <button className="mu-btn" onClick={v.join}>{t("Asistir", "Attend")}</button> : <i>{t("Gratis", "Free")}</i>}</div>
       {c.panel}
     </Frame>
   );
@@ -39,7 +40,7 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
   const data = m.status === "ready" ? m.data : null;
   return (
     <section className="mu-block">
-      <div className="lu-between"><h2>Attendees you have in common with{data?.total ? ` (${data.total})` : ""}</h2><By /></div>
+      <div className="lu-between"><h2>{t("Asistentes con los que coincides", "Attendees you match with")}{data?.total ? ` (${data.total})` : ""}</h2><By /></div>
       <HostReminder m={m} open={open} />
       {data?.total ? (
         <>
@@ -48,19 +49,19 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
               <li key={p.id}><button onClick={() => open(p.id)}>
                 <Avatar src={p.photo} name={p.name} size={64} />
                 <b>{p.name}</b>
-                <span>{p.common.length} in common</span>
+                <span>{p.common.length} {t("en común", "in common")}</span>
               </button></li>
             ))}
           </ul>
           <div className="mu-first">
-            <p><b>Start with {data.people[0].name}</b>{data.people[0].common[0].text}.</p>
-            <button className="mu-btn" onClick={() => open()}>See all</button>
+            <p><b>{t(`Empieza por ${data.people[0].name}`, `Start with ${data.people[0].name}`)}</b>{data.people[0].common[0].text}.</p>
+            <button className="mu-btn" onClick={() => open()}>{t("Ver todos", "See all")}</button>
           </div>
         </>
       ) : (
         <div className="mu-first">
-          <p>Share something about yourself and you'll see which attendees you have something in common with.</p>
-          <a className="mu-btn" href="#/meetup/onboarding">Get started</a>
+          <p>{t("Cuenta algo de ti y verás con qué asistentes tienes algo en común.", "Share something about yourself and see which attendees you have something in common with.")}</p>
+          <a className="mu-btn" href="#/meetup/onboarding">{t("Empezar", "Start")}</a>
         </div>
       )}
     </section>

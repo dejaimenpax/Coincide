@@ -5,6 +5,7 @@ import { Landing } from "./screens/Landing";
 import { EventScreen } from "./screens/EventScreen";
 import { Profile } from "./screens/Profile";
 import { Debrief } from "./screens/Debrief";
+import { Inbox } from "./screens/Inbox";
 import { Find } from "./screens/Find";
 import { IncomingApp } from "./components/Incoming";
 import { Scenes } from "./screens/Scenes";
@@ -16,6 +17,7 @@ import { EventbriteEvent } from "./hosts/EventbriteEvent";
 import { MeetupEvent } from "./hosts/MeetupEvent";
 import { Organizer } from "./hosts/Organizer";
 import { Onboarding } from "./hosts/Onboarding";
+import { LangSwitch } from "./components/ui";
 
 const EVENT_PAGE = { luma: LumaEvent, eventbrite: EventbriteEvent, meetup: MeetupEvent };
 
@@ -47,13 +49,19 @@ function App() {
   const [, code, sub, id] = m;
   return (
     <div className="app">
-      {sub === "facts" ? <FactsChat code={code} fill={id === "completar"} /> : sub === "perfil" ? <Profile key={id ?? "yo"} code={code} as={id} /> : sub === "buscar" && id ? <Find key={id} code={code} otherId={id} /> : sub === "hablado" && id ? <Debrief key={id} code={code} otherId={id} /> : <EventScreen key={sub} code={code} person={sub} />}
+      {sub === "facts" ? <FactsChat code={code} fill={id === "completar"} /> : sub === "perfil" ? <Profile key={id ?? "yo"} code={code} as={id} /> : sub === "buscar" && id ? <Find key={id} code={code} otherId={id} /> : sub === "mensajes" ? <Inbox key={id ?? "lista"} code={code} otherId={id} /> : sub === "hablado" && id ? <Debrief key={id} code={code} otherId={id} /> : <EventScreen key={sub} code={code} person={sub} />}
       {!isHost(embed) && <IncomingApp code={code} skip={sub === "buscar" ? id : undefined} />}
     </div>
   );
 }
 
+// Las páginas de plataforma llevan el selector en su cabecera; el panel incrustado, ninguno.
+function Root() {
+  const [, hostId] = useHash().split("/");
+  return <><App />{!isHost(embed) && !isHost(hostId) && <LangSwitch />}</>;
+}
+
 const embed = new URLSearchParams(location.search).get("embed");
 if (isHost(embed)) document.documentElement.dataset.host = embed;
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<Root />);

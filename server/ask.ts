@@ -4,6 +4,7 @@ import { z } from "zod";
 import { matchFacts } from "../src/lib/match.ts";
 import type { Attendee } from "../src/lib/types.ts";
 import { claudeEnabled } from "./claude.ts";
+import { sys, t } from "./i18n.ts";
 
 const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 let client: Anthropic | null = null;
@@ -17,16 +18,16 @@ const AskSchema = z.object({
   people: z.array(z.object({ id: z.string(), reason: z.string() })),
 });
 
-const SYSTEM = `You are Coincide's assistant inside a networking event. You help the person find, among the attendees, who to approach.
+const SYSTEM = `Eres el asistente de Coincide dentro de un evento de networking. Ayudas a la persona a encontrar, entre los asistentes, a quién acercarse.
 
-You receive the list of attendees with internal data about their work (sector, role, career, what they are looking for, whether they are hiring) and the personal matches we have already calculated with the person writing to you.
+Recibes la lista de asistentes con datos internos de su trabajo (sector, rol, trayectoria, qué buscan, si contratan) y las coincidencias personales que ya hemos calculado con la persona que te escribe.
 
-How to answer:
-- Pick at most 3 people who meet the request. Among those who do, prioritize whoever has the most in common with the person (the matches are the hook to approach them).
-- "reply": 1 or 2 sentences in English, warm and direct. No lists or markdown. If nobody fits, say so and suggest the closest option.
-- "people[].reason": a short sentence that combines why they fit the request and what you have in common. E.g.: "Works in pharma and, like you, lived in London in 2019."
-- Only talk about the sector in general (for example "works in the pharmaceutical industry"). Never mention their job title, position, level or company: the app doesn't show job titles so people don't feel intimidated. Don't invent anything that isn't in the data.
-- Only use ids from the list.`;
+Cómo responder:
+- Elige como mucho 3 personas que cumplan lo que pide. Entre las que lo cumplen, prioriza a quien tenga más cosas en común con la persona (las coincidencias son el gancho para acercarse).
+- "reply": 1 o 2 frases en español de España, cercanas y directas. Tutea. Sin listas ni markdown. Si nadie encaja, dilo y sugiere lo más parecido.
+- "people[].reason": una frase corta que junte por qué encaja con lo que pide y lo que tenéis en común. Ej.: "Trabaja en farma y, como tú, vivió en Londres en 2019."
+- Habla solo del sector en general (por ejemplo "trabaja en la industria farmacéutica"). Nunca digas su puesto, cargo, nivel ni empresa: la app no muestra cargos para no intimidar. No inventes nada que no esté en los datos.
+- Usa solo ids de la lista.`;
 
 function candidates(me: Attendee, others: Attendee[]) {
   return others.map((a) => ({
@@ -48,12 +49,12 @@ export async function ask(me: Attendee, others: Attendee[], history: AskTurn[]):
     max_tokens: 4000,
     output_config: { effort: "low", format: zodOutputFormat(AskSchema) },
     system: [
-      { type: "text", text: SYSTEM },
-      { type: "text", text: `Event attendees (JSON):\n${ctx}`, cache_control: { type: "ephemeral" } },
+      { type: "text", text: sys(SYSTEM) },
+      { type: "text", text: `Asistentes del evento (JSON):\n${ctx}`, cache_control: { type: "ephemeral" } },
     ],
     messages: [
-      { role: "user", content: `My name is ${me.name.split(" ")[0]}.` },
-      { role: "assistant", content: "Hi! Tell me who you are looking for." },
+      { role: "user", content: t(`Me llamo ${me.name.split(" ")[0]}.`, `My name is ${me.name.split(" ")[0]}.`) },
+      { role: "assistant", content: t("¡Hola! Dime a quién buscas.", "Hi! Tell me who you're looking for.") },
       ...history.slice(-8).map((h) => ({ role: h.role, content: h.content })),
     ],
   });
@@ -93,16 +94,17 @@ function ruleAsk(me: Attendee, others: Attendee[], q: string): AskResult {
     .sort((x, y) => y.matches.length - x.matches.length || y.fit - x.fit)
     .slice(0, 3);
   if (!scored.length)
-    return { reply: "I couldn't find anyone who fits that at this event. Try saying it another way.", people: [], via: "reglas" };
+    return { reply: t("No he encontrado a nadie que encaje con eso en este evento. Prueba a decírmelo de otra forma.", "I couldn't find anyone at this event who fits that. Try saying it another way."), people: [], via: "reglas" };
   const top = scored[0];
   const first = top.a.name.split(" ")[0];
   return {
     reply: top.matches.length
-      ? `I found ${scored.length === 1 ? "one person" : `${scored.length} people`}. Start with ${first}: you have ${top.matches.length} ${top.matches.length === 1 ? "thing" : "things"} in common.`
-      : `I found ${scored.length === 1 ? "one person" : `${scored.length} people`} who fit.`,
+      ? t(`He encontrado ${scored.length === 1 ? "a una persona" : `a ${scored.length} personas`}. Empieza por ${first}: tenéis ${top.matches.length} ${top.matches.length === 1 ? "cosa" : "cosas"} en común.`,
+          `I found ${scored.length === 1 ? "one person" : `${scored.length} people`}. Start with ${first}: you have ${top.matches.length} ${top.matches.length === 1 ? "thing" : "things"} in common.`)
+      : t(`He encontrado ${scored.length === 1 ? "a una persona" : `a ${scored.length} personas`} que encajan.`, `I found ${scored.length === 1 ? "one person" : `${scored.length} people`} who fit.`),
     people: scored.map(({ a, matches }) => ({
       id: a.id,
-      reason: `${a.work?.sector ? `Works in ${a.work.sector.toLowerCase()}` : "Fits what you are looking for"}${matches.length ? ` and ${matches[0].text.charAt(0).toLowerCase()}${matches[0].text.slice(1)}` : ""}.`,
+      reason: `${a.work?.sector ? t(`Trabaja en ${a.work.sector.toLowerCase()}`, `Works in ${a.work.sector.toLowerCase()}`) : t("Encaja con lo que buscas", "Fits what you're looking for")}${matches.length ? ` ${t("y", "and")} ${matches[0].text.charAt(0).toLowerCase()}${matches[0].text.slice(1)}` : ""}.`,
     })),
     via: "reglas",
   };

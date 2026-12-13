@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, local } from "../api";
+import { t } from "../lib/i18n";
 import type { Finding } from "../lib/types";
 import { useFind } from "./Find";
 import { Avatar, Logo } from "./ui";
@@ -42,14 +43,14 @@ export function Incoming({ code, meId, list, onList, onAccept }: {
       <div className="incoming-by"><Logo size={30} accent="#fff" /> Coincide</div>
       <div className="incoming-who">
         <div className="find-pulse"><Avatar src={f.person.photo} name={f.person.name} size={184} /></div>
-        <h1 id="incoming-t">{first} is looking for you</h1>
+        <h1 id="incoming-t">{t(`${first} te está buscando`, `${first} is looking for you`)}</h1>
         <p id="incoming-d">{f.common}</p>
       </div>
       <div className="incoming-act">
         {error && <p role="alert">{error}</p>}
-        <button className="yes" autoFocus disabled={busy} onClick={() => answer(true)}>Accept and meet up</button>
-        <button disabled={busy} onClick={() => answer(false)}>Not now</button>
-        <small>If you say no, {first} won't know.</small>
+        <button className="yes" autoFocus disabled={busy} onClick={() => answer(true)}>{t("Aceptar y encontrarnos", "Accept and meet up")}</button>
+        <button disabled={busy} onClick={() => answer(false)}>{t("Ahora no", "Not now")}</button>
+        <small>{t(`Si dices que no, ${first} no lo sabrá.`, `If you say no, ${first} won't know.`)}</small>
       </div>
     </dialog>
   );

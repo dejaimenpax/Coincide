@@ -1,3 +1,4 @@
+import { Useful } from "../components/Contact";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, local } from "../api";
 import { rankAttendees, type Match } from "../lib/match";
@@ -12,11 +13,14 @@ import { Meet } from "../components/Meet";
 import { Points } from "../components/Points";
 import { Reminders, TalkNote } from "../components/Talked";
 import { CLOSE_MSG, getPlugin } from "../lib/plugin";
+import { t } from "../lib/i18n";
 
 // Dentro de otra plataforma, salir significa cerrar el panel, no ir a la portada de Coincide.
 const embedded = window.parent !== window;
 const leave = () => { if (embedded) window.parent.postMessage(CLOSE_MSG, location.origin); else location.hash = "/"; };
 const chatOn = () => !embedded || getPlugin(new URLSearchParams(location.search).get("embed") ?? "").chat;
+
+const TOP = 5;
 
 export function EventScreen({ code, person }: { code: string; person?: string }) {
   const [event, setEvent] = useState<EventInfo | null>(null);
@@ -25,6 +29,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
   const [me, setMe] = useState<Attendee | null>(() => local.getMe(code));
   const [people, setPeople] = useState<PeopleResponse | null>(null);
   const [tab, setTab] = useState<"match" | "all">("match");
+  const [more, setMore] = useState(false);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<{ a: Attendee; matches: Match[] } | null>(null);
   const [askOpen, setAskOpen] = useState(false);
@@ -68,9 +73,11 @@ export function EventScreen({ code, person }: { code: string; person?: string })
   const others = useMemo(() => attendees.filter((a) => a.id !== me?.id), [attendees, me]);
   const ranked = useMemo(() => (me ? rankAttendees(me.facts, others) : []), [me, others]);
   const withMatch = ranked.filter((r) => r.matches.length > 0);
-  const list = (tab === "match" ? withMatch : ranked).filter((r) => r.attendee.name.toLowerCase().includes(q.toLowerCase()));
+  const found = (tab === "match" ? withMatch : ranked).filter((r) => r.attendee.name.toLowerCase().includes(q.toLowerCase()));
+  // Pocas y buenas: el resto, solo si lo pide o si busca por nombre.
+  const list = tab === "match" && !more && !q ? found.slice(0, TOP) : found;
 
-  if (error) return <p className="subtitle center" style={{ marginTop: 80 }}>{error}. <a href="#/">Back</a></p>;
+  if (error) return <p className="subtitle center" style={{ marginTop: 80 }}>{error}. <a href="#/">{t("Volver", "Back")}</a></p>;
   if (!event) return <div style={{ display: "grid", placeItems: "center", height: "60vh", color: "var(--label2)" }}><span className="spinner" /></div>;
 
   if (!me)
@@ -84,14 +91,13 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       />
     );
 
-  const strongCount = withMatch.filter((r) => r.matches.some((m) => m.strong)).length;
-
+  const replies = people?.people.filter((x) => x.messages.at(-1)?.mine === false).length ?? 0;
   return (
     <>
       <Nav
         left={embedded ? null : <a className="brand" href="#/" style={{ textDecoration: "none", color: "inherit" }}><Logo size={30} /></a>}
         title={event.name}
-        right={<a className="me-link" href={`#/e/${code}/perfil`} aria-label="Your profile">{people && <span><Points id={`${code}/${me.id}`} value={people.points} hold={!!open} /> points</span>}<Avatar src={me.photo} name={me.name} size={34} /></a>}
+        right={<div className="head-links"><a className="inbox-link" href={`#/e/${code}/mensajes`} aria-label={replies ? t(`Mensajes, ${replies} sin contestar`, `Messages, ${replies} unanswered`) : t("Mensajes", "Messages")}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden><path d="M4 5h16v11H9l-5 4z" /></svg>{replies > 0 && <i>{replies}</i>}</a><a className="me-link" href={`#/e/${code}/perfil`} aria-label={t("Tu perfil", "Your profile")}>{people && <span><Points id={`${code}/${me.id}`} value={people.points} hold={!!open} /> {t("puntos", "points")}</span>}<Avatar src={me.photo} name={me.name} size={34} /></a></div>}
       />
       <div className="eyebrow">{[event.date, event.venue].filter(Boolean).join(" · ")}</div>
       <div className="large-title">{event.name}</div>
@@ -101,22 +107,22 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       <FindNotices code={code} list={finding} />
       <div className="hero-card pop">
         <Venn />
-        <div className="tag">Hi, {me.name.split(" ")[0]}</div>
-        <h2>{withMatch.length ? `${withMatch.length} people have something in common with you` : "Nobody has anything in common with you yet"}</h2>
+        <div className="tag">{t("Hola", "Hi")}, {me.name.split(" ")[0]}</div>
+        <h2>{!withMatch.length ? t("Aún nadie coincide contigo", "No matches yet") : withMatch.length === 1 ? t("Tienes que conocer a 1 persona", "There's 1 person you should meet") : t(`Tus ${Math.min(TOP, withMatch.length)} para conocer hoy`, `Your ${Math.min(TOP, withMatch.length)} to meet today`)}</h2>
         <p>
           {withMatch.length
-            ? strongCount ? `You were in the same place in the same year as ${strongCount}. Start there.` : "Look for them in the room by their photo and say hello."
-            : "Add more facts or come back in a while: the room is filling up."}
+            ? t("Ordenadas por lo que podéis hacer el uno por el otro y por lo que poca gente más comparte.", "Sorted by what you can do for each other and by what few others share.")
+            : t("Añade más facts o vuelve en un rato: la sala se va llenando.", "Add more facts or come back in a while: the room is filling up.")}
         </p>
       </div>
 
       <div className="segmented">
-        <button className={tab === "match" ? "on" : ""} onClick={() => setTab("match")}>In common ({withMatch.length})</button>
-        <button className={tab === "all" ? "on" : ""} onClick={() => setTab("all")}>Todos ({others.length})</button>
+        <button className={tab === "match" ? "on" : ""} onClick={() => setTab("match")}>{t("Coincidís", "Matches")} ({withMatch.length})</button>
+        <button className={tab === "all" ? "on" : ""} onClick={() => setTab("all")}>{t("Todos", "Everyone")} ({others.length})</button>
       </div>
       <div className="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-        <input placeholder="Search by name" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input placeholder={t("Buscar por nombre", "Search by name")} value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
 
       <div className="people">
@@ -126,7 +132,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
             <div style={{ flex: 1, minWidth: 0 }}>
               <div className="person-name">
                 {a.name}
-                {talked(a.id) ? <span className="person-count">TALKED</span> : matches.length > 0 && <span className="person-count">{matches.length} IN COMMON</span>}
+                {talked(a.id) ? <span className="person-count">{t("HABLADO", "TALKED")}</span> : matches.length > 0 && <span className="person-count">{matches.length} {t("EN COMÚN", "IN COMMON")}</span>}
               </div>
               {matches.slice(0, 3).map((m) => (
                 <div key={m.theirs.id} className={`match-line ${m.strong ? "strong" : ""}`}>
@@ -136,17 +142,18 @@ export function EventScreen({ code, person }: { code: string; person?: string })
               {matches.length === 0 && (
                 <div className="muted-facts">{a.facts.slice(0, 3).map((f) => f.label).join(" · ")}</div>
               )}
-              {matches.length > 3 && <div className="muted-facts">and {matches.length - 3} more</div>}
+              {matches.length > 3 && <div className="muted-facts">{t(`y ${matches.length - 3} más`, `and ${matches.length - 3} more`)}</div>}
             </div>
           </button>
         ))}
-        {list.length === 0 && <p className="subtitle center">Nobody here yet.</p>}
+        {list.length < found.length && <button className="btn plain" onClick={() => setMore(true)}>{t(`Ver ${found.length - list.length} más`, `See ${found.length - list.length} more`)}</button>}
+        {list.length === 0 && <p className="subtitle center">{t("Nadie por aquí todavía.", "Nobody here yet.")}</p>}
       </div>
 
       <div style={{ height: 90 }} />
       {chatOn() && !askOpen && !open && (
         <button className="fab" onClick={() => setAskOpen(true)}>
-          <Logo size={24} stroke="#fff" accent="#fff" /> Ask Coincide
+          <Logo size={24} stroke="#fff" accent="#fff" /> {t("Pregúntale a Coincide", "Ask Coincide")}
         </button>
       )}
       {askOpen && (
@@ -182,6 +189,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
 }) {
   const [asking, setAsking] = useState(false);
   const [opener, setOpener] = useState<string | null>(null);
+  const [why, setWhy] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useToast();
   const first = a.name.split(" ")[0];
@@ -196,6 +204,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
     try {
       const r = await api.icebreaker(first, matches.map((m) => m.text));
       setOpener(r.opener);
+      setWhy(r.why);
     } catch (e) {
       setToast((e as Error).message);
     } finally {
@@ -212,23 +221,23 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
           <Avatar src={a.photo} name={a.name} size={128} />
         </div>
         <div className="sheet-name">{a.name}</div>
-        <div className="row-sub">{talked ? `You talked ${dayName(dayOf(talked.at)).replace(/^(\w{3} \d)/, "on $1")}` : "Look for their face in the room"}</div>
+        <div className="row-sub">{talked ? t(`Hablasteis ${dayName(dayOf(talked.at)).replace(/^(\d)/, "el $1")}`, `You talked ${dayName(dayOf(talked.at)).replace(/^(\d)/, "on $1")}`) : t("Busca su cara en la sala", "Look for their face in the room")}</div>
       </div>
 
       {talked ? (
-        <div className="sheet-note"><TalkNote code={code} meId={me.id} p={talked} onChange={onPeople} /></div>
+        <div className="sheet-note"><TalkNote code={code} meId={me.id} p={talked} onChange={onPeople} /><Useful code={code} meId={me.id} p={talked} onChange={onPeople} /><a className="btn" style={{ textDecoration: "none" }} href={`#/e/${code}/mensajes/${a.id}`}>{t(`Escribir a ${first}`, `Write to ${first}`)}</a></div>
       ) : (
         <div className="find-cta">
-          {finding && finding.status !== "expired" ? <a className="btn" href={`#/e/${code}/buscar/${a.id}`}>{finding.status === "accepted" ? `Find ${first}` : finding.sent ? `Waiting for ${first}` : `${first} is looking for you`}</a>
-            : matches.length > 0 && !a.noFind && <><button className="btn" disabled={loading} onClick={search}>Look for {first}</button><p>They get a ping. If they accept, you tell each other where you are.</p></>}
-          {a.noFind && <p>{first} prefers not to be found. If you run into each other, say hello.</p>}
-          <button className="btn secondary" onClick={() => setAsking(true)}>We've talked</button>
+          {finding && finding.status !== "expired" ? <a className="btn" href={`#/e/${code}/buscar/${a.id}`}>{finding.status === "accepted" ? t(`Encontrar a ${first}`, `Find ${first}`) : finding.sent ? t(`Esperando a ${first}`, `Waiting for ${first}`) : t(`${first} te está buscando`, `${first} is looking for you`)}</a>
+            : matches.length > 0 && !a.noFind && <><button className="btn" disabled={loading} onClick={search}>{t(`Buscar a ${first}`, `Find ${first}`)}</button><p>{t("Le llega un aviso. Si acepta, os decís dónde estáis.", "They get a notification. If they accept, you tell each other where you are.")}</p></>}
+          {a.noFind && <p>{t(`${first} prefiere que no le busquen. Si os cruzáis, salúdale.`, `${first} prefers not to be looked for. If you cross paths, say hi.`)}</p>}
+          <button className="btn secondary" onClick={() => setAsking(true)}>{t("Ya hemos hablado", "We've talked")}</button>
         </div>
       )}
 
       {matches.length > 0 && (
         <>
-          <div className="section-header">What you share</div>
+          <div className="section-header">{t("Lo que compartís", "What you share")}</div>
           <div className="group">
             {matches.map((m) => (
               <div className="row" key={m.theirs.id}>
@@ -237,13 +246,16 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
               </div>
             ))}
           </div>
-          <div className="section-header">To break the ice</div>
+          <div className="section-header">{t("Para romper el hielo", "Icebreaker")}</div>
           {opener ? (
-            <div className="opener pop">“{opener}”</div>
+            <>
+              {why && <p className="subtitle center">{why}</p>}
+              <div className="opener pop">“{opener}”</div>
+            </>
           ) : (
             <div style={{ padding: "0 20px" }}>
               <button className="btn secondary" onClick={getOpener} disabled={loading}>
-                {loading ? <span className="spinner" /> : `How do I say hello to ${first}?`}
+                {loading ? <span className="spinner" /> : t(`¿Cómo saludo a ${first}?`, `How do I say hi to ${first}?`)}
               </button>
             </div>
           )}
@@ -252,7 +264,7 @@ function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, 
 
       <FactsList facts={a.facts} exclude={new Set(matches.map((m) => m.theirs.id))} />
       <div style={{ padding: "18px 20px 0" }}>
-        <button className="btn plain" onClick={onClose}>Close</button>
+        <button className="btn plain" onClick={onClose}>{t("Cerrar", "Close")}</button>
       </div>
       {toast}
     </Sheet>

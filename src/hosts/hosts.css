@@ -93,3 +93,41 @@
 .eb-ticket .eb-btn { width: 100%; justify-content: center; margin-top: 16px; }
 @media (max-width: 760px) { .lu .before .before-sum { min-height: 124px; } } /* al marcar algo, la lista no salta */
 @media (prefers-reduced-motion: reduce) { .before-dots i, .before-row button { transition: none; } }
+
+/* Organizador: cada bloque en su tarjeta y las cifras a la vista */
+.lu-host .or-head { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.lu-host .or-head > div:first-child { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px; border-radius: 18px; background: var(--l-ink); color: #fff; }
+.or-hero { flex: 1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 20px; }
+.or-hero strong { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -2px; } .or-hero strong small { font-size: 26px; margin-left: 2px; }
+.lu-host .or-head .or-hero h2 { max-width: 24ch; font-size: 22px; line-height: 1.2; letter-spacing: -.4px; color: #fff; }
+.or-hero i { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: hidden; } .or-hero u { display: block; height: 100%; background: #fff; transition: width .6s; }
+.lu-host .or-head > div:first-child .or-btn { background: #fff; border-color: #fff; color: #131517; }
+.lu-host .or-head dl { display: contents; }
+.lu-host .or-head dl div, .lu-host .or-head dl div + div { padding: 16px 18px; border: 1px solid var(--l-line); border-radius: 14px; background: var(--l-card); }
+.lu-host .or-head dd { font-size: 34px; }
+.lu-host .or-sim { grid-column: 1 / -1; margin: 0; font-size: 12px; }
+.lu-host .or-sec { margin-top: 16px; padding: 22px; border: 1px solid var(--l-line); border-radius: 18px; background: var(--l-card); }
+.lu-host .or-two { gap: 0 16px; } .lu-host .or-two .or-sec { display: flex; flex-direction: column; }
+.lu-host .or-sec .or-map { border: 0; background: none; padding: 0; }
+.lu-host .or-do li { margin-top: 10px; padding: 14px 16px; border: 0; border-radius: 12px; background: var(--l-tint); }
+.lu-host .or-sec .or-do li:first-child { background: #fff4e0; }
+.lu-host .or-steps > div { padding-bottom: 2px; }
+.lu-host .or-top .or-seg { background: var(--l-card); border: 1px solid var(--l-line); } .lu-host .or-top .or-seg .on { background: var(--l-ink); color: #fff; }
+@media (max-width: 760px) { .lu-host .or-head { grid-template-columns: 1fr; } .lu-host .or-head > div:first-child { flex-direction: column; align-items: stretch; } .lu-host .or-sec { padding: 16px; } }
+
+/* Organizador: participantes recomendados */
+.sc { margin-top: 18px; }
+.sc-head { padding: 22px; border-radius: 18px; background: var(--l-ink); color: #fff; }
+.sc-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -.4px; } .lu .sc-head p { color: rgba(255,255,255,.75); margin-top: 6px; font-size: 14px; }
+.sc-head .lu-link { margin-top: 14px; background: #fff; border: 0; color: #131517; } .sc-head .lu-link input { color: #131517; }
+.sc-chat p.mine { text-align: right; font-weight: 600; } .lu .sc-chat p.mine { color: #fff; }
+.lu .sc-grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.sc-grid li { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--l-line); border-radius: 16px; background: var(--l-card); }
+.sc-who { display: flex; align-items: center; gap: 12px; } .sc-who > div { flex: 1; min-width: 0; } .sc-who b { display: block; font-weight: 600; font-size: 16px; } .sc-who span { display: block; font-size: 13px; color: var(--l-ink2); }
+.sc-who em { align-self: flex-start; font-style: normal; font-size: 13px; font-weight: 600; color: var(--l-ink2); }
+.lu .sc-grid p { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; color: var(--l-ink); }
+.sc-grid p i { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #e3f3e6; color: #1d6b32; }
+.sc-tags { display: flex; flex-wrap: wrap; gap: 6px; } .sc-tags span { font-size: 12px; padding: 4px 9px; border-radius: 99px; background: var(--l-tint); color: var(--l-ink2); }
+.sc-grid .or-btn { margin-top: auto; width: 100%; }
+.lu-host .or-head dd small { font-size: 16px; font-weight: 500; color: var(--l-ink2); }
+.or-phase { font-size: inherit; text-decoration: underline; color: inherit; }

@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../api";
+import { t } from "../lib/i18n";
 import { Avatar } from "../components/ui";
 import { CODE, DESCRIPTION, TITLE } from "./hosts";
 
@@ -33,43 +34,47 @@ export function Scout() {
 
   if (!res) return (
     <section className="lu-section">
-      <h2>Recommended profiles</h2>
-      {error ? <><p role="alert">{error}</p><button className="or-btn" onClick={load}>Retry</button></> : <p role="status">Looking for profiles for your event…</p>}
+      <h2>{t("Perfiles recomendados", "Recommended profiles")}</h2>
+      {error ? <><p role="alert">{error}</p><button className="or-btn" onClick={load}>{t("Reintentar", "Retry")}</button></> : <p role="status">{t("Buscando perfiles para tu evento…", "Finding profiles for your event…")}</p>}
     </section>
   );
 
   const c = res.criteria;
   const filters = [
-    c.onlyAreas.length && `only ${c.onlyAreas.join(", ")}`, c.onlyCities.length && `only from ${c.onlyCities.join(", ")}`,
-    c.noAreas.length && `without ${c.noAreas.join(", ")}`, c.noCities.length && `nobody from ${c.noCities.join(", ")}`,
-    c.removed.length && `${c.removed.length} removed by hand`,
+    c.onlyAreas.length && t(`solo ${c.onlyAreas.join(", ")}`, `only ${c.onlyAreas.join(", ")}`), c.onlyCities.length && t(`solo de ${c.onlyCities.join(", ")}`, `only from ${c.onlyCities.join(", ")}`),
+    c.noAreas.length && t(`sin ${c.noAreas.join(", ")}`, `no ${c.noAreas.join(", ")}`), c.noCities.length && t(`nadie de ${c.noCities.join(", ")}`, `nobody from ${c.noCities.join(", ")}`),
+    c.removed.length && t(`${c.removed.length} ${c.removed.length === 1 ? "quitada" : "quitadas"} a mano`, `${c.removed.length} removed by hand`),
   ].filter(Boolean).join(" · ");
 
   return (
-    <section className="lu-section">
-      <h2>Recommended profiles</h2>
-      <p>Based on your event description, {res.total === 1 ? "1 person fits" : `${res.total} people fit`} out of {res.pool}{c.events.length ? ` because they went to ${c.events.join(", ")}` : ""}.{filters && ` Filters: ${filters}.`}</p>
-      <div aria-live="polite">
-        {chat.map((l, i) => <p key={i} style={{ marginTop: 8, textAlign: l.mine ? "right" : "left", fontWeight: l.mine ? 600 : 400 }}>{l.text}</p>)}
+    <section className="sc">
+      <div className="sc-head">
+        <h2>{res.total === 1 ? t("La persona que mejor encaja", "The best-fitting person") : t(`Los ${res.people.length} que mejor encajan`, `The ${res.people.length} best fits`)}</h2>
+        <p>{t(`Elegidos entre ${res.pool} perfiles según la descripción de tu evento: eventos parecidos a los que han ido y sector afín.`, `Picked from ${res.pool} profiles based on your event description: similar events they've attended and related industry.`)}{filters && t(` Filtros: ${filters}.`, ` Filters: ${filters}.`)}</p>
+        <div className="sc-chat" aria-live="polite">
+          {chat.map((l, i) => <p key={i} className={l.mine ? "mine" : ""}>{l.text}</p>)}
+        </div>
+        <form className="lu-link" onSubmit={ask}>
+          <input aria-label={t("Pide cambios en la lista", "Ask for changes to the list")} maxLength={500} placeholder={t("Solo gente de Madrid, más perfiles de finanzas, quita a…", "Only people from Madrid, more finance profiles, remove…")} value={text} onChange={(e) => setText(e.target.value)} />
+          <button disabled={busy || !text.trim()}>{busy ? t("Ajustando…", "Adjusting…") : t("Enviar", "Send")}</button>
+        </form>
+        {error && <p role="alert">{error}</p>}
       </div>
-      <form className="lu-link" onSubmit={ask} style={{ margin: "12px 0" }}>
-        <input aria-label="Ask for changes to the list" maxLength={500} placeholder="Only people from Madrid, more finance profiles, remove…" value={text} onChange={(e) => setText(e.target.value)} style={{ flex: 1, minWidth: 0, border: 0, outline: 0, background: "none", font: "inherit" }} />
-        <button disabled={busy || !text.trim()}>{busy ? "Adjusting…" : "Send"}</button>
-      </form>
-      {error && <p role="alert">{error}</p>}
-      <ul className="or-do">
-        {res.people.map((p) => (
+      <ul className="sc-grid">
+        {res.people.map((p, i) => (
           <li key={p.id}>
-            <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-              <Avatar src={p.photo} name={p.name} size={44} />
-              <div><b>{p.name}</b><p>{p.hits.map((h) => `${h.label} ${h.year}`).join(" · ")} · {p.area}, {p.city}</p></div>
+            <div className="sc-who">
+              <Avatar src={p.photo} name={p.name} size={52} />
+              <div><b>{p.name}</b><span>{p.area} · {p.city}</span></div>
+              <em aria-label={t(`Puesto ${i + 1}`, `Rank ${i + 1}`)}>{i + 1}</em>
             </div>
-            <button className="or-btn" disabled={invited.includes(p.id)} onClick={() => setInvited([...invited, p.id])}>{invited.includes(p.id) ? "Invited" : "Invite"}</button>
+            <p>{p.hits.length === 1 ? t("1 evento parecido", "1 similar event") : t(`${p.hits.length} eventos parecidos`, `${p.hits.length} similar events`)}{c.areas.includes(p.area) && <i>{t("Sector afín", "Related industry")}</i>}</p>
+            <div className="sc-tags">{p.hits.map((h) => <span key={h.label + h.year}>{h.label} · {h.year}</span>)}</div>
+            <button className="or-btn" disabled={invited.includes(p.id)} onClick={() => setInvited([...invited, p.id])}>{invited.includes(p.id) ? t("✓ Invitado", "✓ Invited") : t("Invitar", "Invite")}</button>
           </li>
         ))}
       </ul>
-      {res.total > res.people.length && <p className="lu-note">You see the first {res.people.length}.</p>}
-      {invited.length > 0 && <p className="lu-note" role="status">Invitations aren't sent in the demo.</p>}
+      {invited.length > 0 && <p className="lu-note" role="status">{invited.length === 1 ? t("1 invitación marcada", "1 invitation marked") : t(`${invited.length} invitaciones marcadas`, `${invited.length} invitations marked`)}{t(". En la demo no se envían.", ". They aren't sent in the demo.")}</p>}
     </section>
   );
 }

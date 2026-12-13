@@ -1,9 +1,10 @@
 import { HostLogo } from "./HostLogo";
 import { useEffect, useState } from "react";
 import { api, local } from "../api";
+import { t } from "../lib/i18n";
 import { TalkChat, type TalkMsg } from "../components/TalkChat";
 import { Completeness } from "../components/Completeness";
-import { FactRow, tag } from "../components/FactRow";
+import { FactTags, tag } from "../components/FactRow";
 import { CatIcon, Logo, Switch } from "../components/ui";
 import { ALL, hello, offFacets, SHARE, type Share } from "../lib/share";
 import { joinList, saveVisit, visitFacts } from "../lib/visit";
@@ -11,7 +12,7 @@ import { CATEGORIES, type Attendee, type Category, type Fact } from "../lib/type
 import { CODE, type Host } from "./hosts";
 import { Frame } from "./shared";
 
-interface State { step: "permiso" | "borrador" | "chat" | "resumen"; keep: boolean; find: boolean; share: Share; msgs: TalkMsg[]; facts: Fact[]; skipped: string[] }
+interface State { step: "permiso" | "borrador" | "chat" | "resumen"; keep: boolean; find: boolean; share: Share; msgs: TalkMsg[]; facts: Fact[]; skipped: string[]; linkedin?: boolean; base?: string[] }
 
 // Se conserva al cambiar de vista en la maqueta, hasta guardar o empezar de nuevo.
 const KEY = "coincide:onboarding";
@@ -22,6 +23,17 @@ const saved = (): State => {
     return { ...s, msgs: s.msgs.map((m) => ({ ...m, fresh: false })) };
   } catch { return EMPTY; }
 };
+
+// Lo que ya venía de la inscripción: al revisar solo se enseña lo demás.
+const key = (f: Fact) => `${f.category}:${tag(f)}`;
+const added = (s: State) => s.facts.filter((f) => !s.base?.includes(key(f)));
+
+/** Entrar directo a charlar, sin repetir el permiso: ya lo dio en la tarjeta del evento. */
+export function startChat(first: string, facts: Fact[], linkedin: boolean) {
+  const content = t(`Hola, ${first}. Ya tengo lo de tu inscripción. Dime qué quieres cambiar, añadir o quitar, o cuéntame algo que no salga ahí: una afición, un viaje o algo que sorprenda de ti.`, `Hi, ${first}. I already have your registration. Tell me what to change, add or remove, or something that isn't in it: a hobby, a trip or something surprising about you.`);
+  sessionStorage.setItem(KEY, JSON.stringify({ ...EMPTY, step: "chat", facts, base: facts.map(key), linkedin, msgs: [{ role: "assistant", fresh: true, content }] } satisfies State));
+  location.hash = "/luma/onboarding";
+}
 
 export function Onboarding({ host }: { host: Host }) {
   const [s, setS] = useState<State>(saved);
@@ -35,7 +47,7 @@ export function Onboarding({ host }: { host: Host }) {
     api.event(CODE).then(({ attendees }) => setMe(attendees.find((a) => a.id === local.inside()) ?? attendees.find((a) => a.demoMe) ?? null)).catch(() => setLoadError(true));
   }, []);
 
-  if (loadError) return <Frame host={host} view="onboarding"><main className="ob"><p>Your registration couldn't be loaded. Reload the page.</p></main></Frame>;
+  if (loadError) return <Frame host={host} view="onboarding"><main className="ob"><p>{t("No se ha podido cargar tu inscripción. Recarga la página.", "Your registration couldn't be loaded. Reload the page.")}</p></main></Frame>;
   if (!me) return <Frame host={host} view="onboarding"><main className="ob" aria-busy="true" /></Frame>;
   const first = me.name.split(" ")[0];
 
@@ -56,8 +68,8 @@ export function Onboarding({ host }: { host: Host }) {
     const hi = hello(first, s.share);
     patch({
       step: "chat",
-      msgs: [{ role: "assistant", fresh: true, content: facts.length ? hi.replace(/^(Hi, [^.]+\.)/, `$1 I already have what you tapped: ${joinList(facts.map((f) => f.label))}.`).replace("Tell me a bit about yourself", "Tell me something else") : hi }],
-      facts, skipped: off,
+      msgs: [{ role: "assistant", fresh: true, content: facts.length ? hi.replace(/^((?:Hola|Hi), [^.]+\.)/, t(`$1 Ya tengo apuntado lo que marcaste: ${joinList(facts.map((f) => f.label))}.`, `$1 I've already noted what you picked: ${joinList(facts.map((f) => f.label))}.`)).replace(t("Cuéntame un poco de ti", "Tell me a bit about yourself"), t("Cuéntame algo más", "Tell me a bit more")) : hi }],
+      facts, base: facts.map(key), skipped: off,
     });
   };
 
@@ -66,7 +78,7 @@ export function Onboarding({ host }: { host: Host }) {
       {s.step === "permiso" && <Consent host={host} me={me} s={s} patch={patch} onAccept={start} />}
       {s.step === "borrador" && <Draft host={host} me={me} s={s} patch={patch} onMore={chat} />}
       {s.step === "chat" && (
-        <TalkChat msgs={s.msgs} setMsgs={(f) => setS((x) => ({ ...x, msgs: f(x.msgs) }))} canFinish={s.facts.length > 0} endLabel="See my profile"
+        <TalkChat msgs={s.msgs} setMsgs={(f) => setS((x) => ({ ...x, msgs: f(x.msgs) }))} canFinish={s.facts.length > 0} endLabel={t("Ver mi perfil", "See my profile")}
           ask={(history) => api.onboard(CODE, { name: me.name, history, facts: s.facts, skipped: s.skipped, off: offFacets(s.share) })} canSkip
           onReply={(r) => {
             const had = new Set(s.facts.map((f) => f.id));
@@ -75,8 +87,12 @@ export function Onboarding({ host }: { host: Host }) {
           }}
           left={<span className="brand" style={{ fontSize: 17 }}><Logo size={26} /> Coincide</span>}
           top={<Completeness id="onboarding" facts={s.facts} skipped={s.skipped} />}
-          right={<button onClick={() => setS(EMPTY)}>Restart</button>}
-          onFinish={() => patch({ step: "resumen" })} />
+          right={<button onClick={() => setS(EMPTY)}>{t("Reiniciar", "Restart")}</button>}
+          // Si la charla no ha añadido nada a lo de la inscripción, no hay nada que revisar.
+          onFinish={() => {
+            if (s.base?.length && !added(s).length) saveProfile(host, me, s).catch(() => patch({ step: "resumen" }));
+            else patch({ step: "resumen" });
+          }} />
       )}
       {s.step === "resumen" && <Summary host={host} me={me} s={s} patch={patch} onReset={() => setS(EMPTY)} />}
     </Frame>
@@ -88,18 +104,19 @@ export function Onboarding({ host }: { host: Host }) {
 function Consent({ host, me, s, patch, onAccept }: { host: Host; me: Attendee; s: State; patch: (p: Partial<State>) => void; onAccept: () => Promise<void> }) {
   const [restored, setRestored] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [custom, setCustom] = useState(false);
   const any = SHARE.some((g) => s.share[g.k]);
   return (
     <main className="ob ob-consent pop">
       <div className="ob-link" aria-hidden><HostLogo id={host.id} /><i /><Logo size={46} /></div>
-      <h1>{me.name.split(" ")[0]}, you decide what you share</h1>
-      <p>Coincide shows you who you have something in common with at this event. Whatever you turn off, we won't ask about and nobody will see.</p>
+      <h1>{t(`${me.name.split(" ")[0]}, tú decides qué compartes`, `${me.name.split(" ")[0]}, you decide what you share`)}</h1>
+      <p>{t("Para enseñarte con quién tienes algo en común usamos tu nombre y foto, estudios y trabajo, gustos, sitios y eventos. Quien coincida contigo puede avisarte para quedar. Tu cargo no se enseña nunca.", "To show you who you have something in common with we use your name and photo, studies and work, interests, places and events. People you match with can ping you to meet. Your job title is never shown.")}</p>
 
-      <div className="ob-perms">
+      {custom && <div className="ob-perms">
         <section>
           <CatIcon cat="evento" size={22} />
-          <div><h2>Your registration on {host.name}</h2><p>{host.shares} Others always see your name and photo, so they can find you in the room.</p></div>
-          <small>Always</small>
+          <div><h2>{t(`Tu inscripción en ${host.name}`, `Your ${host.name} registration`)}</h2><p>{host.shares} {t("Los demás siempre ven tu nombre y tu foto, para encontrarte en la sala.", "Others always see your name and photo, so they can find you in the room.")}</p></div>
+          <small>{t("Siempre", "Always")}</small>
         </section>
         {SHARE.map((g) => (
           <section key={g.k} className={s.share[g.k] ? "" : "off"}>
@@ -110,22 +127,23 @@ function Consent({ host, me, s, patch, onAccept }: { host: Host; me: Attendee; s
         ))}
         <section className={s.find ? "" : "off"}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.3" /></svg>
-          <div><h2>Let people find you in the room</h2><p>People who have something in common with you can ping you to meet. They only know where you are if you accept and tell them.</p></div>
-          <Switch on={s.find} onChange={(find) => patch({ find })} label="Let people find you in the room" />
+          <div><h2>{t("Que te busquen en la sala", "Let people find you in the room")}</h2><p>{t("Quien coincide contigo puede avisarte para quedar. Solo sabe dónde estás si aceptas y se lo dices.", "People you match with can ping you to meet. They only know where you are if you accept and tell them.")}</p></div>
+          <Switch on={s.find} onChange={(find) => patch({ find })} label={t("Que te busquen en la sala", "Let people find you in the room")} />
         </section>
         <section className={s.keep ? "" : "off"}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 11a8 8 0 0 1 14-5l2 2M20 4v4h-4M20 13a8 8 0 0 1-14 5l-2-2M4 20v-4h4" /></svg>
-          <div><h2>Save it in Coincide</h2><p>For your next events, without having to repeat it. It's optional.</p></div>
-          <Switch on={s.keep} onChange={(keep) => patch({ keep })} label="Save my profile in Coincide" />
+          <div><h2>{t("Guardarlo en Coincide", "Save it in Coincide")}</h2><p>{t("Para tus próximos eventos, sin tener que repetirlo. Es opcional.", "For your next events, without repeating it. It's optional.")}</p></div>
+          <Switch on={s.keep} onChange={(keep) => patch({ keep })} label={t("Guardar mi perfil en Coincide", "Save my profile in Coincide")} />
         </section>
-      </div>
-      <p className="ob-small">{any ? "At the end you review each thing before anyone sees it, and you can hide it later from your profile." : "Turn on at least one thing so we can look for matches."}</p>
+      </div>}
+      <p className="ob-small">{any ? t("Al final revisas cada cosa antes de que la vea nadie, y después puedes ocultarla desde tu perfil.", "At the end you review everything before anyone sees it, and later you can hide it from your profile.") : t("Enciende al menos una cosa para que podamos buscar coincidencias.", "Turn on at least one thing so we can find matches.")}</p>
 
-      <button className="btn" disabled={!any || busy} onClick={() => { setBusy(true); onAccept().finally(() => setBusy(false)); }}>{busy ? <><span className="spinner" /> Reading your registration…</> : "Allow and start"}</button>
-      <a className="btn plain" href={`#/${host.id}`}>Not now</a>
-      <p className="ob-small">You're going to talk to an AI: Claude, by Anthropic, reads your answers to build your profile. If you use the microphone, your browser turns the audio into text and Coincide doesn't keep the recording. Nobody in the room sees anything until you approve it at the end.</p>
+      <button className="btn" disabled={!any || busy} onClick={() => { setBusy(true); onAccept().finally(() => setBusy(false)); }}>{busy ? <><span className="spinner" /> {t("Leyendo tu inscripción…", "Reading your registration…")}</> : t("Aceptar y empezar", "Accept and start")}</button>
+      <button className="btn secondary" aria-expanded={custom} onClick={() => setCustom(!custom)}>{custom ? t("Ocultar opciones", "Hide options") : t("Personalizar", "Customise")}</button>
+      <a className="btn plain" href={`#/${host.id}`}>{t("Ahora no", "Not now")}</a>
+      <p className="ob-small">{t("Vas a hablar con una IA: Claude, de Anthropic, lee tus respuestas para crear el perfil. Si hablas por el micrófono, tu navegador convierte el audio en texto y Coincide no guarda la grabación. Nadie de la sala ve nada hasta que tú lo apruebes al final.", "You're going to talk to an AI: Claude, by Anthropic, reads your answers to build the profile. If you use the microphone, your browser turns the audio into text and Coincide doesn't keep the recording. Nobody in the room sees anything until you approve it at the end.")}</p>
       <button className="ob-restore" disabled={restored} onClick={() => api.restoreDemoMe(CODE).then((a) => { local.setMe(CODE, a); setRestored(true); }).catch(() => {})}>
-        {restored ? "Demo profile restored" : "Mockup: restore the demo profile"}
+        {restored ? t("Perfil de demo restaurado", "Demo profile restored") : t("Maqueta: restaurar el perfil de demo", "Mockup: restore the demo profile")}
       </button>
     </main>
   );
@@ -133,7 +151,7 @@ function Consent({ host, me, s, patch, onAccept }: { host: Host; me: Attendee; s
 
 async function saveProfile(host: Host, me: Attendee, s: State) {
   const facts = s.facts.map(({ from: _, ...f }) => f); // de dónde salió cada dato no se enseña a nadie
-  const mine = await api.saveMe(CODE, me.id, { name: me.name, photo: me.photo, facts, noFind: !s.find, consent: { coincide: true, host: host.id, keep: s.keep, share: s.share, at: new Date().toISOString() } });
+  const mine = await api.saveMe(CODE, me.id, { name: me.name, photo: me.photo, facts, noFind: !s.find, ...(s.linkedin !== undefined && { shareLinkedin: s.linkedin }), consent: { coincide: true, host: host.id, keep: s.keep, share: s.share, at: new Date().toISOString() } });
   local.setMe(CODE, mine); local.setInside(mine.id); local.setSkipped(CODE, s.skipped);
   sessionStorage.removeItem(KEY); // se sale de la pantalla: la próxima vez empieza de cero
   location.hash = `#/${host.id}`;
@@ -152,27 +170,27 @@ function Draft({ host, me, s, patch, onMore }: { host: Host; me: Attendee; s: St
   };
   return (
     <main className="ob ob-summary pop">
-      <h1>This is what we'll use</h1>
-      <p>It comes from what you gave when you registered for the event. Remove whatever you don't want: it gets deleted.</p>
+      <h1>{t("Esto es lo que usaremos", "This is what we'll use")}</h1>
+      <p>{t("Lo sacamos de lo que diste al inscribirte en el evento. Quita lo que no quieras: se borra.", "We took it from what you gave when registering for the event. Remove what you don't want: it gets deleted.")}</p>
       {cats.map((c) => (
         <div key={c}>
           <h2>{CATEGORIES[c].title}</h2>
           {s.facts.filter((f) => f.category === c).map((f) => (
             <div className="ob-fact" key={f.id}>
               <CatIcon cat={f.category} size={20} />
-              <div><b>{tag(f)}</b><span>{[f.detail, f.from === "prueba" ? "From your preview" : f.from && `From your ${f.from === "Inscripción" || f.from === "Registration" ? "registration" : f.from}`].filter(Boolean).join(" · ")}</span></div>
-              <button className="del" aria-label={`Remove ${f.label}`} onClick={() => patch({ facts: s.facts.filter((x) => x.id !== f.id) })}>
+              <div><b>{tag(f)}</b><span>{[f.detail, f.from === "prueba" ? t("De tu prueba", "From your trial") : f.from && t(`De tu ${f.from === "Inscripción" ? "inscripción" : f.from}`, `From your ${f.from === "Inscripción" ? "registration" : f.from}`)].filter(Boolean).join(" · ")}</span></div>
+              <button className="del" aria-label={t(`Quitar ${f.label}`, `Remove ${f.label}`)} onClick={() => patch({ facts: s.facts.filter((x) => x.id !== f.id) })}>
                 <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M2 2l8 8M10 2l-8 8" /></svg>
               </button>
             </div>
           ))}
         </div>
       ))}
-      {!s.facts.length && <p>You've removed everything. Tell us something in the chat.</p>}
+      {!s.facts.length && <p>{t("Has quitado todo. Cuéntanos algo en el chat.", "You removed everything. Tell us something in the chat.")}</p>}
       {error && <div className="ob-error" role="alert">{error}</div>}
       <div className="ob-actions">
-        {s.facts.length > 0 && <button className="btn" disabled={saving} onClick={save}>{saving ? <span className="spinner" /> : "OK"}</button>}
-        <button className="btn secondary" disabled={saving} onClick={onMore}>Tell more</button>
+        {s.facts.length > 0 && <button className="btn" disabled={saving} onClick={save}>{saving ? <span className="spinner" /> : t("Vale", "OK")}</button>}
+        <button className="btn secondary" disabled={saving} onClick={onMore}>{t("Contar algo más", "Tell something else")}</button>
       </div>
     </main>
   );
@@ -183,8 +201,9 @@ function Draft({ host, me, s, patch, onMore }: { host: Host; me: Attendee; s: St
 function Summary({ host, me, s, patch, onReset }: { host: Host; me: Attendee; s: State; patch: (p: Partial<State>) => void; onReset: () => void }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const fun = s.facts.filter((f) => f.fun);
-  const rest = s.facts.filter((f) => !f.fun);
+  const [all, setAll] = useState(false);
+  const fresh = added(s);
+  const old = s.facts.filter((f) => !fresh.includes(f));
   const toggle = (id: string) => patch({ facts: s.facts.map((f) => (f.id === id ? { ...f, visible: !f.visible } : f)) });
   const remove = (id: string) => patch({ facts: s.facts.filter((f) => f.id !== id) });
 
@@ -193,21 +212,21 @@ function Summary({ host, me, s, patch, onReset }: { host: Host; me: Attendee; s:
     try { await saveProfile(host, me, s); } catch (e) { setError((e as Error).message); setSaving(false); }
   }
 
-  const row = (f: Fact) => <FactRow key={f.id} f={f} onToggle={() => toggle(f.id)} onRemove={() => remove(f.id)} />;
-
   return (
     <main className="ob ob-summary pop">
-      <h1>This is what I understood about you</h1>
-      <p>Turn off or delete what you don't want to show. Attendees will only see what you leave on.</p>
-      <Completeness id="onboarding" facts={s.facts} skipped={s.skipped} />
-      {fun.length > 0 && <><h2>{fun.length === 1 ? "Your fun fact" : "Your fun facts"}</h2><div className="ob-fun">{fun.map(row)}</div></>}
-      {rest.length > 0 && <><h2>{fun.length ? "And also" : "Your profile"}</h2><div>{rest.map(row)}</div></>}
-      {!s.facts.length && <p>There's nothing in your profile yet. Go back to the chat and tell me something.</p>}
+      <h1>{fresh.length ? t("Apuntado de nuestra charla", "Noted from our chat") : t("Todo listo", "All set")}</h1>
+      <p>{fresh.length ? t("Quita lo que no sea así. Los asistentes solo verán lo que dejes marcado.", "Remove anything that's not right. Attendees will only see what you leave selected.") : t("Usaremos lo que diste al inscribirte.", "We'll use what you gave when registering.")}</p>
+      <FactTags facts={fresh} onToggle={toggle} onRemove={remove} />
+      {old.length > 0 && <>
+        <button className="btn plain" aria-expanded={all} onClick={() => setAll(!all)}>{fresh.length ? "+ " : ""}{old.length} {t("datos de tu inscripción", "items from your registration")} · {all ? t("Ocultar", "Hide") : t("Ver y editar", "View and edit")}</button>
+        {all && <FactTags facts={old} onToggle={toggle} onRemove={remove} />}
+      </>}
+      {!s.facts.length && <p>{t("No hay nada en tu perfil todavía. Vuelve al chat y cuéntame algo.", "There's nothing on your profile yet. Go back to the chat and tell me something.")}</p>}
       {error && <div className="ob-error" role="alert">{error}</div>}
       <div className="ob-actions">
-        <button className="btn" disabled={saving || !s.facts.length} onClick={save}>{saving ? <span className="spinner" /> : "Save and see who I have in common with"}</button>
-        <button className="btn secondary" onClick={() => patch({ step: "chat" })}>Tell more</button>
-        <button className="btn plain" onClick={onReset}>Restart</button>
+        <button className="btn" disabled={saving || !s.facts.length} onClick={save}>{saving ? <span className="spinner" /> : t("Guardar y ver con quién coincido", "Save and see who I match with")}</button>
+        <button className="btn secondary" onClick={() => patch({ step: "chat" })}>{t("Contar algo más", "Tell something else")}</button>
+        <button className="btn plain" onClick={onReset}>{t("Reiniciar", "Restart")}</button>
       </div>
     </main>
   );

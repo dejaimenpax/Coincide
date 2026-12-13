@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import type { Category, Fact } from "../src/lib/types.ts";
+import { sys, t } from "./i18n.ts";
 
 const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 
@@ -14,7 +15,7 @@ function getClient() {
   return client;
 }
 
-const CATS = ["evento", "origen", "vivido", "viaje", "hobby", "estudios", "trabajo", "tema", "otro"] as const;
+const CATS = ["evento", "origen", "vivido", "viaje", "hobby", "estudios", "trabajo", "tema", "busca", "ofrece", "otro"] as const;
 
 const ExtractSchema = z.object({
   facts: z.array(
@@ -26,15 +27,15 @@ const ExtractSchema = z.object({
   ),
 });
 
-const EXTRACT_SYSTEM = `You are the onboarding assistant of Coincide, an app for professional events that helps people find each other through personal things they have in common (not through their job).
+const EXTRACT_SYSTEM = `Eres el asistente de onboarding de Coincide, una app para eventos profesionales que ayuda a la gente a encontrarse por cosas personales que tienen en común (no por su puesto de trabajo).
 
-From the person's text, extract "facts": concrete, personal facts that could match another person's. Rules:
-- Categories (use these exact keys): evento (a specific event they went to: tournament, festival, conference, marathon...), origen (where they are from), vivido (city or country where they lived), viaje (place they visited), hobby (hobby or sport), estudios (Erasmus, exchange, a specific school or program), trabajo (company or organization where they work or have worked, never the job title), tema (something they love talking about but don't practice as a hobby), otro.
-- label: short and canonical, in English, capitalized and without the year: "Mutua Madrid Open", "London", "Padel", "Erasmus in Bologna".
-- year only if the person says it or it can be deduced without doubt; otherwise null.
-- If a fact is equivalent to one in the list of facts that already exist at the event, use exactly that label so they match.
-- Don't include the job title, salary or whether they are looking for a job. Nothing the person hasn't said.
-- At most 10 facts.`;
+Del texto de la persona, saca "facts": hechos concretos y personales que puedan coincidir con los de otra persona. Reglas:
+- Categorías: evento (un evento concreto al que fue: torneo, festival, congreso, maratón...), origen (de dónde es), vivido (ciudad o país donde vivió), viaje (sitio que visitó), hobby (afición o deporte), estudios (Erasmus, intercambio, colegio o programa concreto), trabajo (empresa u organización donde trabaja o ha trabajado, nunca el puesto), tema (algo de lo que le encanta hablar y no practica como afición), otro.
+- label corto y canónico, en español, con mayúscula inicial y sin año: "Mutua Madrid Open", "Londres", "Pádel", "Erasmus en Bolonia".
+- year solo si la persona lo dice o se deduce sin duda; si no, null.
+- Si un fact equivale a uno de la lista de facts que ya existen en el evento, usa exactamente ese label para que coincidan.
+- No incluyas el puesto, el sueldo ni si busca trabajo. Nada que la persona no haya dicho.
+- Máximo 10 facts.`;
 
 export async function extractFacts(text: string, known: string[]) {
   if (!claudeEnabled()) return { facts: ruleExtract(text), via: "reglas" };
@@ -42,11 +43,11 @@ export async function extractFacts(text: string, known: string[]) {
     model: MODEL,
     max_tokens: 4000,
     output_config: { effort: "low", format: zodOutputFormat(ExtractSchema) },
-    system: EXTRACT_SYSTEM,
+    system: sys(EXTRACT_SYSTEM),
     messages: [
       {
         role: "user",
-        content: `Facts that already exist at the event: ${known.slice(0, 200).join(" · ") || "(none)"}\n\nThe person's text:\n"""${text.slice(0, 4000)}"""`,
+        content: `Facts que ya existen en el evento: ${known.slice(0, 200).join(" · ") || "(ninguno)"}\n\nTexto de la persona:\n"""${text.slice(0, 4000)}"""`,
       },
     ],
   });
@@ -54,25 +55,26 @@ export async function extractFacts(text: string, known: string[]) {
   return { facts: res.parsed_output.facts.map(toFact("claude")), via: "claude" };
 }
 
-const IceSchema = z.object({ opener: z.string() });
+const IceSchema = z.object({ why: z.string(), opener: z.string() });
 
 export async function icebreaker(body: { myName?: string; otherName: string; shared: string[] }) {
   const { otherName, shared } = body;
-  if (!shared?.length) return { opener: `Hi ${otherName}! What brings you to this event?`, via: "reglas" };
+  if (!shared?.length) return { opener: t(`¡Hola ${otherName}! ¿Qué te ha traído a este evento?`, `Hi ${otherName}! What brought you to this event?`), via: "reglas" };
   if (!claudeEnabled()) return { opener: ruleOpener(otherName, shared[0]), via: "reglas" };
   const res = await getClient().messages.parse({
     model: MODEL,
     max_tokens: 2000,
     output_config: { effort: "low", format: zodOutputFormat(IceSchema) },
-    system:
-      "Write ONE sentence in English, natural and friendly, to start an in-person conversation at a professional event, based on what two people have in common. At most 25 words. No job titles and no LinkedIn-speak. End with an open question.",
-    messages: [{ role: "user", content: `I am walking up to ${otherName}. What we have in common:\n- ${shared.join("\n- ")}` }],
+    system: sys(
+      "En español de España. why: en una frase, por qué os interesa hablar; si uno puede ayudar al otro, empieza por eso. No inventes nada. opener: UNA frase, natural y cercana, para empezar una conversación en persona en un evento profesional, a partir de lo que dos personas tienen en común. Tutea. Máximo 25 palabras. Nada de puestos de trabajo ni frases de LinkedIn. Termina con una pregunta abierta."),
+    messages: [{ role: "user", content: `Me acerco a ${otherName}. Lo que tenemos en común:\n- ${shared.join("\n- ")}` }],
   });
-  return { opener: res.parsed_output?.opener ?? ruleOpener(otherName, shared[0]), via: "claude" };
+  return { opener: res.parsed_output?.opener ?? ruleOpener(otherName, shared[0]), why: res.parsed_output?.why, via: "claude" };
 }
 
 function ruleOpener(name: string, shared: string) {
-  return `Hi ${name}! I saw on Coincide that ${shared.charAt(0).toLowerCase() + shared.slice(1)}. How was it for you?`;
+  const s = shared.charAt(0).toLowerCase() + shared.slice(1);
+  return t(`¡Hola ${name}! He visto en Coincide que ${s}. ¿Cómo fue tu experiencia?`, `Hi ${name}! I saw on Coincide that ${s}. How was it for you?`);
 }
 
 const toFact = (source: Fact["source"]) => (f: { category: Category; label: string; year: number | null }, i: number): Fact => ({
@@ -88,18 +90,18 @@ const toFact = (source: Fact["source"]) => (f: { category: Category; label: stri
 export function ruleExtract(text: string): Fact[] {
   const out: { category: Category; label: string; year: number | null }[] = [];
   const sentences = text.split(/[.\n;]+|(?:,|\s+y)\s+(?=(?:estuve|fui|viv[ií]|he vivido|he corrido|los domingos|soy|me gusta|me encanta|juego|hago|hice|he estado|nac[ií]|practico)\b)/i);
-  const cap = (s: string) => s.trim().replace(/^(el|la|los|las|the)\s+/i, "").replace(/^\w/, (c) => c.toUpperCase());
+  const cap = (s: string) => s.trim().replace(/^(el|la|los|las)\s+/i, "").replace(/^\w/, (c) => c.toUpperCase());
   const yearOf = (s: string) => {
     const m = s.match(/\b(19[5-9]\d|20[0-3]\d)\b/);
     return m ? Number(m[1]) : null;
   };
-  const clean = (s: string) => cap(s.replace(/\b(en|el año|in)?\s*(19|20)\d{2}\b/g, "").replace(/\s+/g, " ").trim());
+  const clean = (s: string) => cap(s.replace(/\b(en|el año)?\s*(19|20)\d{2}\b/g, "").replace(/\s+/g, " ").trim());
   for (const raw of sentences) {
     const s = raw.trim();
     let m;
-    if ((m = s.match(/\b(?:soy de|nac[ií] en|i'm from|i am from|born in)\s+(.+)/i))) out.push({ category: "origen", label: clean(m[1]), year: null });
-    else if ((m = s.match(/\b(?:viv[ií]|he vivido|estuve viviendo|lived|have lived|used to live)\s+(?:(?:\w+\s+)?(?:a[ñn]os|years?)\s+)?(?:en|in)\s+(.+)/i))) out.push({ category: "vivido", label: clean(m[1]), year: yearOf(s) });
-    else if ((m = s.match(/\berasmus\s+(?:en\s+|in\s+)?(.+)/i))) out.push({ category: "estudios", label: `Erasmus in ${clean(m[1])}`, year: yearOf(s) });
+    if ((m = s.match(/\b(?:soy de|nac[ií] en)\s+(.+)/i))) out.push({ category: "origen", label: clean(m[1]), year: null });
+    else if ((m = s.match(/\b(?:viv[ií]|he vivido|estuve viviendo)\s+(?:\w+\s+a[ñn]os\s+)?en\s+(.+)/i))) out.push({ category: "vivido", label: clean(m[1]), year: yearOf(s) });
+    else if ((m = s.match(/\berasmus\s+(?:en\s+)?(.+)/i))) out.push({ category: "estudios", label: `Erasmus en ${clean(m[1])}`, year: yearOf(s) });
     else if ((m = s.match(/\b(?:estuve en|fui a|fui al|he ido a|he estado en)\s+(.+)/i))) {
       const label = clean(m[1].replace(/^l\s+/, ""));
       const isEvent = /open|festival|summit|congreso|marat[oó]n|final|concierto|mundial|cool|sound|f1|gran premio|feria|world/i.test(label);
@@ -132,7 +134,7 @@ export async function matchToRoom(inputs: { category: Category; label: string }[
       max_tokens: 1000,
       thinking: { type: "disabled" },
       output_config: { effort: "low", format: zodOutputFormat(MatchSchema) },
-      system: "You match what a person writes with topics that already exist at an event. For each entry, return exactly one of its candidates if it is the same thing (typos, synonyms, another language, with or without an article, shorter or longer name of the same place, event or hobby), or null if none is. A city is not its country or region, and an event is not a similar one.",
+      system: "Emparejas lo que escribe una persona con temas que ya existen en un evento. Para cada entrada, devuelve exactamente uno de sus candidatos si es lo mismo (erratas, sinónimos, otro idioma, con o sin artículo, nombre más corto o más largo del mismo sitio, evento o afición), o null si ninguno lo es. Una ciudad no es su país ni su región, y un evento no es otro parecido.",
       messages: [{ role: "user", content: JSON.stringify(inputs.map((f, i) => ({ i, texto: f.label, candidatos: cands[i] }))) }],
     }, { timeout: 8000, maxRetries: 1 });
     const out = inputs.map((_, i) => {
@@ -157,8 +159,8 @@ export async function pickForEvent(description: string, events: string[], areas:
     model: MODEL,
     max_tokens: 2000,
     output_config: { effort: "low", format: zodOutputFormat(ScoutSchema) },
-    system: "You help an event organizer find participants. From the description, pick from the lists the past events of the same style (their audience would fit) and the related professional sectors. Only use exact names from the lists.",
-    messages: [{ role: "user", content: `Events: ${events.join(" · ")}\nSectors: ${areas.join(" · ")}\n\nDescription:\n"""${description}"""` }],
+    system: "Ayudas a quien organiza un evento a encontrar participantes. A partir de la descripción, elige de las listas los eventos anteriores del mismo estilo (su público encajaría) y los sectores profesionales afines. Usa solo nombres exactos de las listas.",
+    messages: [{ role: "user", content: `Eventos: ${events.join(" · ")}\nSectores: ${areas.join(" · ")}\n\nDescripción:\n"""${description}"""` }],
   });
   return res.parsed_output ?? null;
 }
@@ -175,8 +177,8 @@ export async function editSearch(message: string, current: object, lists: { even
     model: MODEL,
     max_tokens: 4000,
     output_config: { effort: "low", format: zodOutputFormat(EditSearchSchema) },
-    system: "You help an event organizer adjust the list of recommended people. Return all the filters as they should end up: start from the current ones and change only what they ask. events: past events that count; areas: sectors to prioritize (if they ask to prioritize one sector, leave only that one); onlyAreas and onlyCities: limit to those; noAreas and noCities: exclude; removed: ids of people removed. Only use exact values from the lists. In reply, say in one short sentence, in English, what you changed, or why you can't: you can't filter by anything that isn't in the lists, and you can't send invitations.",
-    messages: [{ role: "user", content: `Events: ${lists.events.join(" · ")}\nSectors: ${lists.areas.join(" · ")}\nCities: ${lists.cities.join(" · ")}\n\nCurrent filters: ${JSON.stringify(current)}\nPeople they see: ${shown.map((p) => `${p.id} ${p.name} (${p.area}, ${p.city})`).join(" · ")}\n\nRequest:\n"""${message}"""` }],
+    system: sys("Ayudas a quien organiza un evento a ajustar la lista de personas recomendadas. Devuelve todos los filtros tal y como deben quedar: parte de los actuales y cambia solo lo que pida. events: eventos anteriores que cuentan; areas: sectores a priorizar (si pide priorizar un sector, deja solo ese); onlyAreas y onlyCities: limitar a esos; noAreas y noCities: excluir; removed: id de personas quitadas. Usa solo valores exactos de las listas. En reply di en una frase corta, en español, qué has cambiado, o por qué no puedes: no se puede filtrar por nada que no esté en las listas, ni puedes enviar invitaciones."),
+    messages: [{ role: "user", content: `Eventos: ${lists.events.join(" · ")}\nSectores: ${lists.areas.join(" · ")}\nCiudades: ${lists.cities.join(" · ")}\n\nFiltros actuales: ${JSON.stringify(current)}\nPersonas que ve: ${shown.map((p) => `${p.id} ${p.name} (${p.area}, ${p.city})`).join(" · ")}\n\nPetición:\n"""${message}"""` }],
   });
   return res.parsed_output ?? null;
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { lang, t } from "./i18n";
 
 // Dictado con el reconocimiento de voz del navegador (Chrome, Edge y Safari). La API de Claude
 // no recibe audio, así que se transcribe aquí y a Claude le llega el texto.
@@ -16,10 +17,10 @@ const getCtor = () => {
 };
 
 const ERRORS: Record<string, string> = {
-  "not-allowed": "The browser doesn't have permission to use the microphone. Allow it or type your answer.",
-  "service-not-allowed": "This browser doesn't allow dictation here. Open the page in Chrome or Safari, or type your answer.",
-  "audio-capture": "I can't find a microphone. Connect one or type your answer.",
-  network: "I couldn't transcribe the audio. Open the page in Chrome or Safari, or type your answer.",
+  "not-allowed": t("El navegador no tiene permiso para usar el micrófono. Actívalo o escribe tu respuesta.", "The browser isn't allowed to use the microphone. Allow it or type your answer."),
+  "service-not-allowed": t("Este navegador no permite dictar aquí. Abre la página en Chrome o Safari, o escribe tu respuesta.", "This browser doesn't allow dictation here. Open the page in Chrome or Safari, or type your answer."),
+  "audio-capture": t("No encuentro ningún micrófono. Conecta uno o escribe tu respuesta.", "No microphone found. Connect one or type your answer."),
+  network: t("No he podido transcribir el audio. Abre la página en Chrome o Safari, o escribe tu respuesta.", "I couldn't transcribe the audio. Open the page in Chrome or Safari, or type your answer."),
 };
 
 export function useDictation(onDone: (text: string) => void) {
@@ -40,13 +41,13 @@ export function useDictation(onDone: (text: string) => void) {
 
   function start() {
     const C = getCtor();
-    if (!C) { setError("This browser can't transcribe audio. Open the page in Chrome or Safari, or type your answer."); return; }
-    if (!window.isSecureContext) { setError("The microphone only works on localhost or over https. You can type your answer here."); return; }
+    if (!C) { setError(t("Este navegador no puede transcribir audio. Abre la página en Chrome o Safari, o escribe tu respuesta.", "This browser can't transcribe audio. Open the page in Chrome or Safari, or type your answer.")); return; }
+    if (!window.isSecureContext) { setError(t("El micrófono solo funciona en localhost o con https. Aquí puedes escribir tu respuesta.", "The microphone only works on localhost or https. You can type your answer here.")); return; }
     const st = s.current;
     const rec = new C();
     Object.assign(st, { rec, mode: "on", done: "", live: "" });
     setText(""); setSeconds(0); setError("");
-    rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true;
+    rec.lang = lang() === "en" ? "en-GB" : "es-ES"; rec.continuous = true; rec.interimResults = true;
     rec.onresult = (e) => {
       st.live = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -57,7 +58,7 @@ export function useDictation(onDone: (text: string) => void) {
     };
     rec.onerror = (e) => {
       if (e.error === "no-speech" || e.error === "aborted") return;
-      setError(ERRORS[e.error] ?? "The microphone failed. Try again or type your answer.");
+      setError(ERRORS[e.error] ?? t("El micrófono ha fallado. Vuelve a intentarlo o escribe tu respuesta.", "The microphone failed. Try again or type your answer."));
       if (st.mode === "on") st.mode = "send"; // lo ya dictado no se pierde
     };
     rec.onend = () => {
@@ -71,7 +72,7 @@ export function useDictation(onDone: (text: string) => void) {
       setListening(false); setText("");
       if (send) cb.current(out);
     };
-    try { rec.start(); setListening(true); } catch { setError("I couldn't open the microphone. Type your answer."); }
+    try { rec.start(); setListening(true); } catch { setError(t("No he podido abrir el micrófono. Escribe tu respuesta.", "I couldn't open the microphone. Type your answer.")); }
   }
   const finish = (mode: "send" | "drop") => { s.current.mode = mode; if (mode === "send") s.current.rec?.stop(); else s.current.rec?.abort(); };
 
